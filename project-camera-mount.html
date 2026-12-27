@@ -22,7 +22,7 @@
     <p class="crumbs"><a href="index.html">Home</a> / <a href="projects.html">Projects</a> / 01</p>
     <h1>3D-printed camera mount</h1>
     <p class="sum">A T-shaped printed mount that tilts a small camera up and down with a micro servo. The hard part is a hinge that prints well and still lets the mount screw down flat.</p>
-    <p style="margin-top:22px"><span class="chip"><i></i>Prototype built</span></p>
+    <p style="margin-top:22px"><span class="chip"><i></i>Mostly finished</span></p>
     <dl class="facts">
       <div><dt>Type</dt><dd>Mechanism · design for 3D printing</dd></div>
       <div><dt>Actuator</dt><dd>SG90-style micro servo</dd></div>
@@ -45,12 +45,12 @@
             <figure class="slot"><div class="frame" style="--ar:3/4"><img data-slot="Photo · Prototype, tilted" src="assets/img/camera-mount-2.jpg" alt="Printed camera mount with the camera plate tilted down" loading="lazy"></div><figcaption>Same mount with the plate tilted down</figcaption></figure>
           </div>
           <div class="prose">
-            <p>Forces are small, so geometry and printability drive the design more than strength. The mount must screw flat onto the frame through two side flaps, tilt a camera plate about one axis with a micro servo, and print as a single flat part so the screw holes stay accurate.</p>
+            <p>Forces are small, so geometry and printability drive the design more than strength. The mount must screw flat onto the frame through two side flaps, tilt a camera plate about one axis with a micro servo, and print without supports.</p>
           </div>
           <div class="callouts">
             <div class="callout"><b>30×20×20</b><span>camera size, mm</span></div>
             <div class="callout"><b>1 axis</b><span>tilt about y</span></div>
-            <div class="callout"><b>1 print</b><span>flat, no supports on the holes</span></div>
+            <div class="callout"><b>0 supports</b><span>chamfers on every overhang</span></div>
           </div>
         </section>
 
@@ -68,7 +68,7 @@
               </tbody>
             </table>
           </div>
-          <div class="prose" style="margin-top:14px"><p>I am leaning toward a hinge at the top of the plate, because it lets a stiff metal wire replace a cable between the servo and the plate.</p></div>
+          <div class="prose" style="margin-top:14px"><p><b>What I chose:</b> a plain axle pin, moved behind the camera plate. The camera's orientation meant the plate had to be printed on its side, so the pin sits behind it. Chamfers on the overhangs let everything print without supports. It is mostly finished; I still need a better cable for the servo linkage.</p></div>
           <div class="gallery" style="margin-top:18px;align-items:start">
             <figure class="slot"><div class="frame" style="--ar:1500/780"><img data-slot="CAD · Mount with hinged plate" src="assets/img/camera-mount-cad-hinge.jpg" alt="CAD of the T-shaped mount with the hinged camera plate" loading="lazy"></div><figcaption>CAD: hole patterns on the flaps, servo slot, hinged plate on two threaded pegs</figcaption></figure>
             <figure class="slot"><div class="frame" style="--ar:930/571"><img data-slot="CAD · Mount on the drone" src="assets/img/camera-mount-cad-1.jpg" alt="CAD view of the camera mount inside the competition drone frame" loading="lazy"></div><figcaption>The mount in the CAD of the competition drone</figcaption></figure>

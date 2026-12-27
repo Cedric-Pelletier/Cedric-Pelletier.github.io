@@ -591,3 +591,11 @@ details.alldwgs>summary:hover{border-color:var(--ink)}
 .stage.engaged .stage-center{transform:translateY(-9vh)}
 @media (max-width:640px){.stage.engaged .stage-nav{transform:translateY(var(--lift,-30vh)) scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.stage-nav,.stage-center{transition:none}}
+
+/* ---------- Projects grid: a tall tile on the left for the motor mount sketch ---------- */
+@media (min-width:700px){
+  .pgrid li.tall{grid-column:1;grid-row:1 / span 2}
+  .pgrid li.tall .pcard2{display:flex;flex-direction:column;height:100%}
+  .pgrid li.tall .pc-img{flex:1;aspect-ratio:auto;min-height:320px;background:#E7E7E7}
+  .pgrid li.tall .pc-img img{position:absolute;inset:0;object-fit:cover}
+}

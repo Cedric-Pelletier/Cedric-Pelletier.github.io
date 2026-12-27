@@ -14,7 +14,9 @@ The camera is about 30 × 20 × 20 mm. A print-in-place hinge has to be printed 
 ### What I did
 - Designed a T-shaped mount that screws flat onto the frame through two side flaps.
 - A micro servo (SG90 style) tilts a hinged plate that carries the camera.
-- Compared three hinge options, then printed and tested a prototype.
+- Compared three hinge options and chose an axle pin behind the camera plate, so the plate prints on its side.
+- Added chamfers so every part prints without supports.
+- Mostly finished; a better cable for the servo linkage is still to find.
 
 ## motor-arm
 A thrust test stand that has to hold a motor and propeller still at up to 15 kgf (about 147 N).
@@ -65,7 +67,7 @@ Testing ways to cure aerospace-grade fiberglass prepreg without an autoclave, so
 Prepreg is normally cured in an autoclave, which a student team does not have. A vacuum bag gives at most one atmosphere of pressure, so voids are the risk.
 
 ### Status
-Ongoing since Fall 2026 and in the testing phase. The prepreg is supplied by Bombardier.
+Ongoing since Fall 2026. Choices so far: aluminum mold plates, a spring-loaded press for pressure, and an 88 °C hold in the cure cycle. Next are test panels. The prepreg is supplied by Bombardier.
 
 ## textile-glucose
 Mechanical textile recycling shortens and weakens cotton fibres, so each cycle gives a lower-grade material. I combined existing lab methods into a chemical route that breaks cotton waste down to glucose, and tested it like a process engineer. IB Extended Essay in chemistry.

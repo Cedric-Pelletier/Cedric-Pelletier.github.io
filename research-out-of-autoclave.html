@@ -50,8 +50,27 @@
           </div>
         </section>
 
+        <section class="sec" id="decisions">
+          <p class="eyebrow"><span class="no">02</span>Engineering decisions so far</p>
+          <h2>What we have settled, and why</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Question</th><th>Decision</th><th>Why</th></tr></thead>
+              <tbody>
+                <tr><td>Mold plate material</td><td>Aluminum plate: 6061-T651 or MIC6</td><td>Both cost about the same. 6061 is tougher and conducts heat better; MIC6 is flatter with a better finish but weaker, and its 177 °C rating still needs confirming. Steel, wood, plaster and printed plastics were ruled out, and tempered glass is too hard to source</td></tr>
+                <tr><td>Pressure during the cure</td><td>Spring-loaded press, tightened once cold</td><td>The resin is only fluid for roughly 30 to 60 min, so re-tightening bolts by hand would come too early or too late, and the bolts are unreachable inside the bag. Springs keep pushing as the laminate thins, and stainless springs hold their force at 177 °C</td></tr>
+                <tr><td>Cure cycle</td><td>An 88 °C hold, plus a long vacuum</td><td>Per the datasheet the resin softens around 60 to 88 °C, is most liquid near 115 to 120 °C and gels near 135 °C. Without autoclave pressure, the hold is our main window to wet the glass and let air out</td></tr>
+                <tr><td>Getting the air out</td><td>Several hours under vacuum at room temperature first, debulking every few plies, dry glass string at the edges</td><td>Air escapes while the resin is still solid and the paths are open, and it costs nothing</td></tr>
+                <tr><td>Knowing the real temperature</td><td>Thermocouple on the plate next to the part</td><td>Aluminum plates make the part lag the oven, so we need to see when it reaches the hold and the gel range</td></tr>
+                <tr><td>Structural tubes</td><td>Buy carbon tubes instead of making them</td><td>Home-made tubes pick up surface defects and poor tolerances, glass would be about 2.4 times less stiff, and shrink tape only handles 130 °C. Bought tubes are cheap</td></tr>
+                <tr><td>Prepreg</td><td>Keep CYCOM 7668 as the baseline</td><td>Alternatives (HexPly F161, CYCOM 977-2, Park E-765) were compared against it; none is adopted yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         <section class="sec" id="method">
-          <p class="eyebrow"><span class="no">02</span>Spring-loaded prepreg press</p>
+          <p class="eyebrow"><span class="no">03</span>Spring-loaded prepreg press</p>
           <h2>Springs add the pressure the bag cannot</h2>
           <div class="prose">
             <p>The prepreg datasheet (CYCOM 7668) calls for about <b>310 kPa</b>; a vacuum bag gives about 95 kPa. The idea: two aluminum plates bolted together with springs, vacuum-bagged and cured in the workshop oven. The laminate thins about 0.2 mm while curing, so rigid bolts would lose clamping force. Springs follow the movement and keep the load nearly constant.</p>
@@ -76,14 +95,14 @@
         </section>
 
         <section class="sec" id="results">
-          <p class="eyebrow"><span class="no">03</span>Status</p>
-          <h2>Next: build the press and test panels</h2>
-          <div class="prose"><p>The press is designed and sized. Next we make test panels, then compare void content and mechanical strength against the vacuum-bag-only baseline.</p></div>
+          <p class="eyebrow"><span class="no">04</span>How it is going</p>
+          <h2>Choices made, panels next</h2>
+          <div class="prose"><p>The press is designed and sized and the plate material is chosen. Next we make test panels, then compare void content and mechanical strength against the vacuum-bag-only baseline. Later, airfoil molds could be machined at McGill's Machine Tool Lab, since the team has no CNC of its own. The price is the catch: even a small test section in aluminum is a few hundred dollars.</p></div>
           <div class="prose md" hidden data-hide-empty data-md="content/ooa.md" data-part="results"></div>
         </section>
 
-<section class="sec" id="prep">
-          <p class="eyebrow"><span class="no">04</span>Before the research</p>
+        <section class="sec" id="prep">
+          <p class="eyebrow"><span class="no">05</span>Before the research</p>
           <h2>Learning composites by doing</h2>
           <div class="prose"><p>Not part of the research itself: practice layups the team ran beforehand to understand composites and vacuum bagging.</p></div>
           <div class="gallery" style="align-items:start">
