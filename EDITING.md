@@ -29,7 +29,7 @@ The text you will want to change often lives in the `content` folder, one file p
 | `content/jukebox.md` | NFC disk jukebox |
 | `content/injection-mold.md` | CNC injection mold |
 | `content/ooa.md` | Out-of-autoclave composites |
-| `content/textile-glucose.md` | Textile waste into glucose |
+| `content/textile-glucose.md` | Chemical recycling of cotton waste (textile research) |
 | `content/internships.md` | Internships page |
 
 Open a file and click the pencil icon. Each file is split into parts:

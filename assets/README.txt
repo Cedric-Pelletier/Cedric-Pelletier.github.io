@@ -24,7 +24,7 @@ Project galleries (numbered; add as many as the page has slots for):
   assets/img/camera-mount-1.jpg ... camera-mount-6.jpg
   assets/img/motor-arm-1.jpg ... motor-arm-6.jpg
   assets/img/jukebox-1.jpg ... jukebox-6.jpg
-  assets/img/research-1.jpg ... research-4.jpg
+  assets/img/textile-*.jpg, research-cover.jpg   (textile research: lab photos, spectra, charts)
   assets/img/ooa-1.jpg ... ooa-3.jpg       (out-of-autoclave research)
   assets/img/mold-print-1.jpg, mold-print-2.jpg   (injection mold: printed case, machined parts)
 
@@ -42,9 +42,6 @@ Résumé (put it in the top folder, next to index.html):
   assets/img/resume-preview.jpg   (the picture of page 1 shown on the Résumé page.
                                    Ask for a new one whenever you change resume.pdf.)
   Then change "resumeUpdated" at the top of assets/js/site.js to the new month.
-
-Optional: the full research essay as a PDF:
-  assets/docs/extended-essay.pdf
 
 Tips
 - Resize photos to about 2000 px on the long side and keep each under 500 KB.

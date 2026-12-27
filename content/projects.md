@@ -68,10 +68,11 @@ Prepreg is normally cured in an autoclave, which a student team does not have. A
 Ongoing since Fall 2026 and in the testing phase. The prepreg is supplied by Bombardier.
 
 ## textile-glucose
-An independent IB Extended Essay in chemistry (35 pages, written in French, graded A): how long does cotton need to be hydrolysed in acid to give the most glucose?
+Mechanical textile recycling shortens and weakens cotton fibres, so each cycle gives a lower-grade material. I combined existing lab methods into a chemical route that breaks cotton waste down to glucose, and tested it like a process engineer. IB Extended Essay in chemistry.
 
 ### What I did
-- Purified an old 100% cotton rag into cellulose, then converted it to glucose by acid hydrolysis.
-- Compared hydrolysis times of 1, 2 and 3 hours.
-- Calculated the glucose yield (%) for each time and compared them on a graph.
-- Framed around textile-industry waste and emissions.
+- Joined two published protocols into one route: clean and grind, alkaline bleach, acid hydrolysis, neutralise, purify.
+- Changed one variable, hydrolysis time (1, 2, 3 h), with five trials each and the other conditions held constant.
+- Calculated yields from a mass balance, with uncertainties: best result 48 % of theoretical at 2 h.
+- Found the process was not repeatable yet, traced the causes (temperature control, foaming spills, drying) and listed fixes.
+- Checked purity by infrared spectroscopy.

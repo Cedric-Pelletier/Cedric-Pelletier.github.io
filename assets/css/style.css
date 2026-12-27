@@ -565,3 +565,14 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px}
 .dwgs .slot figcaption{margin-top:10px}
 .dwgs .slot figcaption b{display:block;font:600 13px/1.35 var(--f-label);letter-spacing:.01em;color:var(--ink)}
 .dwgs .slot figcaption span{display:block;margin-top:4px;font:400 14px/1.45 var(--f-sans);color:var(--ink-2)}
+
+/* ---------- Title page: nav reads as clickable, still quiet ---------- */
+.stage-nav ol{gap:12px clamp(12px,2vw,24px)}
+.stage-nav a{align-items:center;padding:0 16px;min-height:52px;border:1px solid rgba(255,255,255,.26);border-top-color:rgba(255,255,255,.26);border-radius:3px;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:rgba(255,255,255,.92);transition:color .2s,background .25s,border-color .25s}
+.stage-nav a::before{inset:auto 0 -1px 0;top:auto;height:2px;border-radius:0 0 3px 3px}
+.stage-nav a::after{content:"→";margin-left:auto;font:400 15px var(--f-sans);letter-spacing:0;color:rgba(255,255,255,.55);transition:transform .25s,color .25s}
+.stage-nav a:hover,.stage-nav a:focus-visible{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}
+.stage-nav a:hover::after,.stage-nav a:focus-visible::after{transform:translateX(4px);color:var(--accent)}
+.stage-nav .n{color:rgba(255,255,255,.6)}
+@media (max-width:640px){.stage-nav a{padding:0 14px;min-height:48px}}
+@media (max-height:520px){.stage-nav a{min-height:42px;padding-top:0}}
