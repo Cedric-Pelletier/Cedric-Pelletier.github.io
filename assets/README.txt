@@ -2,6 +2,8 @@ HOW TO ADD YOUR OWN IMAGES AND VIDEO
 ====================================
 Nothing needs editing in the HTML: drop a file in the right folder with the
 exact name below and it replaces the placeholder on that page.
+For text, and for pictures with any file name, see EDITING.md (top folder) and
+the files in the content folder.
 
 Front-page background video (looping, silent, ideally under 8 MB):
   assets/video/landing-loop.mp4
@@ -30,7 +32,8 @@ Project galleries (numbered; add as many as the page has slots for):
 Drone engineering drawings (21 sheets, PNG, numbered with two digits):
   assets/img/drone-dwg-01.png ... drone-dwg-21.png
 
-About-page portrait (shown as a polaroid) and the six "in pictures" frames:
+About-page portrait (shown as a polaroid) and the "in pictures" frames
+(the list of frames is in content/about.md, so you can add more):
   assets/img/portrait.jpg
   assets/img/about-1.jpg ... about-6.jpg
 

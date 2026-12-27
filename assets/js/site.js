@@ -83,18 +83,19 @@
     el.replaceWith(div);
   }
 
-  function initSlots() {
-    $$('img[data-slot]').forEach(function (img) {
+  function initSlots(root) {
+    $$('img[data-slot]', root).forEach(function (img) {
       if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) { placeholder(img); return; }
       img.addEventListener('error', function () { placeholder(img); }, { once: true });
     });
-    $$('video[data-slot]').forEach(function (v) {
+    $$('video[data-slot]', root).forEach(function (v) {
       var s = v.querySelector('source');
       var fail = function () { placeholder(v); };
       if (s) s.addEventListener('error', fail, { once: true });
       v.addEventListener('error', fail, { once: true });
       if (v.networkState === 3) fail();
     });
+    if (root) return;
     // Drawing index: <div class="dwg-grid" data-prefix="assets/img/drone-dwg-" data-count="21" data-ext="png">
     $$('.dwg-grid').forEach(function (g) {
       var n = parseInt(g.getAttribute('data-count'), 10) || 0;
@@ -134,6 +135,75 @@
       $$('[data-needs-resume]').forEach(function (el) { el.hidden = true; });
       var fb = $('#resume-missing');
       if (fb) fb.hidden = false;
+    });
+  }
+
+  /* ---------- Editable text: content/*.md ----------
+     A page spot like <div data-md="content/about.md" data-part="story">
+     shows the text under "## story" in that file. See EDITING.md. */
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function safeUrl(u) { u = u.trim(); return /^(https?:\/\/|mailto:|#|[\w.\-\/%]+$)/i.test(u) ? u : '#'; }
+  function inline(t) {
+    t = esc(t);
+    t = t.replace(/`([^`]+)`/g, '<code>$1</code>');
+    t = t.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>');
+    t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, a, u) {
+      var ext = /^https?:/i.test(u);
+      return '<a href="' + safeUrl(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + a + '</a>';
+    });
+    return t;
+  }
+  function mdMedia(cap, src, one) {
+    var vid = /\.(mp4|webm|mov)$/i.test(src), label = esc(cap || (vid ? 'Video' : 'Image'));
+    var inner = vid
+      ? '<video controls playsinline preload="metadata" data-slot="' + label + '"><source src="' + safeUrl(src) + '" type="video/mp4"></video>'
+      : '<img data-slot="' + label + '" src="' + safeUrl(src) + '" alt="' + esc(cap) + '" loading="lazy">';
+    return '<figure class="slot' + (one ? ' one' : '') + '"><div class="frame">' + inner + '</div>' + (cap ? '<figcaption>' + inline(cap) + '</figcaption>' : '') + '</figure>';
+  }
+  function mdParts(text) {
+    var map = {}, cur = null, fence = false;
+    text.replace(/\r/g, '').split('\n').forEach(function (l) {
+      if (/^```/.test(l)) fence = !fence;
+      var m = !fence && l.match(/^##\s+([\w-]+)\s*$/);
+      if (m) { cur = m[1]; map[cur] = []; return; }
+      if (cur === null || (!fence && /^\s*\/\//.test(l))) return;
+      map[cur].push(l);
+    });
+    Object.keys(map).forEach(function (k) { map[k] = map[k].join('\n').trim(); });
+    return map;
+  }
+  function mdRender(text) {
+    var code = [];
+    text = text.replace(/```[^\n]*\n([\s\S]*?)```/g, function (m, c) { code.push(c.replace(/\n$/, '')); return '\n\n\u0001' + (code.length - 1) + '\u0001\n\n'; });
+    return text.split(/\n\s*\n/).map(function (b) {
+      b = b.trim(); if (!b) return '';
+      var k = b.match(/^\u0001(\d+)\u0001$/);
+      if (k) return '<div class="eq">' + esc(code[+k[1]]).replace(/\n/g, '<br>') + '</div>';
+      var L = b.split('\n');
+      if (L.every(function (l) { return /^!\[[^\]]*\]\([^)]+\)\s*$/.test(l); })) {
+        var f = L.map(function (l) { var m = l.match(/^!\[([^\]]*)\]\(([^)]+)\)/); return mdMedia(m[1], m[2], L.length === 1); }).join('');
+        return L.length > 1 ? '<div class="gallery">' + f + '</div>' : f;
+      }
+      if (L.every(function (l) { return /^\s*[-*]\s+/.test(l); })) return '<ul>' + L.map(function (l) { return '<li>' + inline(l.replace(/^\s*[-*]\s+/, '')) + '</li>'; }).join('') + '</ul>';
+      if (L.every(function (l) { return /^\s*\d+[.)]\s+/.test(l); })) return '<ol>' + L.map(function (l) { return '<li>' + inline(l.replace(/^\s*\d+[.)]\s+/, '')) + '</li>'; }).join('') + '</ol>';
+      if (/^###\s+/.test(b)) { var h = L.shift().replace(/^###\s+/, ''); return '<h3>' + inline(h) + '</h3>' + (L.length ? '<p>' + inline(L.join(' ')) + '</p>' : ''); }
+      return '<p>' + inline(L.join(' ')) + '</p>';
+    }).join('');
+  }
+  function initContent() {
+    var cache = {};
+    $$('[data-md]').forEach(function (h) {
+      var url = h.getAttribute('data-md'), part = h.getAttribute('data-part'), optional = h.hasAttribute('data-hide-empty');
+      var todo = h.querySelector('.todo');
+      if (todo && !todo.querySelector('.where')) todo.insertAdjacentHTML('beforeend', '<span class="where">Write it in <code>' + url + '</code> under <code>## ' + part + '</code></span>');
+      cache[url] = cache[url] || fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(mdParts);
+      cache[url].then(function (map) {
+        var t = map[part] || '';
+        if (!t) return;
+        h.innerHTML = h.hasAttribute('data-inline') ? inline(t.replace(/\n+/g, ' ')) : mdRender(t);
+        h.hidden = false; h.classList.add('md-on');
+        initSlots(h);
+      }).catch(function () { /* file missing or opened from disk: keep the built-in fallback */ });
     });
   }
 
@@ -333,6 +403,7 @@
     buildHeader();
     buildFooter();
     initSlots();
+    initContent();
     initOptionalLinks();
     initResume();
     initLightbox();

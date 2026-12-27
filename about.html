@@ -37,14 +37,14 @@
           <div><dt>Email</dt><dd><a href="#" data-email data-show>email</a></dd></div>
           <div><dt>LinkedIn</dt><dd><a href="#" data-linkedin target="_blank" rel="noopener">Open profile ↗</a></dd></div>
         </dl>
-        <p class="hobbies-label">Outside engineering</p>
-        <ul class="hobbies" aria-label="Hobbies">
-          <li>Photography</li><li>Powerlifting</li><li>Deep diving</li><li>Calisthenics</li><li>Sketching</li><li>Rock climbing</li><li>Reading</li>
-        </ul>
+        <p class="hobbies-label">Outside the lab</p>
+        <div class="hobbies md" data-md="content/about.md" data-part="hobbies">
+          <ul><li>Photography</li><li>Powerlifting</li><li>Dødsing (Norwegian death diving)</li><li>Calisthenics</li><li>Sketching</li><li>Rock climbing</li><li>Cooking</li><li>Reading</li></ul>
+        </div>
       </div>
       <figure class="polaroid reveal">
         <div class="frame"><img data-slot="Portrait" src="assets/img/portrait.jpg" alt="Portrait of Cedric Pelletier" loading="lazy"></div>
-        <figcaption>Add a caption: where and when this was taken</figcaption>
+        <figcaption data-md="content/about.md" data-part="portrait-caption" data-inline></figcaption>
       </figure>
     </div>
   </div>
@@ -55,14 +55,16 @@
   <div class="wrap">
     <div class="story reveal">
       <p class="eyebrow"><span class="no">02</span>My story</p>
-      <div class="prose">
+      <div>
+        <div class="prose md" data-md="content/about.md" data-part="story">
         <p>I’m a mechanical engineering student at McGill University with an aerospace minor and a 3.94 GPA, based in Montréal. I like projects where a calculation turns into a part I can hold: I design it in CAD, print or machine it, and test it.</p>
-        <p>This year that meant a thrust test stand, a servo-driven camera mount, a drone documented in 21 engineering drawings, and the mold for a Raspberry Pi case. Away from the bench I lift, climb and dive, and I take photos and sketch.</p>
+        <p>I also like doing slightly ridiculous things for fun, like running a half marathon in the middle of a Canadian winter without training for it. I love a challenge, and I treat engineering the same way: pick something hard, try it, and measure how it went.</p>
+        </div>
         <p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
           <a class="btn btn-primary" href="#" data-email>Email me</a>
           <a class="btn btn-line" href="resume.html">View résumé</a>
         </p>
-        <div class="todo"><b>DRAFT</b>This is placeholder text. Replace it with your own story.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -76,16 +78,15 @@
         <p class="eyebrow"><span class="no">03</span>In pictures</p>
         <h2 class="title">Away from the bench.</h2>
       </div>
-      <p class="mono" style="font-size:12px;letter-spacing:.1em;color:var(--muted)">6 FRAMES</p>
     </div>
-    <div class="gallery">
+    <div class="md gallery-host" data-md="content/about.md" data-part="photos"><div class="gallery">
       <figure class="slot span2 reveal"><div class="frame" style="--ar:16/9"><img data-slot="Photo · Rock climbing" src="assets/img/about-1.jpg" alt="Rock climbing" loading="lazy"></div><figcaption>Rock climbing · add a caption</figcaption></figure>
       <figure class="slot reveal"><div class="frame"><img data-slot="Photo · Diving" src="assets/img/about-2.jpg" alt="Diving" loading="lazy"></div><figcaption>Diving · add a caption</figcaption></figure>
       <figure class="slot reveal"><div class="frame"><img data-slot="Photo · Photography" src="assets/img/about-3.jpg" alt="A photo I took" loading="lazy"></div><figcaption>Photography · add a caption</figcaption></figure>
       <figure class="slot reveal"><div class="frame"><img data-slot="Photo · Lifting" src="assets/img/about-4.jpg" alt="Powerlifting" loading="lazy"></div><figcaption>Powerlifting · add a caption</figcaption></figure>
       <figure class="slot reveal"><div class="frame"><img data-slot="Sketch" src="assets/img/about-5.jpg" alt="A sketch" loading="lazy"></div><figcaption>Sketching · add a caption</figcaption></figure>
       <figure class="slot reveal"><div class="frame"><img data-slot="Photo · Calisthenics" src="assets/img/about-6.jpg" alt="Calisthenics" loading="lazy"></div><figcaption>Calisthenics · add a caption</figcaption></figure>
-    </div>
+    </div></div>
   </div>
 </section>
 

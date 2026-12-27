@@ -415,11 +415,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px}
 .js .reveal.polaroid.in:hover{transform:rotate(0)}
 
 
-/* ---------- About: hobbies as one typographic line ---------- */
-.hobbies{list-style:none;padding:0;margin-top:12px;display:flex;flex-wrap:wrap;gap:2px 0;font:600 clamp(22px,2.6vw,32px)/1.25 var(--f-cond);letter-spacing:-.02em}
-.hobbies li{color:var(--ink);transition:color .15s}
-.hobbies li:not(:last-child)::after{content:"/";margin:0 .45em;color:var(--accent);font-weight:400}
-.hobbies li:hover{color:var(--accent-dark)}
+/* ---------- About: hobbies, kept quiet ---------- */
+.hobbies-label{margin-top:30px;font:600 11px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hobbies{margin-top:8px}
+.hobbies ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;column-gap:1.5em;font:400 18px/1.8 var(--f-sans);color:var(--ink-2)}
+.hobbies li{margin:0}
 
 /* ---------- Image zoom ---------- */
 .slot img[src]:not([data-nozoom]),.zoomable{cursor:zoom-in}
@@ -498,3 +498,22 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px}
 .slot.wide{margin-top:20px}
 
 .split .eq{font-size:12.5px;overflow-x:auto}
+
+/* ---------- Text from content/*.md ---------- */
+.md h3{margin:1.4em 0 0;font:700 20px/1.25 var(--f-cond);letter-spacing:-.01em;color:var(--ink)}
+.md ol{margin:14px 0 0;padding-left:22px;color:var(--ink-2)}
+.md a{color:var(--accent-dark);text-decoration:underline;text-underline-offset:2px}
+.md code{font-family:var(--f-mono);font-size:.92em}
+.md .eq{margin:16px 0 0}
+.md figure.slot{margin:18px 0 0}
+.md figure.one{max-width:560px}
+.md .gallery{margin-top:18px}
+.md .slot .frame{aspect-ratio:auto}
+.md .slot img,.md .slot video{height:auto;object-fit:contain}
+.md .slot .ph{min-height:200px}
+.md.more{max-width:none;margin-top:40px}
+.md.more p,.md.more ul,.md.more ol{max-width:70ch}
+.where{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.where code{font-family:var(--f-mono);font-size:.95em}
+.polaroid figcaption:empty{display:block;height:12px;padding:0}
+.gallery-host{max-width:none}
