@@ -30,8 +30,9 @@ Project galleries (numbered; add as many as the page has slots for):
 Drone engineering drawings (21 sheets, PNG, numbered with two digits):
   assets/img/drone-dwg-01.png ... drone-dwg-21.png
 
-About-page portrait:
+About-page portrait (shown as a polaroid) and the six "in pictures" frames:
   assets/img/portrait.jpg
+  assets/img/about-1.jpg ... about-6.jpg
 
 Résumé (put it in the top folder, next to index.html):
   resume.pdf
@@ -46,4 +47,4 @@ Tips
 - Resize photos to about 2000 px on the long side and keep each under 500 KB.
 - To check placeholder paths while editing, open any page with ?edit added
   to the address, for example projects.html?edit
-- Never put a phone number, home address, passwords or keys in this repository.
+- Keep home addresses, passwords and keys out of this repository. (Your phone number appears only inside your résumé, which is your choice.)

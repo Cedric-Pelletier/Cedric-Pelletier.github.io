@@ -375,7 +375,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px}
 .cv-actions .updated b{color:var(--ink)}
 .cv-sheet{position:relative;display:block;max-width:840px;margin:0 auto;background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(12,20,36,.12),0 24px 48px -18px rgba(12,20,36,.38),0 60px 110px -40px rgba(12,20,36,.34);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
 .cv-sheet img{display:block;width:100%;height:auto;border-radius:3px}
-.cv-sheet:hover{transform:translateY(-6px)}
+.cv-sheet{transform:rotate(-.5deg)}
+.cv-sheet:hover{transform:rotate(0) translateY(-6px)}
 .cv-sheet .open{position:absolute;right:14px;top:14px;padding:7px 12px;border-radius:99px;background:var(--navy);color:#fff;font:500 12px var(--f-mono);letter-spacing:.06em;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s}
 .cv-sheet:hover .open,.cv-sheet:focus-visible .open{opacity:1;transform:none}
 @media (hover:none){.cv-sheet .open{opacity:1;transform:none}}
@@ -394,6 +395,33 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px}
 .gal-3 .frame{aspect-ratio:1.414/1;background:#fff}
 .gal-3 img{object-fit:contain!important}
 .team-note{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid rgba(255,255,255,.3);border-radius:99px;font:500 12px var(--f-mono);letter-spacing:.06em;color:var(--on-dark-2)}
+
+/* ---------- About ---------- */
+.about-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(28px,6vw,80px);align-items:center}
+@media (max-width:860px){.about-hero{grid-template-columns:minmax(0,1fr)}}
+.contact{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px 0}
+.contact div{padding:2px 28px 2px 16px;border-left:1px solid var(--line)}
+.contact dt{font:400 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.contact dd{margin:4px 0 0;font-size:16px}
+.contact dd a{border-bottom:1px solid var(--accent)}
+.contact dd a:hover{color:var(--accent-dark)}
+.hobbies-label{margin-top:32px;font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark)}
+.hobbies{list-style:none;padding:0;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.hobbies li{padding:8px 16px;border:1px solid #B9C1CD;border-radius:99px;background:#fff;font-size:15px;color:var(--ink-2);transition:border-color .15s,transform .15s}
+.hobbies li:hover{border-color:var(--ink);transform:translateY(-2px)}
+.polaroid{margin:0;max-width:380px;justify-self:center;padding:14px 14px 0;background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(12,20,36,.12),0 28px 50px -22px rgba(12,20,36,.4);transform:rotate(2.2deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.polaroid:hover{transform:rotate(0)}
+.polaroid .frame{aspect-ratio:4/5;background:var(--slot);overflow:hidden}
+.polaroid img{display:block;width:100%;height:100%;object-fit:cover}
+.polaroid .ph{min-height:0;height:100%}
+.polaroid figcaption{padding:16px 6px 20px;text-align:center;font:italic 400 15px var(--f-sans);color:var(--muted)}
+.story{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,5vw,72px)}
+@media (max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
+.story .prose p{font-size:18px}
+.prose .todo{margin-top:22px}
+.js .reveal.polaroid{transform:translateY(16px) rotate(2.2deg)}
+.js .reveal.polaroid.in{transform:rotate(2.2deg)}
+.js .reveal.polaroid.in:hover{transform:rotate(0)}
 
 /* ---------- Scroll reveal ---------- */
 .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
