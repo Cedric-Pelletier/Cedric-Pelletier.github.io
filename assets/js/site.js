@@ -12,7 +12,7 @@
     name: 'Cedric Pelletier',
     location: 'Montréal, QC',
     email: 'cedric.pelletier@mail.mcgill.ca',
-    linkedin: 'https://www.linkedin.com/in/cedric-pelletier-83400834a/',
+    linkedin: 'https://www.linkedin.com/in/cedricpelletier/',
     resume: 'resume.pdf',
     // Shown on the résumé page. Change it whenever you upload a new resume.pdf
     // (and ask for a fresh preview image: assets/img/resume-preview.jpg).
