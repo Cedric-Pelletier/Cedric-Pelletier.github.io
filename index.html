@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedric Pelletier – Mechanical &amp; Aerospace Engineering Portfolio</title>
+<meta name="description" content="Cedric Pelletier, mechanical engineering student at McGill with an aerospace minor. Projects in testing, mechanisms and embedded hardware.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F4F5F7;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#0C1424}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #FF7A3D;outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.mono{font-family:'IBM Plex Mono',monospace}
+.grid-bg{background-color:#0C1424;color:#fff;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px}
+.btn{transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.navlink{font-size:15px;color:#C5CEDB;padding:12px 0}
+.navlink:hover{color:#fff}
+.row:hover{background:#16213A}
+.eyebrow{margin:0 0 14px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#B8400F}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:32px 56px;align-items:center}
+.fig{background:#E8ECF1;border:1px solid #D3D9E1;border-radius:14px;padding:clamp(12px,2vw,24px)}
+.fig svg{display:block;width:100%;height:auto}
+.tagrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:16px}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.1em;color:#B8400F}
+.status{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid #B9C1CD;border-radius:99px;font-size:13px;font-weight:500;background:#fff}
+.status i{width:8px;height:8px;border-radius:50%;background:#FF7A3D}
+.proj h3{margin:0;font-size:clamp(28px,3vw,38px);line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.lede{margin:14px 0 0;font-size:18px;line-height:1.5;color:#2B3546;text-wrap:pretty}
+.facts{margin-top:28px;display:grid;gap:20px}
+.lab{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:#4A5568;margin-bottom:6px}
+.facts p{margin:0;font-size:16px;line-height:1.55;color:#1B2536}
+.nums{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:12px;border-top:1px solid #D3D9E1;padding-top:20px}
+.nums b{display:block;font-size:26px;font-weight:600;letter-spacing:-.01em}
+.nums span{display:block;margin-top:4px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A5568}
+.chips{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 12px;background:#fff;border:1px solid #D3D9E1;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#2B3546}
+.card{background:#fff;border:1px solid #D3D9E1;border-radius:14px;padding:28px}
+.card h3{margin:10px 0 0;font-size:24px;font-weight:600;letter-spacing:-.01em}
+.card p{margin:12px 0 0;font-size:16px;line-height:1.55;color:#1B2536}
+.contact-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;padding:12px 8px;border-bottom:1px solid #2A3750}
+.contact-row .k{display:block;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:#AEBBCE}
+.contact-row .v{display:block;margin-top:4px;font-size:22px;font-weight:500}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="grid-bg">
+<div class="wrap">
+
+<nav style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:24px 0" aria-label="Main">
+<a href="#top" class="mono" style="font-size:15px;font-weight:500;letter-spacing:.02em">Cedric Pelletier</a>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px">
+<a class="navlink" href="#projects">Projects</a>
+<a class="navlink" href="#team">Team &amp; skills</a>
+<a class="navlink" href="#contact">Contact</a>
+<a class="btn" href="resume.pdf" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid #5B6B85;border-radius:8px;font-size:15px;font-weight:500">Résumé (PDF)</a>
+</div>
+</nav>
+
+<div id="top" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:40px 56px;align-items:center;padding:clamp(40px,7vw,88px) 0 clamp(40px,6vw,72px)">
+
+<div>
+<p class="mono" style="margin:0 0 24px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#FF8A4C">Mechanical engineering · Aerospace minor · McGill</p>
+<h1 style="margin:0;font-size:clamp(42px,6vw,76px);line-height:1.02;font-weight:600;letter-spacing:-.025em;text-wrap:balance">Design it.<br>Build it.<br><span style="color:#FF7A3D">Test it.</span></h1>
+<p style="margin:28px 0 0;max-width:520px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#C5CEDB;text-wrap:pretty">I’m Cedric, a third-year mechanical engineering student. I turn ideas into printed, machined and tested hardware, and I’m looking for a Summer 2027 engineering internship.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:36px">
+<a class="btn" href="#projects" style="display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;background:#FF7A3D;color:#0C1424;border-radius:8px;font-size:17px;font-weight:600">See the projects
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0C1424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+<a class="btn" href="#contact" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:1px solid #5B6B85;border-radius:8px;font-size:17px;font-weight:500">Get in touch</a>
+</div>
+</div>
+
+<div>
+<svg viewBox="0 0 640 300" role="img" aria-label="Technical drawing of an airfoil at an angle of attack, with chord dimension" style="display:block;width:100%;height:auto">
+<defs>
+<marker id="hA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#FF8A4C"/></marker>
+<marker id="hB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8FA1BA"/></marker>
+</defs>
+<g transform="translate(40,120) rotate(6)">
+<path d="M0.0,-0.0 L1.2,-5.6 L6.0,-11.3 L14.3,-16.9 L26.0,-22.3 L41.0,-27.5 L59.1,-32.2 L80.1,-36.4 L103.7,-39.7 L129.7,-42.2 L157.5,-43.8 L187.0,-44.4 L217.6,-43.9 L248.8,-42.6 L280.3,-40.5 L311.8,-37.9 L342.9,-34.8 L373.1,-31.4 L402.2,-27.6 L429.6,-23.8 L455.2,-19.9 L478.6,-16.0 L499.4,-12.4 L517.5,-9.1 L532.5,-6.2 L544.5,-3.9 L553.1,-2.1 L558.3,-1.1 L560.0,-0.7 L560.0,0.7 L558.2,0.8 L552.9,1.2 L544.1,1.8 L532.0,2.7 L516.7,3.8 L498.4,5.0 L477.4,6.4 L453.9,8.0 L428.3,9.7 L400.8,11.5 L371.8,13.3 L341.7,15.2 L310.9,17.0 L279.7,18.8 L248.5,20.3 L217.8,21.5 L188.1,22.6 L159.5,23.3 L132.4,23.7 L107.1,23.6 L83.9,23.0 L63.0,21.7 L44.8,19.8 L29.5,17.1 L17.1,13.8 L8.0,9.9 L2.3,5.3 L0.0,0.0 Z" fill="rgba(143,161,186,0.14)" stroke="#E6ECF5" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="-24" y1="0" x2="584" y2="0" stroke="#8FA1BA" stroke-width="1" stroke-dasharray="10 4 2 4"/>
+<line x1="0" y1="34" x2="0" y2="78" stroke="#8FA1BA" stroke-width="1"/>
+<line x1="560" y1="34" x2="560" y2="78" stroke="#8FA1BA" stroke-width="1"/>
+<line x1="6" y1="68" x2="554" y2="68" stroke="#8FA1BA" stroke-width="1" marker-start="url(#hB)" marker-end="url(#hB)"/>
+<text x="280" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#AEBBCE">chord c</text>
+</g>
+<line x1="8" y1="70" x2="86" y2="70" stroke="#FF8A4C" stroke-width="2" marker-end="url(#hA)"/>
+<line x1="8" y1="98" x2="86" y2="98" stroke="#FF8A4C" stroke-width="2" marker-end="url(#hA)"/>
+<text x="8" y="56" font-family="IBM Plex Mono, monospace" font-size="13" fill="#FF8A4C">V∞</text>
+<text x="40" y="282" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="1" fill="#8FA1BA">NACA 2412 · ILLUSTRATIVE</text>
+</svg>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));border-top:1px solid #2A3750">
+<div style="padding:28px 24px 32px 0"><div style="font-size:26px;font-weight:600;letter-spacing:-.01em">McGill University</div><div class="mono" style="margin-top:6px;font-size:13px;color:#AEBBCE">B.Eng. Mechanical · U2</div></div>
+<div style="padding:28px 24px 32px 0"><div style="font-size:26px;font-weight:600;letter-spacing:-.01em">3.9 / 4.0</div><div class="mono" style="margin-top:6px;font-size:13px;color:#AEBBCE">Current GPA</div></div>
+<div style="padding:28px 24px 32px 0"><div style="font-size:26px;font-weight:600;letter-spacing:-.01em">Aerostructures</div><div class="mono" style="margin-top:6px;font-size:13px;color:#AEBBCE">McGill Aerial Design team</div></div>
+<div style="padding:28px 0 32px 0"><div style="font-size:26px;font-weight:600;letter-spacing:-.01em">Summer 2027</div><div class="mono" style="margin-top:6px;font-size:13px;color:#AEBBCE">Seeking an internship</div></div>
+</div>
+
+</div>
+</header>
+
+<main>
+<!-- ============ PROJECTS ============ -->
+<section id="projects" style="padding:clamp(64px,9vw,112px) 0 clamp(24px,4vw,48px)">
+<div class="wrap">
+<div style="max-width:640px;margin-bottom:clamp(40px,6vw,72px)">
+<p class="eyebrow">Selected projects</p>
+<h2 style="margin:0;font-size:clamp(32px,4vw,48px);line-height:1.08;font-weight:600;letter-spacing:-.02em;text-wrap:balance">Three builds, each with the numbers behind it.</h2>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:clamp(56px,8vw,104px)">
+
+<!-- Project 01 -->
+<article class="proj">
+<div class="fig">
+<svg viewBox="0 0 480 320" role="img" aria-label="Side view of a thrust test tower: a column on a concrete block, a motor and propeller 0.8 metres above the base producing 147 newtons of thrust">
+<defs>
+<marker id="pA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#C2410C"/></marker>
+<marker id="pB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3A4556"/></marker>
+<pattern id="hatch1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#8A95A5" stroke-width="1.4"/></pattern>
+</defs>
+<rect x="120" y="252" width="240" height="30" fill="url(#hatch1)" stroke="#0C1424" stroke-width="1.6"/>
+<rect x="198" y="244" width="84" height="8" fill="#3A4556"/>
+<rect x="206" y="240" width="5" height="12" fill="#0C1424"/>
+<rect x="269" y="240" width="5" height="12" fill="#0C1424"/>
+<rect x="232" y="84" width="16" height="160" fill="#C9D2DC" stroke="#0C1424" stroke-width="1.6"/>
+<rect x="248" y="74" width="64" height="20" fill="#fff" stroke="#0C1424" stroke-width="1.6"/>
+<ellipse cx="322" cy="84" rx="5" ry="46" fill="#fff" stroke="#0C1424" stroke-width="1.6"/>
+<line x1="338" y1="84" x2="430" y2="84" stroke="#C2410C" stroke-width="3" marker-end="url(#pA)"/>
+<text x="340" y="68" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#9A3412">T = 147 N</text>
+<line x1="150" y1="84" x2="232" y2="84" stroke="#3A4556" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="150" y1="244" x2="198" y2="244" stroke="#3A4556" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="164" y1="90" x2="164" y2="238" stroke="#3A4556" stroke-width="1.2" marker-start="url(#pB)" marker-end="url(#pB)"/>
+<text x="150" y="168" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="14" fill="#2B3546">0.8 m</text>
+<text x="240" y="306" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="1" fill="#3A4556">CONCRETE-BLOCK MOUNT (PLANNED)</text>
+</svg>
+</div>
+<div>
+<div class="tagrow"><span class="tag">01 · TESTING &amp; STRUCTURES</span><span class="status"><i></i>In progress</span></div>
+<h3>Propeller thrust test tower</h3>
+<p class="lede">A stand to measure motor and propeller thrust up to 15 kgf, built to stay put at full load.</p>
+<div class="facts">
+<div><div class="lab">THE PROBLEM</div><p>At full thrust, 147 N acts 0.8 m above the base, an overturning moment of about 118 N·m against roughly 30 N of tower weight.</p></div>
+<div><div class="lab">THE DECISION</div><p>Replace the bolted aluminum column setup with a rigid concrete-block mount to add mass, cut vibration and stop tipping. Parts are made on a 3-axis CNC and 3D printers, choosing the cheapest metal that works.</p></div>
+</div>
+<div class="nums">
+<div><b>15 kgf</b><span>rated thrust</span></div>
+<div><b>0.8 m</b><span>thrust-line height</span></div>
+<div><b>≈118 N·m</b><span>moment at base</span></div>
+</div>
+<div class="chips"><span class="chip">Statics</span><span class="chip">Vibration</span><span class="chip">CNC machining</span><span class="chip">3D printing</span></div>
+</div>
+</article>
+
+<!-- Project 02 -->
+<article class="proj">
+<div class="fig">
+<svg viewBox="0 0 480 320" role="img" aria-label="Side view of a 3D-printed T-mount with a camera plate hinged at the top and tilted by a micro servo through a wire link">
+<defs>
+<marker id="cA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#C2410C"/></marker>
+<pattern id="hatch2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#8A95A5" stroke-width="1.4"/></pattern>
+</defs>
+<rect x="40" y="252" width="400" height="22" fill="url(#hatch2)" stroke="#0C1424" stroke-width="1.6"/>
+<rect x="150" y="236" width="190" height="16" fill="#C9D2DC" stroke="#0C1424" stroke-width="1.6"/>
+<circle cx="172" cy="244" r="3.5" fill="#0C1424"/>
+<circle cx="318" cy="244" r="3.5" fill="#0C1424"/>
+<rect x="300" y="140" width="14" height="96" fill="#C9D2DC" stroke="#0C1424" stroke-width="1.6"/>
+<rect x="336" y="168" width="68" height="48" fill="#3A4556" stroke="#0C1424" stroke-width="1.6"/>
+<circle cx="352" cy="180" r="8" fill="#fff" stroke="#0C1424" stroke-width="1.6"/>
+<g transform="translate(307,140) rotate(18)">
+<rect x="-130" y="-3" width="130" height="6" fill="#fff" stroke="#0C1424" stroke-width="1.6"/>
+<rect x="-116" y="-46" width="60" height="43" fill="#E6ECF5" stroke="#0C1424" stroke-width="1.6"/>
+<circle cx="-116" cy="-24" r="9" fill="#fff" stroke="#0C1424" stroke-width="1.6"/>
+</g>
+<line x1="352" y1="180" x2="250" y2="122" stroke="#C2410C" stroke-width="2" stroke-dasharray="5 3"/>
+<circle cx="307" cy="140" r="7" fill="#fff" stroke="#0C1424" stroke-width="2"/>
+<path d="M 222 96 A 90 90 0 0 1 258 70" fill="none" stroke="#C2410C" stroke-width="2" marker-end="url(#cA)"/>
+<text x="266" y="78" font-family="IBM Plex Mono, monospace" font-size="13" fill="#9A3412">tilt</text>
+<text x="322" y="132" font-family="IBM Plex Mono, monospace" font-size="12" fill="#2B3546">hinge</text>
+<text x="370" y="238" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#2B3546">SG90</text>
+<text x="190" y="228" font-family="IBM Plex Mono, monospace" font-size="12" fill="#2B3546">T-mount</text>
+<text x="240" y="304" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="1" fill="#3A4556">SIDE VIEW · SCHEMATIC</text>
+</svg>
+</div>
+<div>
+<div class="tagrow"><span class="tag">02 · MECHANISMS &amp; DFM</span><span class="status"><i></i>In design</span></div>
+<h3>Servo-tilt camera mount</h3>
+<p class="lede">A 3D-printed T-mount that tilts a small camera up and down with a micro servo.</p>
+<div class="facts">
+<div><div class="lab">THE PROBLEM</div><p>A print-in-place hinge needs the part printed upright, but the mounting screw holes need it printed flat.</p></div>
+<div><div class="lab">THE DECISION</div><p>Weighing a two-part design locked together after printing against one flat print with a simple axle pin. The hinge moves to the top of the plate so a stiff wire can replace a cable to the servo.</p></div>
+</div>
+<div class="nums">
+<div><b>30×20×20</b><span>camera, mm</span></div>
+<div><b>SG90</b><span>micro servo</span></div>
+<div><b>1 axis</b><span>tilt about Y</span></div>
+</div>
+<div class="chips"><span class="chip">CAD</span><span class="chip">Design for 3D printing</span><span class="chip">Mechanisms</span><span class="chip">Trade studies</span></div>
+</div>
+</article>
+
+<!-- Project 03 -->
+<article class="proj">
+<div class="fig">
+<svg viewBox="0 0 480 320" role="img" aria-label="A thin round music disk with an embedded NFC tag being inserted into a jukebox enclosure that reads it">
+<defs>
+<marker id="jA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#C2410C"/></marker>
+</defs>
+<rect x="268" y="80" width="170" height="170" rx="8" fill="#fff" stroke="#0C1424" stroke-width="1.8"/>
+<rect x="288" y="120" width="130" height="10" rx="3" fill="#0C1424"/>
+<path d="M 326 150 A 22 22 0 0 1 380 150" fill="none" stroke="#C2410C" stroke-width="2"/>
+<path d="M 314 160 A 36 36 0 0 1 392 160" fill="none" stroke="#C2410C" stroke-width="2" opacity="0.7"/>
+<circle cx="316" cy="214" r="2.6" fill="#3A4556"/><circle cx="330" cy="214" r="2.6" fill="#3A4556"/><circle cx="344" cy="214" r="2.6" fill="#3A4556"/>
+<circle cx="316" cy="226" r="2.6" fill="#3A4556"/><circle cx="330" cy="226" r="2.6" fill="#3A4556"/><circle cx="344" cy="226" r="2.6" fill="#3A4556"/>
+<text x="353" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#2B3546">ESP32 · MFRC522</text>
+<text x="394" y="231" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" fill="#2B3546">DFPlayer</text>
+<circle cx="130" cy="168" r="80" fill="#fff" stroke="#0C1424" stroke-width="1.8"/>
+<circle cx="130" cy="168" r="62" fill="none" stroke="#B9C1CD" stroke-width="1.2"/>
+<circle cx="130" cy="168" r="34" fill="#E6ECF5" stroke="#C2410C" stroke-width="2" stroke-dasharray="5 3"/>
+<circle cx="130" cy="168" r="10" fill="#E8ECF1" stroke="#0C1424" stroke-width="1.6"/>
+<text x="130" y="276" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#9A3412">NTAG213 · Ø18 mm</text>
+<path d="M 214 150 C 232 140 246 136 262 136" fill="none" stroke="#C2410C" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#jA)"/>
+<text x="240" y="304" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="1" fill="#3A4556">DISK + READER · SCHEMATIC</text>
+</svg>
+</div>
+<div>
+<div class="tagrow"><span class="tag">03 · EMBEDDED &amp; ENCLOSURE</span><span class="status"><i></i>Building</span></div>
+<h3>NFC disk jukebox</h3>
+<p class="lede">Slide in a 3D-printed disk and the box plays the track that disk belongs to.</p>
+<div class="facts">
+<div><div class="lab">THE PROBLEM</div><p>The disks have to be very slim and small, yet each must carry a tag the reader can find reliably.</p></div>
+<div><div class="lab">THE DECISION</div><p>An NTAG213 tag is embedded in every disk. An ESP32 reads it through an MFRC522 and triggers the track on a DFPlayer Mini. A plain USB supply saves space inside the small enclosure.</p></div>
+</div>
+<div class="nums">
+<div><b>Ø18 mm</b><span>NFC tag per disk</span></div>
+<div><b>ESP32</b><span>controller</span></div>
+<div><b>USB</b><span>powered</span></div>
+</div>
+<div class="chips"><span class="chip">Embedded systems</span><span class="chip">Electronics</span><span class="chip">Soldering</span><span class="chip">Enclosure design</span></div>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- ============ TEAM & SKILLS ============ -->
+<section id="team" style="padding:clamp(56px,8vw,96px) 0 clamp(64px,9vw,112px)">
+<div class="wrap">
+<div style="max-width:640px;margin-bottom:clamp(32px,5vw,48px)">
+<p class="eyebrow">Beyond solo projects</p>
+<h2 style="margin:0;font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:600;letter-spacing:-.02em;text-wrap:balance">Team work, teaching and tools.</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px">
+
+<div class="card">
+<div class="lab" style="margin:0">TEAM</div>
+<h3>McGill Aerial Design</h3>
+<p>Member of the aerostructures subteam, working toward a leadership role.</p>
+<!-- TODO: replace the next line with one real sentence about what you designed, built or tested -->
+<p style="font-size:15px;color:#4A5568;border:1px dashed #9AA5B5;border-radius:8px;padding:10px 12px">[Add one line: what you designed, built or tested for the team]</p>
+</div>
+
+<div class="card">
+<div class="lab" style="margin:0">TEACHING</div>
+<h3>Physics tutor</h3>
+<p>One-on-one physics tutoring for CEGEP students, and class material for younger high-school students. I have also presented to classes on how CEGEP works.</p>
+</div>
+
+<div class="card">
+<div class="lab" style="margin:0">TOOLKIT</div>
+<h3>What I build with</h3>
+<div class="chips" style="margin-top:16px">
+<span class="chip" style="background:#F4F5F7">FDM 3D printing</span>
+<span class="chip" style="background:#F4F5F7">3-axis CNC</span>
+<span class="chip" style="background:#F4F5F7">ESP32 &amp; sensors</span>
+<span class="chip" style="background:#F4F5F7">Soldering</span>
+<span class="chip" style="background:#F4F5F7">Statics &amp; load paths</span>
+<!-- TODO: replace with your CAD software, e.g. SolidWorks -->
+<span class="chip" style="border-style:dashed;border-color:#9AA5B5">[Your CAD software]</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+</main>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="grid-bg" style="padding:clamp(64px,9vw,112px) 0">
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:48px 72px;align-items:start">
+
+<div>
+<p class="mono" style="margin:0 0 14px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#FF8A4C">Let’s talk</p>
+<h2 style="margin:0;font-size:clamp(34px,4.6vw,56px);line-height:1.05;font-weight:600;letter-spacing:-.025em;text-wrap:balance">Hiring for Summer 2027? I’d like to hear about the work.</h2>
+<div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+<!-- TODO: replace this box with <img src="photo.jpg" alt="Cedric Pelletier" style="width:112px;height:140px;object-fit:cover;border-radius:10px"> -->
+<div class="mono" style="width:112px;height:140px;flex:none;border:1px dashed #5B6B85;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.4;color:#AEBBCE;padding:8px">[Your<br>photo]</div>
+<p style="margin:0;flex:1 1 260px;font-size:17px;line-height:1.6;color:#C5CEDB;text-wrap:pretty">I’m Cedric Pelletier, a mechanical engineering student at McGill with an aerospace minor, based in Québec. Outside class I design and build my own hardware, and I’m working toward graduate study in aerospace engineering.</p>
+</div>
+</div>
+
+<div style="border-top:1px solid #2A3750">
+<!-- TODO: replace both the href and the visible text with your personal email -->
+<a class="row contact-row" href="mailto:your-email@example.com"><span><span class="k">EMAIL</span><span class="v">your-email@example.com</span></span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF8A4C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<!-- TODO: replace href and text with your LinkedIn URL -->
+<a class="row contact-row" href="https://www.linkedin.com/in/your-name"><span><span class="k">LINKEDIN</span><span class="v">linkedin.com/in/your-name</span></span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF8A4C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<!-- Upload your résumé to the repo as resume.pdf -->
+<a class="row contact-row" href="resume.pdf"><span><span class="k">RÉSUMÉ</span><span class="v">Download PDF</span></span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF8A4C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+</div>
+
+</div>
+</section>
+
+<footer style="background:#080E1A;color:#AEBBCE;padding:28px 0">
+<div class="wrap mono" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:13px">
+<span>© 2026 Cedric Pelletier</span>
+<span>Québec, Canada</span>
+</div>
+</footer>
+
+</body>
+</html>
