@@ -19,7 +19,7 @@ The camera is about 30 × 20 × 20 mm. A print-in-place hinge has to be printed 
 - Mostly finished; a better cable for the servo linkage is still to find.
 
 ## motor-arm
-A thrust test stand that has to hold a motor and propeller still at up to 15 kgf (about 147 N).
+In progress. A thrust test stand that has to hold a motor and propeller still at up to 15 kgf (about 147 N).
 
 ### The problem
 The bolted aluminum column sways when the motor runs, so the thrust readings are noisy and not repeatable. With the thrust line 0.8 m up, it also wants to tip.

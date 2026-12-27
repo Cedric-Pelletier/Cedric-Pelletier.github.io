@@ -34,4 +34,4 @@ I also like doing slightly ridiculous things for fun, like running a half marath
 ![Photography](assets/img/about-photo-01.jpg | assets/img/about-photo-02.jpg | assets/img/about-photo-03.jpg | assets/img/about-photo-04.jpg | assets/img/about-photo-05.jpg | assets/img/about-photo-06.jpg | assets/img/about-photo-07.jpg | assets/img/about-photo-08.jpg | assets/img/about-photo-09.jpg | assets/img/about-photo-10.jpg | assets/img/about-photo-11.jpg | assets/img/about-photo-12.jpg)
 ![Powerlifting](assets/img/about-4.jpg)
 ![Sketching](assets/img/about-5.jpg)
-![Cooking](assets/img/cooking-1.jpg + assets/img/cooking-2.jpg)
+![Cooking](assets/img/cooking-1.jpg)
