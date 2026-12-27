@@ -6,7 +6,8 @@
 <title>Rigid motor arm – Cedric Pelletier</title>
 <meta name="description" content="A thrust test stand for motors and propellers up to 15 kgf: overturning-moment calculation, stiffness check and the move to a rigid concrete-block mount.">
 <meta name="theme-color" content="#0C1424">
-<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/site.js" defer></script>
@@ -20,166 +21,155 @@
   <div class="wrap">
     <p class="crumbs"><a href="index.html">Home</a> / <a href="projects.html">Projects</a> / 02</p>
     <h1>Rigid motor arm</h1>
-    <p class="sum">A thrust test stand that has to hold a motor and propeller still while it pulls up to 15 kgf. At that load the stand tries to tip and shake, so the mount has to be rigid.</p>
-    <p style="margin-top:22px"><span class="chip"><i></i>In progress</span></p>
+    <p class="sum">A thrust test stand that has to hold a motor and propeller still while it pulls up to 15 kgf. Today it shakes. This page shows why, and the heavier base I designed to fix it.</p>
     <dl class="facts">
       <div><dt>Type</dt><dd>Test rig · structures</dd></div>
       <div><dt>Rated thrust</dt><dd>Up to 15 kgf (about 147 N)</dd></div>
       <div><dt>Thrust line</dt><dd>0.8 m above the base</dd></div>
-      <div><dt>Made with</dt><dd>3-axis CNC, 3D printing</dd></div>
+      <div><dt>Status</dt><dd>Base designed, build in progress</dd></div>
     </dl>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap">
-    <div class="doc">
-      <nav class="toc" aria-label="On this page">
-        <ol>
-          <li><a href="#problem"><span class="n">01</span>Problem</a></li>
-          <li><a href="#process"><span class="n">02</span>Process</a></li>
-          <li><a href="#calcs"><span class="n">03</span>Calculations</a></li>
-          <li><a href="#decisions"><span class="n">04</span>Decisions</a></li>
-          <li><a href="#results"><span class="n">05</span>Build &amp; results</a></li>
-          <li><a href="#gallery"><span class="n">06</span>Gallery</a></li>
-          <li><a href="#lessons"><span class="n">07</span>Lessons</a></li>
-        </ol>
-      </nav>
+  <div class="wrap narrow-col">
 
-      <div>
-        <section class="sec" id="problem">
-          <p class="eyebrow"><span class="no">01</span>The problem</p>
-          <h2>The stand shakes before it measures</h2>
-          <figure class="slot">
-            <div class="frame vidframe" style="--ar:16/9"><video controls muted loop playsinline preload="metadata" data-slot="Video · Stand oscillating under load"><source src="assets/video/motor-arm-oscillation.mp4" type="video/mp4"></video></div>
-            <figcaption>Video · the current bolted column oscillating while the motor runs</figcaption>
-          </figure>
-          <div class="prose">
-            <p>A thrust stand only gives good data if it stays still. The current version is a hollow aluminum column on a bolted base plate (M5 bolts), with the thrust line about 0.8 m up and a total weight of roughly 30 N. When the motor and propeller run, the column sways, as the video shows.</p>
-            <p>At up to 15 kgf of thrust (about 147 N), that motion causes three problems.</p>
-          </div>
-          <div class="why">
-            <div class="card"><p class="eyebrow">Measurement</p><h3>Noisy, unrepeatable thrust</h3><p>The sensor reads the motion of the column as well as the propeller’s thrust, so two runs at the same throttle do not agree.</p></div>
-            <div class="card"><p class="eyebrow">Resonance</p><h3>The stand can amplify itself</h3><p>If the propeller’s rotation frequency lands near the column’s natural frequency, the sway grows instead of dying out.</p></div>
-            <div class="card"><p class="eyebrow">Safety</p><h3>Tipping at full thrust</h3><p>The overturning moment at 15 kgf is far larger than the weight of the stand can resist (see the calculation).</p></div>
-          </div>
-          <p class="eq-label">Why the propeller can excite the column</p>
-          <div class="eq">
-            f_rotation = RPM / 60&nbsp;&nbsp;<span class="c">// e.g. 3000 RPM = 50 Hz (example)</span><br>
-            resonance risk when f_rotation ≈ f₁ <span class="c">// f₁ = first bending frequency of the column</span>
-          </div>
-          <h3>Requirements for the new mount</h3>
-          <ul class="reqs">
-            <li>Repeatable thrust readings between runs</li>
-            <li>No tipping or sliding at 147 N and a 0.8 m thrust line</li>
-            <li>Vibration low enough that the sensor reads thrust, not sway</li>
-            <li>Parts made on a 3-axis CNC or 3D printer, in whichever of brass, aluminum or copper works at the lowest cost</li>
-          </ul>
-          <div class="callouts">
-            <div class="callout"><b>147 N</b><span>full thrust (15 kgf)</span></div>
-            <div class="callout"><b>0.8 m</b><span>thrust-line height</span></div>
-            <div class="callout"><b>≈30 N</b><span>current tower weight</span></div>
-            <div class="callout"><b>M5</b><span>base-plate bolts</span></div>
-          </div>
-          <div class="todo"><b>ADD</b>What the video shows in one sentence: the throttle level where the sway starts and roughly how far the top moves.</div>
-        </section>
-
-        <section class="sec" id="process">
-          <p class="eyebrow"><span class="no">02</span>Design process</p>
-          <h2>From a bolted column to a rigid base</h2>
-          <ol class="steps">
-            <li><b>First version</b><span>A hollow aluminum column bolted to a base plate with M5 bolts, with the motor and propeller 0.8 m above the base.</span></li>
-            <li><b>Check the loads</b><span>Compare the overturning moment at full thrust with what the stand’s own weight can resist (calculation below).</span></li>
-            <li><b>Rigid-mount concept</b><span>Make a concrete block the support. It adds mass, adds stiffness and damps vibration.</span></li>
-            <li><b>Parts and materials</b><span>Make the interface parts on the 3-axis CNC or the 3D printers. Choose among brass, aluminum and copper by cost.</span></li>
-            <li><b>Next: build and run the first test</b><span>Mount the motor, run up in steps, and compare readings with and without the concrete base.</span></li>
-          </ol>
-          <div class="gallery">
-            <figure class="slot"><div class="frame"><img data-slot="Photo · Current tower" src="assets/img/motor-arm-1.jpg" alt="The current aluminum thrust tower" loading="lazy"></div><figcaption>Fig. 1 · Current bolted tower</figcaption></figure>
-            <figure class="slot"><div class="frame"><img data-slot="Sketch · Concrete mount" src="assets/img/motor-arm-2.jpg" alt="Sketch of the planned concrete-block mount" loading="lazy"></div><figcaption>Fig. 2 · Planned concrete-block mount</figcaption></figure>
-          </div>
-        </section>
-
-        <section class="sec" id="calcs">
-          <p class="eyebrow"><span class="no">03</span>Calculations</p>
-          <h2>The weight of the stand cannot hold it down</h2>
-          <p class="eq-label">Overturning moment at full thrust</p>
-          <div class="eq">
-            T = 15 kgf × 9.81 m/s² ≈ 147 N<br>
-            M = T · h = 147 N × 0.8 m <span class="r">= 117.6 N·m</span>
-          </div>
-          <p class="eq-label">Can the stand’s own weight resist it?</p>
-          <div class="eq">
-            M_resist = W · (b / 2)&nbsp;&nbsp;<span class="c">// W ≈ 30 N, b: base width</span><br>
-            b_required = 2M / W = 2 × 117.6 / 30 <span class="r">≈ 7.8 m</span>
-          </div>
-          <div class="prose"><p>A base nearly 8 m wide is not an option, so weight alone cannot keep the stand down at full thrust. The base has to be much heavier or held down positively, which is why the plan is a concrete block.</p></div>
-          <p class="eq-label">Stiffness and vibration (to complete)</p>
-          <div class="eq">
-            k = 3·E·I / L³&nbsp;&nbsp;<span class="c">// cantilever tip stiffness</span><br>
-            δ = T / k = T·L³ / (3·E·I)&nbsp;&nbsp;<span class="c">// tip deflection at full thrust</span><br>
-            f₁ ≈ (1 / 2π) · √(k / m_eff)&nbsp;&nbsp;<span class="c">// first bending frequency</span>
-          </div>
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>Quantity</th><th>Symbol</th><th>Value</th><th>Source</th></tr></thead>
-              <tbody>
-                <tr><td>Column outer / inner diameter</td><td>D, d</td><td class="ph-cell">[to add]</td><td>Measured</td></tr>
-                <tr><td>Second moment of area</td><td>I</td><td class="ph-cell">[to add]</td><td>Calculated</td></tr>
-                <tr><td>Elastic modulus of the alloy</td><td>E</td><td class="ph-cell">[to add]</td><td>Datasheet</td></tr>
-                <tr><td>Effective moving mass</td><td>m_eff</td><td class="ph-cell">[to add]</td><td>Estimated</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="todo"><b>ADD</b>The bolt check (tension per M5 bolt from the 117.6 N·m moment) and the results of the stiffness calculation.</div>
-        </section>
-
-        <section class="sec" id="decisions">
-          <p class="eyebrow"><span class="no">04</span>Decisions &amp; trade-offs</p>
-          <h2>Why a concrete block</h2>
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>Option</th><th>Mass</th><th>Stiffness</th><th>Verdict</th></tr></thead>
-              <tbody>
-                <tr><td>Bolted aluminum column (current)</td><td>≈30 N total</td><td>Bolted joint at the base plate</td><td>Cannot resist 117.6 N·m by weight</td></tr>
-                <tr><td>Concrete-block mount (planned)</td><td>Large added mass</td><td>Rigid base</td><td>Targets low vibration and no tipping</td></tr>
-                <tr><td>Interface parts in brass, aluminum or copper</td><td>n/a</td><td>n/a</td><td>Pick the cheapest that works</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="todo"><b>ADD</b>Block dimensions and mass, how the column attaches to it, and the metal you chose with its price per part.</div>
-        </section>
-
-        <section class="sec" id="results">
-          <p class="eyebrow"><span class="no">05</span>Build &amp; results</p>
-          <h2>What the first tests showed</h2>
-          <div class="todo"><b>ADD</b>Thrust readings, vibration before and after the concrete base, and anything that moved or failed.</div>
-          <figure class="slot"><div class="frame" style="--ar:16/9"><video controls preload="metadata" playsinline data-slot="Video · Test run"><source src="assets/video/motor-arm-demo.mp4" type="video/mp4"></video></div><figcaption>Video · test run</figcaption></figure>
-        </section>
-
-        <section class="sec" id="gallery">
-          <p class="eyebrow"><span class="no">06</span>Gallery</p>
-          <h2>Photos and drawings</h2>
-          <div class="gallery">
-            <figure class="slot"><div class="frame"><img data-slot="Photo · Motor and propeller" src="assets/img/motor-arm-3.jpg" alt="Motor and propeller on the stand" loading="lazy"></div><figcaption>Fig. 3 · Motor and propeller</figcaption></figure>
-            <figure class="slot"><div class="frame"><img data-slot="Photo · CNC parts" src="assets/img/motor-arm-4.jpg" alt="Parts machined on the CNC" loading="lazy"></div><figcaption>Fig. 4 · CNC parts</figcaption></figure>
-            <figure class="slot"><div class="frame"><img data-slot="Photo · Concrete block" src="assets/img/motor-arm-5.jpg" alt="The concrete block base" loading="lazy"></div><figcaption>Fig. 5 · Concrete block</figcaption></figure>
-            <figure class="slot"><div class="frame"><img data-slot="Drawing · Assembly" src="assets/img/motor-arm-6.jpg" alt="Assembly drawing of the stand" loading="lazy"></div><figcaption>Fig. 6 · Assembly drawing</figcaption></figure>
-          </div>
-        </section>
-
-        <section class="sec" id="lessons">
-          <p class="eyebrow"><span class="no">07</span>Lessons</p>
-          <h2>What I’d change next time</h2>
-          <div class="todo"><b>ADD</b>Two or three honest takeaways from building and testing.</div>
-        </section>
-
-        <nav class="pn" aria-label="More projects">
-          <a href="project-camera-mount.html"><small>Previous · 01</small><b>← 3D-printed camera mount</b></a>
-          <a class="next" href="project-drone.html"><small>Next · 03</small><b>Drone with 21 drawings →</b></a>
-        </nav>
+    <section class="sec" id="problem">
+      <p class="eyebrow"><span class="no">01</span>The problem</p>
+      <h2>The stand shakes before it measures</h2>
+      <div class="split">
+        <figure class="slot vid-portrait">
+          <div class="frame" style="--ar:9/16"><video controls muted loop playsinline preload="metadata" poster="assets/video/motor-arm-oscillation.jpg" data-slot="Video · Stand oscillating under load"><source src="assets/video/motor-arm-oscillation.mp4" type="video/mp4"></video></div>
+          <figcaption>The current stand, clamped to a table, wiggling while the motor runs</figcaption>
+        </figure>
+        <div class="prose">
+          <p>A thrust stand only gives good data if it stays still. Mine is a hollow aluminum column on a bolted base plate, with the motor and propeller 0.8 m up. When the motor runs, the whole column sways, as the video shows.</p>
+          <p>That ruins the measurement, because the load sensor reads the motion of the column as well as the propeller’s thrust. It is also a safety problem: at 147 N the stand wants to tip.</p>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="sec" id="why">
+      <p class="eyebrow"><span class="no">02</span>Why it wiggles</p>
+      <h2>A tall spring with a motor on top</h2>
+      <div class="prose">
+        <p>Three things combine.</p>
+      </div>
+      <ol class="steps">
+        <li><b>The column is a cantilever.</b><span>It is fixed at the bottom and free at the top, with all the load at the tip. A 0.8 m column pushed sideways at the tip bends like a diving board, and the joint at the base (bolts and a plate, clamped to a table) gives a little as well.</span></li>
+        <li><b>Spring plus mass means a natural frequency.</b><span>Any mass on a spring has a rate at which it likes to swing, f₁ = (1/2π)·√(k/m). A stiffer base raises it, and more mass lowers it. A bolted aluminum structure has very little damping, so once it swings it keeps swinging.</span></li>
+        <li><b>The propeller pushes in a rhythm.</b><span>No propeller is perfectly balanced, and each blade passing through the air gives a small pulse, so the push is not perfectly steady. It repeats once per turn (RPM / 60 times a second) and again for every blade. If that rate comes near f₁, each pulse arrives just as the column is already moving the same way. The motion builds up. That is resonance.</span></li>
+      </ol>
+      <p class="eq-label">The two numbers that decide it</p>
+      <div class="eq">
+        f_push = RPM / 60&nbsp;&nbsp;<span class="c">// once-per-turn push; blade-pass is a multiple of this</span><br>
+        r = f_push / f₁<br>
+        amplification = 1 / √( (1 − r²)² + (2ζr)² )&nbsp;&nbsp;<span class="c">// ζ: damping ratio, small for bolted metal</span><br>
+        <span class="r">worst case at r ≈ 1:</span> amplification ≈ 1 / (2ζ)
+      </div>
+      <p class="demo-lead">Try it. Slow the propeller down, speed it up, and stiffen the base.</p>
+
+      <div class="tower" id="tower">
+        <div class="stage-svg">
+          <svg viewBox="0 0 260 340" role="img" aria-label="Animated side view of a column swaying at the top, in slow motion">
+            <rect x="40" y="318" width="180" height="14" fill="#34332F"/>
+            <rect x="96" y="300" width="68" height="18" fill="#5A5852"/>
+            <path id="t-col" d="M130 300 L130 60" fill="none" stroke="#EEECE6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <g id="t-prop" transform="translate(130 60)">
+              <ellipse cx="0" cy="0" rx="38" ry="5" fill="#FF4D12"/>
+              <circle cx="0" cy="0" r="7" fill="#EEECE6"/>
+            </g>
+            <g id="t-arrow" transform="translate(130 60)" stroke="#FF4D12" fill="none" stroke-width="2.5"><path d="M0 -26 L58 -26 M48 -32 L58 -26 L48 -20"/></g>
+            <text x="190" y="36" fill="#9A978E" font-size="11" font-family="Archivo Wide, sans-serif" letter-spacing="1">THRUST</text>
+            <text x="12" y="334" fill="#9A978E" font-size="9.5" font-family="Archivo Wide, sans-serif" letter-spacing="1">SLOW MOTION ÷10</text>
+          </svg>
+        </div>
+        <div class="ctl">
+          <div>
+            <label for="t-rpm">Propeller speed <output id="t-orpm">1500 RPM</output></label>
+            <input id="t-rpm" type="range" min="300" max="6000" step="30" value="1500">
+          </div>
+          <div>
+            <label for="t-k">Base stiffness <output id="t-ok">1.0×</output></label>
+            <input id="t-k" type="range" min="1" max="6" step="0.1" value="1">
+          </div>
+          <div class="read">
+            <div><b id="t-fp">25 Hz</b><span>Push rate</span></div>
+            <div><b id="t-f1">25 Hz</b><span>Natural freq.</span></div>
+            <div><b id="t-sway">1.0×</b><span>Sway vs today</span></div>
+          </div>
+          <svg class="curve" viewBox="0 0 300 116" role="img" aria-label="Resonance curve with a marker for the current setting">
+            <line x1="12" y1="104" x2="288" y2="104" stroke="#5A5852"/>
+            <path id="t-curve" d="" fill="none" stroke="#9A978E" stroke-width="1.6"/>
+            <circle id="t-dot" r="6" cx="12" cy="104" fill="#FF4D12"/>
+            <text x="12" y="116" fill="#9A978E" font-size="8.5" font-family="Archivo Wide, sans-serif" letter-spacing=".8">PUSH RATE ÷ NATURAL FREQUENCY</text>
+          </svg>
+          <p class="verdict" id="t-verdict" aria-live="polite"></p>
+          <p class="note">Illustrative model: damping 4% and a 25 Hz natural frequency are assumed, not measured. Real values need a tap test or an accelerometer on the stand.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="design">
+      <p class="eyebrow"><span class="no">03</span>The fix</p>
+      <h2>Bolt the column to a block of concrete</h2>
+      <div class="prose">
+        <p>Mass keeps it from tipping, and a stiff, heavy base raises the natural frequency while soaking up vibration. I scored ideas on three things: cost, effectiveness and how much vibration they remove.</p>
+      </div>
+      <div class="split flip">
+        <figure class="slot"><div class="frame" style="--ar:1600/1041"><img data-slot="Sketch · Design iteration" src="assets/img/motor-arm-concept-1.jpg" alt="Sketch of the first concrete-base concept" loading="lazy" style="object-fit:contain;background:#fff"></div><figcaption>First idea: about 150 kg of concrete in a plastic container, with M12 rods welded to the base plate</figcaption></figure>
+        <figure class="slot"><div class="frame" style="--ar:1067/1280"><img data-slot="Sketch · Final concept" src="assets/img/motor-arm-concept-2.jpg" alt="Sketch of the final cast-block design" loading="lazy" style="object-fit:contain;background:#fff"></div><figcaption>Final: a 100 kg cast block, 0.73 by 0.25 by 0.232 m, with a CNC steel plate and welded M12 rods</figcaption></figure>
+      </div>
+      <p class="more">Click any picture to zoom.</p>
+    </section>
+
+    <section class="sec" id="calcs">
+      <p class="eyebrow"><span class="no">04</span>Calculations</p>
+      <h2>How heavy does the base need to be?</h2>
+      <p class="eq-label">Overturning moment at full thrust</p>
+      <div class="eq">
+        T = 15 kgf ≈ 147 N, thrust line 0.8 m above the base<br>
+        M₀ = 147 · (0.8 + y)&nbsp;&nbsp;<span class="c">// y: block height, since the tipping edge is at the bottom of the block</span>
+      </div>
+      <p class="eq-label">Restoring moment, with a safety factor of 2.5</p>
+      <div class="eq">
+        M_R = (30 N + W) · (L / 2)&nbsp;&nbsp;<span class="c">// 30 N tower, W block weight, L block length</span><br>
+        <span class="r">2.5 · M₀ ≤ M_R</span><br>
+        W = ρ · g · L · w · y&nbsp;&nbsp;<span class="c">// ρ = 2300 kg/m³, w = 4/5 L, y = 0.25 m</span>
+      </div>
+      <div class="callouts">
+        <div class="callout"><b>0.55 m</b><span>block length L</span></div>
+        <div class="callout"><b>140 kg</b><span>block mass, W ≈ 1370 N</span></div>
+        <div class="callout"><b>61 L</b><span>concrete volume</span></div>
+        <div class="callout"><b>117.6 N·m</b><span>moment on the bolts</span></div>
+      </div>
+      <figure class="slot wide"><div class="frame" style="--ar:2000/914"><img data-slot="Calculation sheet · Tipping" src="assets/img/motor-arm-calc.jpg" alt="Hand calculation of the block size so the stand does not tip" loading="lazy" style="object-fit:contain;background:#fff"></div><figcaption>Hand calculation: how large the block must be so the stand does not tip</figcaption></figure>
+
+      <h3 class="sub">Do the bolts hold?</h3>
+      <div class="split flip">
+        <div class="prose">
+          <p>The column bolts to the base plate with M5 bolts. The sideways force (147 N) and the tower weight (30 N) are small for M5 bolts. The moment is what matters: 0.8 m × 147 N = 117.6 N·m tries to lift the bolts on one side.</p>
+          <p>Treating the plate as pivoting about its edge, the most loaded bolt (100 mm from the pivot) carries about <b>989 N</b>. An 8.8-grade M5 bolt takes about 8 kN, so the factor of safety is about <b>8</b>.</p>
+          <p class="eq-label">Bolt load</p>
+          <div class="eq">F = M · d / Σ(dᵢ²)&nbsp;&nbsp;<span class="c">// d: bolt distance from the pivot</span><br>&nbsp;&nbsp;= 117.6 · 0.100 / (0.018² + 0.04² + 0.1²) ≈ 986 N<br><span class="r">+ a few N from the tower weight ≈ 989 N</span></div>
+        </div>
+        <figure class="slot"><div class="frame" style="--ar:1063/1233"><img data-slot="Analysis sheet · Loads and bolts" src="assets/img/motor-arm-analysis.jpg" alt="Annotated sheet of loads, bracket drawing and bolt check" loading="lazy" style="object-fit:contain;background:#fff"></div><figcaption>Loads, bracket drawing (6 mm walls) and the bolt check</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec" id="next">
+      <p class="eyebrow"><span class="no">05</span>Next</p>
+      <h2>Build it, then measure the difference</h2>
+      <div class="prose">
+        <p>Cast the block in a plywood and epoxy mold, machine the steel plate on the CNC, then run the motor up in steps and compare the readings with the old stand.</p>
+      </div>
+      <div class="todo"><b>ADD</b>Results once tested: thrust repeatability, vibration before and after, and what you would change.</div>
+    </section>
+
+    <nav class="pn" aria-label="More projects">
+      <a href="project-camera-mount.html"><small>Previous · 01</small><b>← 3D-printed camera mount</b></a>
+      <a class="next" href="project-drone.html"><small>Next · 03</small><b>Drone with 21 drawings →</b></a>
+    </nav>
   </div>
 </section>
 </main>

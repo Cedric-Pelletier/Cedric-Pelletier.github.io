@@ -6,7 +6,8 @@
 <title>3D-printed camera mount – Cedric Pelletier</title>
 <meta name="description" content="A T-shaped 3D-printed mount that tilts a small camera with a micro servo: requirements, hinge trade-offs and torque calculations.">
 <meta name="theme-color" content="#0C1424">
-<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/site.js" defer></script>
@@ -21,7 +22,7 @@
     <p class="crumbs"><a href="index.html">Home</a> / <a href="projects.html">Projects</a> / 01</p>
     <h1>3D-printed camera mount</h1>
     <p class="sum">A T-shaped printed mount that tilts a small camera up and down with a micro servo. The hard part is a hinge that prints well and still lets the mount screw down flat.</p>
-    <p style="margin-top:22px"><span class="chip"><i></i>In design</span></p>
+    <p style="margin-top:22px"><span class="chip"><i></i>Prototype built</span></p>
     <dl class="facts">
       <div><dt>Type</dt><dd>Mechanism · design for 3D printing</dd></div>
       <div><dt>Actuator</dt><dd>SG90-style micro servo</dd></div>
@@ -34,17 +35,6 @@
 <section class="section">
   <div class="wrap">
     <div class="doc">
-      <nav class="toc" aria-label="On this page">
-        <ol>
-          <li><a href="#problem"><span class="n">01</span>Problem</a></li>
-          <li><a href="#process"><span class="n">02</span>Process</a></li>
-          <li><a href="#calcs"><span class="n">03</span>Calculations</a></li>
-          <li><a href="#decisions"><span class="n">04</span>Decisions</a></li>
-          <li><a href="#results"><span class="n">05</span>Build &amp; results</a></li>
-          <li><a href="#gallery"><span class="n">06</span>Gallery</a></li>
-          <li><a href="#lessons"><span class="n">07</span>Lessons</a></li>
-        </ol>
-      </nav>
 
       <div>
         <section class="sec" id="problem">
@@ -77,9 +67,9 @@
             <li><b>Where the hinge goes on the plate</b><span>Middle, bottom or top. Leaning toward the top, because it lets a stiff metal wire replace a cable between the servo and the plate.</span></li>
             <li><b>Next: prototype and test</b><span>Print the leading option, check the fit, and measure the tilt range.</span></li>
           </ol>
-          <div class="gallery">
-            <figure class="slot"><div class="frame"><img data-slot="CAD · Hinge options" src="assets/img/camera-mount-1.jpg" alt="CAD view of the hinge options" loading="lazy"></div><figcaption>Fig. 1 · Hinge options in CAD</figcaption></figure>
-            <figure class="slot"><div class="frame"><img data-slot="Sketch · Linkage" src="assets/img/camera-mount-2.jpg" alt="Sketch of the servo-to-plate linkage" loading="lazy"></div><figcaption>Fig. 2 · Servo-to-plate linkage</figcaption></figure>
+          <div class="split flip">
+            <figure class="slot"><div class="frame" style="--ar:3/4"><img data-slot="Photo · Prototype, level" src="assets/img/camera-mount-1.jpg" alt="Printed camera mount with the camera plate level" loading="lazy"></div><figcaption>Prototype with the camera plate level: red base and servo, blue hinged camera plate</figcaption></figure>
+            <figure class="slot"><div class="frame" style="--ar:3/4"><img data-slot="Photo · Prototype, tilted" src="assets/img/camera-mount-2.jpg" alt="Printed camera mount with the camera plate tilted down" loading="lazy"></div><figcaption>Same mount with the plate tilted down</figcaption></figure>
           </div>
         </section>
 
