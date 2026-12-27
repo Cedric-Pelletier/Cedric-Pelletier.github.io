@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-printed camera mount – Cedric Pelletier</title>
+<meta name="description" content="A T-shaped 3D-printed mount that tilts a small camera with a micro servo: requirements, hinge trade-offs and torque calculations.">
+<meta name="theme-color" content="#0C1424">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body data-page="project">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+
+<main id="main">
+<section class="pagehead">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> / <a href="projects.html">Projects</a> / 01</p>
+    <h1>3D-printed camera mount</h1>
+    <p class="sum">A T-shaped printed mount that tilts a small camera up and down with a micro servo. The hard part is a hinge that prints well and still lets the mount screw down flat.</p>
+    <p style="margin-top:22px"><span class="chip"><i></i>In design</span></p>
+    <dl class="facts">
+      <div><dt>Type</dt><dd>Mechanism · design for 3D printing</dd></div>
+      <div><dt>Actuator</dt><dd>SG90-style micro servo</dd></div>
+      <div><dt>Payload</dt><dd>Camera, about 30 × 20 × 20 mm</dd></div>
+      <div><dt>Motion</dt><dd>Tilt about the y-axis</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="doc">
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#problem"><span class="n">01</span>Problem</a></li>
+          <li><a href="#process"><span class="n">02</span>Process</a></li>
+          <li><a href="#calcs"><span class="n">03</span>Calculations</a></li>
+          <li><a href="#decisions"><span class="n">04</span>Decisions</a></li>
+          <li><a href="#results"><span class="n">05</span>Build &amp; results</a></li>
+          <li><a href="#gallery"><span class="n">06</span>Gallery</a></li>
+          <li><a href="#lessons"><span class="n">07</span>Lessons</a></li>
+        </ol>
+      </nav>
+
+      <div>
+        <section class="sec" id="problem">
+          <p class="eyebrow">01 · Problem &amp; requirements</p>
+          <h2>A small camera that tilts, on a mount that prints in one go</h2>
+          <div class="prose">
+            <p>The camera is about 30 × 20 × 20 mm and the forces on the mount are small, so geometry and printability drive the design more than strength does. The mount has to:</p>
+            <ul>
+              <li>screw flat onto the frame through its two side flaps,</li>
+              <li>carry a hinged plate that the camera bolts onto,</li>
+              <li>tilt that plate up and down (rotation about y), never sideways, using an SG90-style micro servo,</li>
+              <li>print as one flat part if possible, so the screw holes stay accurate.</li>
+            </ul>
+          </div>
+          <div class="callouts">
+            <div class="callout"><b>30×20×20</b><span>camera size, mm</span></div>
+            <div class="callout"><b>1 axis</b><span>tilt about y</span></div>
+            <div class="callout"><b>2 flaps</b><span>screw onto the frame</span></div>
+          </div>
+          <div class="todo"><b>ADD</b>The measured requirements: tilt range in degrees, total mass, screw size and hole spacing.</div>
+        </section>
+
+        <section class="sec" id="process">
+          <p class="eyebrow">02 · Design process</p>
+          <h2>From a T-shape to a hinge decision</h2>
+          <ol class="steps">
+            <li><b>T-shaped base with screw holes</b><span>Two side flaps carry the screws. The servo sits at the back and drives a plate that hinges and holds the camera.</span></li>
+            <li><b>The hinge conflict</b><span>A print-in-place hinge through the two side arms would be neat, but it has to be printed standing up. The screw holes need the part lying flat. The two print orientations clash.</span></li>
+            <li><b>Options on the table</b><span>Split the mount into two parts and lock them together after printing, keep one flat print with a plain axle pin through the arms, or redesign the hinge.</span></li>
+            <li><b>Where the hinge goes on the plate</b><span>Middle, bottom or top. Leaning toward the top, because it lets a stiff metal wire replace a cable between the servo and the plate.</span></li>
+            <li><b>Next: prototype and test</b><span>Print the leading option, check the fit, and measure the tilt range.</span></li>
+          </ol>
+          <div class="gallery">
+            <figure class="slot"><div class="frame"><img data-slot="CAD · Hinge options" src="assets/img/camera-mount-1.jpg" alt="CAD view of the hinge options" loading="lazy"></div><figcaption>Fig. 1 · Hinge options in CAD</figcaption></figure>
+            <figure class="slot"><div class="frame"><img data-slot="Sketch · Linkage" src="assets/img/camera-mount-2.jpg" alt="Sketch of the servo-to-plate linkage" loading="lazy"></div><figcaption>Fig. 2 · Servo-to-plate linkage</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="sec" id="calcs">
+          <p class="eyebrow">03 · Calculations</p>
+          <h2>Can the servo move the plate with margin?</h2>
+          <p class="eq-label">Servo torque check</p>
+          <div class="eq">
+            <span class="c">// m: camera + plate mass, r: hinge to centre of mass</span><br>
+            τ_required = m · g · r · cos(θ_max)<br>
+            τ_design&nbsp;&nbsp;&nbsp;= SF · τ_required<br>
+            <span class="r">check:</span> τ_design ≤ τ_stall (servo datasheet)
+          </div>
+          <p class="eq-label">Wire linkage</p>
+          <div class="eq">
+            F_wire = τ_servo / r_horn<br>
+            τ_plate = F_wire · a&nbsp;&nbsp;<span class="c">// a: wire attachment distance from the hinge</span>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Quantity</th><th>Symbol</th><th>Value</th><th>Source</th></tr></thead>
+              <tbody>
+                <tr><td>Camera + plate mass</td><td>m</td><td class="ph-cell">[to add]</td><td>Scale</td></tr>
+                <tr><td>Hinge to centre of mass</td><td>r</td><td class="ph-cell">[to add]</td><td>CAD</td></tr>
+                <tr><td>Servo stall torque</td><td>τ_stall</td><td class="ph-cell">[to add]</td><td>Datasheet</td></tr>
+                <tr><td>Safety factor</td><td>SF</td><td class="ph-cell">[to add]</td><td>Chosen</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="sec" id="decisions">
+          <p class="eyebrow">04 · Decisions &amp; trade-offs</p>
+          <h2>Three ways to build the hinge</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Option</th><th>Print orientation</th><th>Screw holes</th><th>Trade-off</th></tr></thead>
+              <tbody>
+                <tr><td>Print-in-place hinge</td><td>Standing up</td><td>Conflict with a flat print</td><td>Fewest parts, but the orientations clash</td></tr>
+                <tr><td>Two parts, locked after printing</td><td>Each part flat</td><td>Stay accurate</td><td>Needs a joining step</td></tr>
+                <tr><td>Plain axle pin, one flat print</td><td>Flat</td><td>Stay accurate</td><td>Adds a pin, simplest to print</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="todo"><b>ADD</b>The option you chose and the one-sentence reason, plus why the hinge sits where it does on the plate.</div>
+        </section>
+
+        <section class="sec" id="results">
+          <p class="eyebrow">05 · Build &amp; results</p>
+          <h2>What I printed and what I measured</h2>
+          <div class="todo"><b>ADD</b>Print settings, fit problems and fixes, measured tilt range, and how the servo performed.</div>
+          <figure class="slot"><div class="frame" style="--ar:16/9"><video controls preload="metadata" playsinline data-slot="Video · Tilt test"><source src="assets/video/camera-mount-demo.mp4" type="video/mp4"></video></div><figcaption>Video · tilt test</figcaption></figure>
+        </section>
+
+        <section class="sec" id="gallery">
+          <p class="eyebrow">06 · Gallery</p>
+          <h2>Photos and renders</h2>
+          <div class="gallery">
+            <figure class="slot"><div class="frame"><img data-slot="Photo · Printed mount" src="assets/img/camera-mount-3.jpg" alt="The printed camera mount" loading="lazy"></div><figcaption>Fig. 3 · Printed mount</figcaption></figure>
+            <figure class="slot"><div class="frame"><img data-slot="Photo · Camera fitted" src="assets/img/camera-mount-4.jpg" alt="Camera fitted on the mount" loading="lazy"></div><figcaption>Fig. 4 · Camera fitted</figcaption></figure>
+            <figure class="slot"><div class="frame"><img data-slot="Render · Exploded view" src="assets/img/camera-mount-5.jpg" alt="Exploded render of the mount" loading="lazy"></div><figcaption>Fig. 5 · Exploded view</figcaption></figure>
+            <figure class="slot"><div class="frame"><img data-slot="Photo · On the frame" src="assets/img/camera-mount-6.jpg" alt="The mount screwed onto the frame" loading="lazy"></div><figcaption>Fig. 6 · On the frame</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="sec" id="lessons">
+          <p class="eyebrow">07 · Lessons</p>
+          <h2>What I’d change next time</h2>
+          <div class="todo"><b>ADD</b>Two or three honest takeaways: what surprised you, what failed, what you would redesign.</div>
+        </section>
+
+        <nav class="pn" aria-label="More projects">
+          <a href="projects.html"><small>Back to</small><b>All projects</b></a>
+          <a class="next" href="project-motor-arm.html"><small>Next · 02</small><b>Rigid motor arm →</b></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+</body>
+</html>

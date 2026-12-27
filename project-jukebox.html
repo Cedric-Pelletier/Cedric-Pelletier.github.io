@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFC disk jukebox – Cedric Pelletier</title>
+<meta name="description" content="A small jukebox where thin 3D-printed disks with embedded NFC tags select the track: electronics, power budget and read-range stack-up.">
+<meta name="theme-color" content="#0C1424">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body data-page="project">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+
+<main id="main">
+<section class="pagehead">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> / <a href="projects.html">Projects</a> / 04</p>
+    <h1>NFC disk jukebox</h1>
+    <p class="sum">Slide a thin 3D-printed disk into the box and it plays the track that disk belongs to. Each disk carries an NFC tag, so there are no buttons and no screen.</p>
+    <p style="margin-top:22px"><span class="chip"><i></i>Building</span></p>
+    <dl class="facts">
+      <div><dt>Controller</dt><dd>ESP32 (Type-C, CP2102)</dd></div>
+      <div><dt>Reader &amp; tags</dt><dd>MFRC522, NTAG213 Ø18 mm</dd></div>
+      <div><dt>Audio</dt><dd>DFPlayer Mini, 3 W 4 Ω speaker, microSD</dd></div>
+      <div><dt>Power</dt><dd>USB wall adapter</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="doc">
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#problem"><span class="n">01</span>Problem</a></li>
+          <li><a href="#process"><span class="n">02</span>Process</a></li>
+          <li><a href="#calcs"><span class="n">03</span>Calculations</a></li>
+          <li><a href="#decisions"><span class="n">04</span>Decisions</a></li>
+          <li><a href="#results"><span class="n">05</span>Build &amp; results</a></li>
+          <li><a href="#gallery"><span class="n">06</span>Gallery</a></li>
+          <li><a href="#lessons"><span class="n">07</span>Lessons</a></li>
+        </ol>
+      </nav>
+
+      <div>
+        <section class="sec" id="problem">
+          <p class="eyebrow">01 · Problem &amp; requirements</p>
+          <h2>Thin disks, a small box, and a reader that finds every tag</h2>
+          <div class="prose">
+            <p>The idea is a Minecraft-style jukebox with printed music disks. Every disk has an NFC tag embedded in it, and the box detects which disk is inserted and plays the matching track. The tracks are long, calm sessions for studying, so the box has to run quietly for hours.</p>
+            <p>The constraints: the disks must be very slim, thin and small, the enclosure is compact, and the reader has to detect a tag through the disk and the enclosure wall every time.</p>
+          </div>
+          <div class="callouts">
+            <div class="callout"><b>Ø18 mm</b><span>NTAG213 tag per disk</span></div>
+            <div class="callout"><b>3 W</b><span>4 Ω speaker</span></div>
+            <div class="callout"><b>16 GB</b><span>microSD for tracks</span></div>
+          </div>
+        </section>
+
+        <section class="sec" id="process">
+          <p class="eyebrow">02 · Design process</p>
+          <h2>From a tag in a disk to sound out of the speaker</h2>
+          <div class="flow" role="img" aria-label="Signal chain: disk with NFC tag, MFRC522 reader, ESP32, DFPlayer Mini, speaker">
+            <div class="box">Disk<small>NTAG213 tag</small></div><span class="arrow" aria-hidden="true">→</span>
+            <div class="box">MFRC522<small>reads the tag</small></div><span class="arrow" aria-hidden="true">→</span>
+            <div class="box">ESP32<small>tag ID → track</small></div><span class="arrow" aria-hidden="true">→</span>
+            <div class="box">DFPlayer Mini<small>plays from microSD</small></div><span class="arrow" aria-hidden="true">→</span>
+            <div class="box">Speaker<small>3 W, 4 Ω</small></div>
+          </div>
+          <ol class="steps">
+            <li><b>Concept</b><span>3D-printed disks, each with an embedded NTAG213 tag. The box reads the tag and plays the matching track.</span></li>
+            <li><b>Electronics</b><span>An ESP32 reads the tag through an MFRC522 reader, looks up which track belongs to that tag, and tells a DFPlayer Mini to play it from the microSD card.</span></li>
+            <li><b>Power</b><span>Start with a USB wall adapter and cable to save space inside the small enclosure.</span></li>
+            <li><b>Assembly</b><span>Parts are soldered together on the bench, then fitted into the enclosure.</span></li>
+            <li><b>Next: enclosure and disk slot</b><span>Design the slot so a disk sits at the right distance from the reader.</span></li>
+          </ol>
+        </section>
+
+        <section class="sec" id="calcs">
+          <p class="eyebrow">03 · Calculations</p>
+          <h2>Will the tag be read, and will the supply cope?</h2>
+          <p class="eq-label">Read-range stack-up</p>
+          <div class="eq">
+            d_total = t_disk_wall + t_clearance + t_enclosure_wall<br>
+            <span class="r">require:</span> d_total &lt; d_read,max&nbsp;&nbsp;<span class="c">// NTAG213 Ø18 mm tag on an MFRC522</span>
+          </div>
+          <p class="eq-label">Power budget, worst case at full volume</p>
+          <div class="eq">
+            I_speaker ≈ P / V = 3 W / 5 V <span class="r">= 0.6 A</span>&nbsp;&nbsp;<span class="c">// ignores amplifier efficiency</span><br>
+            I_total = I_ESP32 + I_reader + I_DFPlayer + I_speaker<br>
+            <span class="r">require:</span> I_total ≤ I_supply
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Quantity</th><th>Symbol</th><th>Value</th><th>Source</th></tr></thead>
+              <tbody>
+                <tr><td>Disk wall above the tag</td><td>t_disk_wall</td><td class="ph-cell">[to add]</td><td>CAD</td></tr>
+                <tr><td>Slot clearance</td><td>t_clearance</td><td class="ph-cell">[to add]</td><td>CAD</td></tr>
+                <tr><td>Enclosure wall at the reader</td><td>t_enclosure_wall</td><td class="ph-cell">[to add]</td><td>CAD</td></tr>
+                <tr><td>Measured maximum read distance</td><td>d_read,max</td><td class="ph-cell">[to add]</td><td>Bench test</td></tr>
+                <tr><td>Wall adapter rating</td><td>I_supply</td><td class="ph-cell">[to add]</td><td>Adapter label</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="sec" id="decisions">
+          <p class="eyebrow">04 · Decisions &amp; trade-offs</p>
+          <h2>Keep the box small</h2>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Decision</th><th>Choice</th><th>Why</th></tr></thead>
+              <tbody>
+                <tr><td>Power source</td><td>USB wall adapter and cable</td><td>Saves space inside the small enclosure</td></tr>
+                <tr><td>Track selection</td><td>One NFC tag per disk</td><td>Disks stay thin, with no buttons or screen</td></tr>
+                <tr><td>Audio playback</td><td>DFPlayer Mini from microSD</td><td>Holds hours-long tracks and plays without the ESP32 decoding audio</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="todo"><b>ADD</b>Final disk thickness and diameter, and how you embed the tag (pocket, cover layer or glue).</div>
+        </section>
+
+        <section class="sec" id="results">
+          <p class="eyebrow">05 · Build &amp; results</p>
+          <h2>What works so far</h2>
+          <div class="todo"><b>ADD</b>Reader tests, the code structure (tag ID to track table), and any problems with read range or audio noise.</div>
+          <figure class="slot"><div class="frame" style="--ar:16/9"><video controls preload="metadata" playsinline data-slot="Video · Disk insert demo"><source src="assets/video/jukebox-demo.mp4" type="video/mp4"></video></div><figcaption>Video · inserting a disk</figcaption></figure>
+        </section>
+
+        <section class="sec" id="gallery">
+          <p class="eyebrow">06 · Gallery</p>
+          <h2>Photos and renders</h2>
+          <div class="gallery">
+            <figure class="slot"><div class="frame"><img data-slot="Photo · Disks" src="assets/img/jukebox-1.jpg" alt="The 3D-printed music disks" loading="lazy"></div><figcaption>Fig. 1 · Printed disks</figcaption></figure>
+            <figure class="slot"><div class="frame"><img data-slot="Photo · Electronics" src="assets/img/jukebox-2.jpg" alt="The electronics on the bench" loading="lazy"></div><figcaption>Fig. 2 · Electronics on the bench</figcaption></figure>
+            <figure class="slot"><div class="frame"><img data-slot="Render · Enclosure" src="assets/img/jukebox-3.jpg" alt="Render of the enclosure" loading="lazy"></div><figcaption>Fig. 3 · Enclosure</figcaption></figure>
+            <figure class="slot"><div class="frame"><img data-slot="Photo · Wiring" src="assets/img/jukebox-4.jpg" alt="Wiring between the boards" loading="lazy"></div><figcaption>Fig. 4 · Wiring</figcaption></figure>
+            <figure class="slot"><div class="frame"><img data-slot="Photo · Finished box" src="assets/img/jukebox-5.jpg" alt="The finished jukebox" loading="lazy"></div><figcaption>Fig. 5 · Finished box</figcaption></figure>
+            <figure class="slot"><div class="frame"><img data-slot="Drawing · Disk dimensions" src="assets/img/jukebox-6.jpg" alt="Dimensioned drawing of a disk" loading="lazy"></div><figcaption>Fig. 6 · Disk drawing</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="sec" id="lessons">
+          <p class="eyebrow">07 · Lessons</p>
+          <h2>What I’d change next time</h2>
+          <div class="todo"><b>ADD</b>Two or three honest takeaways from the build.</div>
+        </section>
+
+        <nav class="pn" aria-label="More projects">
+          <a href="project-drone.html"><small>Previous · 03</small><b>← Drone with 21 drawings</b></a>
+          <a class="next" href="research-textile-glucose.html"><small>Next · Research</small><b>Textile waste to glucose →</b></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+</body>
+</html>
