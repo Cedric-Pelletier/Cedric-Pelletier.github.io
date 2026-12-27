@@ -6,9 +6,7 @@
 <title>Projects – Cedric Pelletier</title>
 <meta name="description" content="Four engineering builds and one research study by Cedric Pelletier, each with the problem, the calculations and the design decisions.">
 <meta name="theme-color" content="#0C1424">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/site.js" defer></script>
@@ -22,7 +20,7 @@
   <div class="wrap">
     <p class="crumbs"><a href="index.html">Home</a> / Projects</p>
     <h1>Projects</h1>
-    <p class="sum">Four builds and one research study. Every page covers the requirements, the calculations behind the design, and the decisions I made along the way.</p>
+    <p class="sum">Five builds and two research projects. Every page covers the problem, the calculations behind the design, and the decisions I made along the way.</p>
   </div>
 </section>
 
@@ -30,11 +28,11 @@
   <div class="wrap">
     <div class="sec-head row" style="margin-bottom:28px">
       <div class="seg" role="group" aria-label="Filter projects">
-        <button type="button" data-filter="all" aria-pressed="true">All · 5</button>
-        <button type="button" data-filter="build" aria-pressed="false">Builds · 4</button>
-        <button type="button" data-filter="research" aria-pressed="false">Research · 1</button>
+        <button type="button" data-filter="all" aria-pressed="true">All · 7</button>
+        <button type="button" data-filter="build" aria-pressed="false">Builds · 5</button>
+        <button type="button" data-filter="research" aria-pressed="false">Research · 2</button>
       </div>
-      <p class="mono" id="filter-count" aria-live="polite" style="font-size:12px;letter-spacing:.1em;color:var(--muted)">5 shown</p>
+      <p class="mono" id="filter-count" aria-live="polite" style="font-size:12px;letter-spacing:.1em;color:var(--muted)">7 shown</p>
     </div>
 
     <div class="pgrid">
@@ -84,14 +82,36 @@
         </div>
       </a>
 
+      <a class="pcard" data-kind="build" href="project-injection-mold.html">
+        <div class="thumb fit"><img src="assets/img/mold-exploded.jpg" alt="Exploded view of the injection mold for a Raspberry Pi case" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>05 · Manufacturing</span><span class="st">MECH 360 · Team project</span></div>
+          <h3>CNC injection mold</h3>
+          <p>A weather-resistant Raspberry Pi case and the two-plate mold, side-action cam and CNC toolpaths designed to make it. Click through the exploded view.</p>
+          <div class="tags"><span class="tag">Injection molding</span><span class="tag">CAM</span><span class="tag">Design for manufacturing</span></div>
+          <span class="go">Open the project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+
       <p class="group-label" data-kind="research">Research</p>
+
+      <a class="pcard wide" data-kind="research" href="research-out-of-autoclave.html">
+        <div class="thumb"><img data-slot="Cover · Composites" src="assets/img/ooa-cover.jpg" alt="Fiberglass prepreg layup" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>Research · Composites</span><span class="st">Ongoing · McGill Aerial Design</span></div>
+          <h3>Out-of-autoclave composites</h3>
+          <p>Testing ways to cure aerospace-grade fiberglass prepreg, supplied by Bombardier, without an autoclave, to make structural parts for a competition aircraft.</p>
+          <div class="tags"><span class="tag">Composites</span><span class="tag">Manufacturing methods</span><span class="tag">Testing</span></div>
+          <span class="go">Open the research <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
 
       <a class="pcard wide" data-kind="research" href="research-textile-glucose.html">
         <div class="thumb"><img data-slot="Cover · Research" src="assets/img/research-cover.jpg" alt="Laboratory work for the textile-waste research" loading="lazy"></div>
         <div class="body">
           <div class="meta"><span>Research · Chemistry</span><span class="st">IB Extended Essay · graded A</span></div>
           <h3>Transformation of textile waste into an edible product</h3>
-          <p>How does acid-hydrolysis time (1, 2 or 3 hours) change the glucose yield when 100% cotton waste is converted to glucose? A 30–35 page independent study.</p>
+          <p>How does acid-hydrolysis time (1, 2 or 3 hours) change the glucose yield when 100% cotton waste is converted to glucose? A 35-page independent study.</p>
           <div class="tags"><span class="tag">Experiment design</span><span class="tag">Yield analysis</span><span class="tag">Sustainability</span></div>
           <span class="go">Read the study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>

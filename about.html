@@ -6,9 +6,7 @@
 <title>About – Cedric Pelletier</title>
 <meta name="description" content="About Cedric Pelletier: mechanical engineering student at McGill with an aerospace minor, aerostructures subteam member, physics tutor, based in Québec.">
 <meta name="theme-color" content="#0C1424">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/site.js" defer></script>
@@ -22,23 +20,70 @@
   <div class="wrap">
     <p class="crumbs"><a href="index.html">Home</a> / About</p>
     <h1>About me</h1>
-    <p class="sum">Mechanical engineering student, aerospace minor, builder of things that have to work.</p>
+    <p class="sum">Who I am, how I got here, and what I work with.</p>
   </div>
 </section>
 
+<!-- ============ 01 · WHO I AM ============ -->
 <section class="section">
   <div class="wrap">
-    <div class="about">
-      <figure class="slot reveal"><div class="frame" style="--ar:4/5"><img data-slot="Portrait" src="assets/img/portrait.jpg" alt="Portrait of Cedric Pelletier" loading="lazy"></div></figure>
-      <div class="prose reveal">
-        <p>I’m Cedric, a mechanical engineering student at McGill University with an aerospace minor, based in Québec. I like parts that have to work: I design them in CAD, print or machine them, and test them against the calculation I made first.</p>
-        <p>My projects range from a thrust test stand that has to resist 117.6 N·m, to a drone documented with 21 engineering drawings, to a jukebox that plays a track when you slide in an NFC disk. On the McGill Aerial Design team, I’m part of the aerostructures subteam.</p>
-        <p>I’m working toward graduate study in aerospace engineering, and I’m looking for a Summer 2027 internship to learn how real engineering teams build and test hardware.</p>
+    <div class="about-hero">
+      <div class="reveal">
+        <p class="eyebrow"><span class="no">01</span>Who I am</p>
+        <h2 class="title">Mechanical engineering, McGill University</h2>
+        <dl class="contact">
+          <div><dt>Based in</dt><dd>Montréal, QC</dd></div>
+          <div><dt>Email</dt><dd><a href="#" data-email data-show>email</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="#" data-linkedin target="_blank" rel="noopener">Open profile ↗</a></dd></div>
+        </dl>
+        <p class="hobbies-label">Outside engineering</p>
+        <ul class="hobbies" aria-label="Hobbies">
+          <li>Photography</li><li>Powerlifting</li><li>Deep diving</li><li>Calisthenics</li><li>Sketching</li><li>Rock climbing</li><li>Reading</li>
+        </ul>
+      </div>
+      <figure class="polaroid reveal">
+        <div class="frame"><img data-slot="Portrait" src="assets/img/portrait.jpg" alt="Portrait of Cedric Pelletier" loading="lazy"></div>
+        <figcaption>Add a caption: where and when this was taken</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 · MY STORY (draft: replace with your own words) ============ -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="story reveal">
+      <p class="eyebrow"><span class="no">02</span>My story</p>
+      <div class="prose">
+        <p>I’m a mechanical engineering student at McGill University with an aerospace minor and a 3.94 GPA, based in Montréal. I like projects where a calculation turns into a part I can hold: I design it in CAD, print or machine it, and test it.</p>
+        <p>This year that meant a thrust test stand, a servo-driven camera mount, a drone documented in 21 engineering drawings, and the mold for a Raspberry Pi case. Away from the bench I lift, climb and dive, and I take photos and sketch.</p>
         <p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
           <a class="btn btn-primary" href="#" data-email>Email me</a>
           <a class="btn btn-line" href="resume.html">View résumé</a>
         </p>
+        <div class="todo"><b>DRAFT</b>This is placeholder text. Replace it with your own story.</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 · IN PICTURES ============ -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head row reveal">
+      <div>
+        <p class="eyebrow"><span class="no">03</span>In pictures</p>
+        <h2 class="title">Away from the bench.</h2>
+      </div>
+      <p class="mono" style="font-size:12px;letter-spacing:.1em;color:var(--muted)">6 FRAMES</p>
+    </div>
+    <div class="gallery">
+      <figure class="slot span2 reveal"><div class="frame" style="--ar:16/9"><img data-slot="Photo · Rock climbing" src="assets/img/about-1.jpg" alt="Rock climbing" loading="lazy"></div><figcaption>Rock climbing · add a caption</figcaption></figure>
+      <figure class="slot reveal"><div class="frame"><img data-slot="Photo · Diving" src="assets/img/about-2.jpg" alt="Diving" loading="lazy"></div><figcaption>Diving · add a caption</figcaption></figure>
+      <figure class="slot reveal"><div class="frame"><img data-slot="Photo · Photography" src="assets/img/about-3.jpg" alt="A photo I took" loading="lazy"></div><figcaption>Photography · add a caption</figcaption></figure>
+      <figure class="slot reveal"><div class="frame"><img data-slot="Photo · Lifting" src="assets/img/about-4.jpg" alt="Powerlifting" loading="lazy"></div><figcaption>Powerlifting · add a caption</figcaption></figure>
+      <figure class="slot reveal"><div class="frame"><img data-slot="Sketch" src="assets/img/about-5.jpg" alt="A sketch" loading="lazy"></div><figcaption>Sketching · add a caption</figcaption></figure>
+      <figure class="slot reveal"><div class="frame"><img data-slot="Photo · Calisthenics" src="assets/img/about-6.jpg" alt="Calisthenics" loading="lazy"></div><figcaption>Calisthenics · add a caption</figcaption></figure>
     </div>
   </div>
 </section>
@@ -46,14 +91,15 @@
 <section class="section" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="eyebrow">Background</p>
+      <p class="eyebrow"><span class="no">04</span>Background</p>
       <h2 class="title">Where I’ve studied, built and taught.</h2>
     </div>
     <ul class="tl reveal">
-      <li><span class="when">Now</span><b>McGill University · B.Eng. Mechanical Engineering, aerospace minor</b><p>GPA 3.9 / 4.0.</p></li>
-      <li><span class="when">Now</span><b>McGill Aerial Design · aerostructures subteam</b><p>Member of the team’s structures group.</p></li>
-      <li><span class="when">Fall 2026</span><b>MECH 390 drone project</b><p>21 engineering drawings, exploded views and a design-for-assembly study.</p></li>
-      <li><span class="when">Earlier</span><b>CEGEP · International Baccalaureate</b><p>Completed in French. Wrote a 30–35 page Extended Essay in chemistry, graded A.</p></li>
+      <li><span class="when">Fall 2026 – now</span><b>McGill Aerial Design · aerostructures subteam</b><p>Camera mount, rigid motor mount, and co-lead of the out-of-autoclave composites research.</p></li>
+      <li><span class="when">Fall 2025 – Winter 2027</span><b>McGill Baja Racing · suspension and brakes</b><p>Suspension components modeled in NX, plus grinding, assembly and testing.</p></li>
+      <li><span class="when">Aug 2025 – Apr 2029</span><b>McGill University · B.Eng. Mechanical Engineering, aerospace minor</b><p>GPA 3.94 / 4.0.</p></li>
+      <li><span class="when">Summers 2022, 2024, 2025</span><b>IDEO Concept · electronics assembly</b><p>Three summers of soldering, testing and assembly support.</p></li>
+      <li><span class="when">Before McGill</span><b>CEGEP · International Baccalaureate</b><p>Completed in French. Wrote a 35-page Extended Essay in chemistry, graded A. Also built a PVC water rocket that reached 80–90 m.</p></li>
       <li><span class="when">Earlier</span><b>Physics tutor</b><p>One-on-one physics tutoring for CEGEP students, class material for younger high-school students, and presentations to classes on how CEGEP works.</p></li>
     </ul>
   </div>
@@ -62,14 +108,14 @@
 <section class="section" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="eyebrow">Toolkit</p>
+      <p class="eyebrow"><span class="no">05</span>Toolkit</p>
       <h2 class="title">What I use to design, make and check.</h2>
     </div>
     <div class="cols">
-      <div class="card reveal"><p class="eyebrow">Design</p><h3>CAD and drawings</h3><p>SolidWorks parts and assemblies, exploded views, engineering drawings, design for assembly.</p></div>
-      <div class="card reveal"><p class="eyebrow">Making</p><h3>Fabrication and electronics</h3><p>FDM 3D printing, 3-axis CNC machining, soldering, ESP32 and sensor builds.</p></div>
+      <div class="card reveal"><p class="eyebrow">Design</p><h3>CAD and drawings</h3><p>SolidWorks, NX and OnShape: parts, assemblies, exploded views, engineering drawings with GD&amp;T, design for assembly.</p></div>
+      <div class="card reveal"><p class="eyebrow">Making</p><h3>Fabrication and electronics</h3><p>FDM 3D printing, 3-axis CNC machining and G-code, soldering and electronics assembly, ESP32 and sensor builds.</p></div>
       <div class="card reveal"><p class="eyebrow">Analysis</p><h3>Check the numbers</h3><p>Statics and overturning moments, vibration and stiffness estimates, experiment design and yield analysis.</p></div>
-      <div class="card reveal"><p class="eyebrow">Languages</p><h3>French and English</h3><p>Fully proficient in both, in writing and in presentations.</p></div>
+      <div class="card reveal"><p class="eyebrow">Languages</p><h3>French and English</h3><p>French native, English fluent, in writing and in presentations.</p></div>
     </div>
   </div>
 </section>
@@ -78,7 +124,7 @@
   <div class="wrap">
     <div class="reveal">
       <h2 id="cta-h">Say hello</h2>
-      <p>Questions about a project, or a Summer 2027 opportunity? Send me a message.</p>
+      <p>Questions about a project, or an opportunity starting May 2027? Send me a message.</p>
     </div>
     <div class="actions reveal">
       <a class="btn btn-primary" href="#" data-email>Email me</a>

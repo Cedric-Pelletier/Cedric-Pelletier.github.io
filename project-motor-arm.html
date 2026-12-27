@@ -6,9 +6,7 @@
 <title>Rigid motor arm – Cedric Pelletier</title>
 <meta name="description" content="A thrust test stand for motors and propellers up to 15 kgf: overturning-moment calculation, stiffness check and the move to a rigid concrete-block mount.">
 <meta name="theme-color" content="#0C1424">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/site.js" defer></script>
@@ -50,22 +48,44 @@
 
       <div>
         <section class="sec" id="problem">
-          <p class="eyebrow">01 · Problem &amp; requirements</p>
-          <h2>Hold a propeller still at 147 N</h2>
+          <p class="eyebrow"><span class="no">01</span>The problem</p>
+          <h2>The stand shakes before it measures</h2>
+          <figure class="slot">
+            <div class="frame vidframe" style="--ar:16/9"><video controls muted loop playsinline preload="metadata" data-slot="Video · Stand oscillating under load"><source src="assets/video/motor-arm-oscillation.mp4" type="video/mp4"></video></div>
+            <figcaption>Video · the current bolted column oscillating while the motor runs</figcaption>
+          </figure>
           <div class="prose">
-            <p>A thrust stand only gives good data if it does not move. The current version is a hollow aluminum column on a bolted base plate (M5 bolts) with the thrust line about 0.8 m up and a total weight of roughly 30 N. At full thrust it is both a tipping risk and a vibration source.</p>
-            <p>The goal is a super-rigid mount, using a concrete block as the support, that keeps vibration low and stops the stand from tipping during tests. The parts are made on a 3-axis CNC and 3D printers, in whichever of brass, aluminum or copper works at the lowest cost.</p>
+            <p>A thrust stand only gives good data if it stays still. The current version is a hollow aluminum column on a bolted base plate (M5 bolts), with the thrust line about 0.8 m up and a total weight of roughly 30 N. When the motor and propeller run, the column sways, as the video shows.</p>
+            <p>At up to 15 kgf of thrust (about 147 N), that motion causes three problems.</p>
           </div>
+          <div class="why">
+            <div class="card"><p class="eyebrow">Measurement</p><h3>Noisy, unrepeatable thrust</h3><p>The sensor reads the motion of the column as well as the propeller’s thrust, so two runs at the same throttle do not agree.</p></div>
+            <div class="card"><p class="eyebrow">Resonance</p><h3>The stand can amplify itself</h3><p>If the propeller’s rotation frequency lands near the column’s natural frequency, the sway grows instead of dying out.</p></div>
+            <div class="card"><p class="eyebrow">Safety</p><h3>Tipping at full thrust</h3><p>The overturning moment at 15 kgf is far larger than the weight of the stand can resist (see the calculation).</p></div>
+          </div>
+          <p class="eq-label">Why the propeller can excite the column</p>
+          <div class="eq">
+            f_rotation = RPM / 60&nbsp;&nbsp;<span class="c">// e.g. 3000 RPM = 50 Hz (example)</span><br>
+            resonance risk when f_rotation ≈ f₁ <span class="c">// f₁ = first bending frequency of the column</span>
+          </div>
+          <h3>Requirements for the new mount</h3>
+          <ul class="reqs">
+            <li>Repeatable thrust readings between runs</li>
+            <li>No tipping or sliding at 147 N and a 0.8 m thrust line</li>
+            <li>Vibration low enough that the sensor reads thrust, not sway</li>
+            <li>Parts made on a 3-axis CNC or 3D printer, in whichever of brass, aluminum or copper works at the lowest cost</li>
+          </ul>
           <div class="callouts">
             <div class="callout"><b>147 N</b><span>full thrust (15 kgf)</span></div>
             <div class="callout"><b>0.8 m</b><span>thrust-line height</span></div>
             <div class="callout"><b>≈30 N</b><span>current tower weight</span></div>
             <div class="callout"><b>M5</b><span>base-plate bolts</span></div>
           </div>
+          <div class="todo"><b>ADD</b>What the video shows in one sentence: the throttle level where the sway starts and roughly how far the top moves.</div>
         </section>
 
         <section class="sec" id="process">
-          <p class="eyebrow">02 · Design process</p>
+          <p class="eyebrow"><span class="no">02</span>Design process</p>
           <h2>From a bolted column to a rigid base</h2>
           <ol class="steps">
             <li><b>First version</b><span>A hollow aluminum column bolted to a base plate with M5 bolts, with the motor and propeller 0.8 m above the base.</span></li>
@@ -81,7 +101,7 @@
         </section>
 
         <section class="sec" id="calcs">
-          <p class="eyebrow">03 · Calculations</p>
+          <p class="eyebrow"><span class="no">03</span>Calculations</p>
           <h2>The weight of the stand cannot hold it down</h2>
           <p class="eq-label">Overturning moment at full thrust</p>
           <div class="eq">
@@ -115,7 +135,7 @@
         </section>
 
         <section class="sec" id="decisions">
-          <p class="eyebrow">04 · Decisions &amp; trade-offs</p>
+          <p class="eyebrow"><span class="no">04</span>Decisions &amp; trade-offs</p>
           <h2>Why a concrete block</h2>
           <div class="tbl-wrap">
             <table class="tbl">
@@ -131,14 +151,14 @@
         </section>
 
         <section class="sec" id="results">
-          <p class="eyebrow">05 · Build &amp; results</p>
+          <p class="eyebrow"><span class="no">05</span>Build &amp; results</p>
           <h2>What the first tests showed</h2>
           <div class="todo"><b>ADD</b>Thrust readings, vibration before and after the concrete base, and anything that moved or failed.</div>
           <figure class="slot"><div class="frame" style="--ar:16/9"><video controls preload="metadata" playsinline data-slot="Video · Test run"><source src="assets/video/motor-arm-demo.mp4" type="video/mp4"></video></div><figcaption>Video · test run</figcaption></figure>
         </section>
 
         <section class="sec" id="gallery">
-          <p class="eyebrow">06 · Gallery</p>
+          <p class="eyebrow"><span class="no">06</span>Gallery</p>
           <h2>Photos and drawings</h2>
           <div class="gallery">
             <figure class="slot"><div class="frame"><img data-slot="Photo · Motor and propeller" src="assets/img/motor-arm-3.jpg" alt="Motor and propeller on the stand" loading="lazy"></div><figcaption>Fig. 3 · Motor and propeller</figcaption></figure>
@@ -149,7 +169,7 @@
         </section>
 
         <section class="sec" id="lessons">
-          <p class="eyebrow">07 · Lessons</p>
+          <p class="eyebrow"><span class="no">07</span>Lessons</p>
           <h2>What I’d change next time</h2>
           <div class="todo"><b>ADD</b>Two or three honest takeaways from building and testing.</div>
         </section>

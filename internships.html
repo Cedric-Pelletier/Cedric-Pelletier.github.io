@@ -4,11 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Internships – Cedric Pelletier</title>
-<meta name="description" content="Cedric Pelletier is looking for a Summer 2027 mechanical or aerospace engineering internship. What he is looking for and the evidence behind what he brings.">
+<meta name="description" content="Cedric Pelletier is looking for a 4-month engineering internship starting May 2027, open to 16 months. Experience timeline: McGill Aerial Design, McGill Baja Racing, IDEO Concept.">
 <meta name="theme-color" content="#0C1424">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/site.js" defer></script>
@@ -22,12 +20,12 @@
   <div class="wrap">
     <p class="crumbs"><a href="index.html">Home</a> / Internships</p>
     <h1>Internships</h1>
-    <p class="sum">I’m looking for a Summer 2027 mechanical or aerospace engineering internship where I can design, analyse and test real hardware.</p>
+    <p class="sum">Looking for a 4-month engineering internship starting May 2027, with room to extend to 16 months, until August 2028.</p>
     <dl class="facts">
-      <div><dt>When</dt><dd>Summer 2027</dd></div>
+      <div><dt>Start</dt><dd>May 2027</dd></div>
+      <div><dt>Length</dt><dd>4 months, or up to 16 (to Aug 2028)</dd></div>
       <div><dt>Fields</dt><dd>Mechanical design · aerospace structures · testing</dd></div>
-      <div><dt>Based in</dt><dd>Québec, Canada</dd></div>
-      <div><dt>Languages</dt><dd>French and English, fully proficient</dd></div>
+      <div><dt>Based in</dt><dd>Montréal, QC</dd></div>
     </dl>
     <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
       <a class="btn btn-primary" href="#" data-email>Email me</a>
@@ -36,59 +34,193 @@
   </div>
 </section>
 
-<section class="section">
+<!-- ============ 01 · TIMELINE ============
+     Each bar is one experience. To add one: copy a <div class="xrow"> (bar position is
+     --s = start month and --e = end month, counted from January 2022), and copy an
+     <article class="xcard"> below with the same data-xp / id="xp-..." name. -->
+<section class="section tight">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="eyebrow">What I bring</p>
-      <h2 class="title">Four things, each backed by work you can open.</h2>
+      <p class="eyebrow"><span class="no">01</span>Experience</p>
+      <h2 class="title">Where I’ve worked and built, 2022 to 2028.</h2>
+      <p class="lede">Select any bar for what I did there.</p>
     </div>
-    <div class="cols">
-      <div class="card reveal">
-        <p class="eyebrow">Design to drawing</p>
-        <h3>I can document a design so it can be made</h3>
-        <p>For MECH 390 I modelled a drone in SolidWorks and produced 21 engineering drawings, exploded views and a Lucas design-for-assembly study of the battery sub-assembly.</p>
-        <p><a href="project-drone.html" style="color:var(--accent-dark);font-weight:600">See the drone →</a></p>
-      </div>
-      <div class="card reveal">
-        <p class="eyebrow">Build and test</p>
-        <h3>I check the numbers before I build</h3>
-        <p>My thrust test stand sees 117.6 N·m of overturning moment at full thrust, far more than its weight can resist, so I redesigned it around a rigid concrete-block mount. I make parts on a 3-axis CNC and 3D printers.</p>
-        <p><a href="project-motor-arm.html" style="color:var(--accent-dark);font-weight:600">See the motor arm →</a></p>
-      </div>
-      <div class="card reveal">
-        <p class="eyebrow">Team structures work</p>
-        <h3>I work on structures as part of a design team</h3>
-        <p>I’m a member of the aerostructures subteam of McGill Aerial Design, the structures side of the team’s designs.</p>
-      </div>
-      <div class="card reveal">
-        <p class="eyebrow">Clear communication</p>
-        <h3>I explain engineering in two languages</h3>
-        <p>Fully proficient in French and English, with an A in McGill’s communications course for engineers. I also tutor physics one-on-one and have presented to classes.</p>
-        <p><a href="about.html" style="color:var(--accent-dark);font-weight:600">More about me →</a></p>
+
+    <div class="xp reveal" data-start-year="2022" data-months="84" role="group" aria-label="Experience timeline">
+      <div class="xp-scroll"><div class="xp-board">
+        <div class="xp-bg" aria-hidden="true">
+          <span><b>2022</b><i>22</i></span><span><b>2023</b><i>23</i></span><span><b>2024</b><i>24</i></span><span><b>2025</b><i>25</i></span><span><b>2026</b><i>26</i></span><span><b>2027</b><i>27</i></span><span><b>2028</b><i>28</i></span>
+        </div>
+        <div class="xp-now" aria-hidden="true"><b>Today</b></div>
+
+        <div class="xrow">
+          <div class="xlab">Education<small>McGill University</small></div>
+          <div class="xtrack"><button type="button" class="xbar edu open-r" data-xp="mcgill" style="--s:43;--e:84" aria-pressed="false">B.Eng. Mechanical · Aerospace minor</button></div>
+        </div>
+        <div class="xrow">
+          <div class="xlab">Work<small>IDEO Concept</small></div>
+          <div class="xtrack">
+            <button type="button" class="xbar work" data-xp="ideo" style="--s:5;--e:8" aria-pressed="false" aria-label="IDEO Concept, summer 2022">’22</button>
+            <button type="button" class="xbar work" data-xp="ideo" style="--s:29;--e:32" aria-pressed="false" aria-label="IDEO Concept, summer 2024">’24</button>
+            <button type="button" class="xbar work" data-xp="ideo" style="--s:41;--e:44" aria-pressed="false" aria-label="IDEO Concept, summer 2025">’25</button>
+          </div>
+        </div>
+        <div class="xrow">
+          <div class="xlab">McGill Baja Racing<small>Suspension &amp; brakes</small></div>
+          <div class="xtrack"><button type="button" class="xbar team" data-xp="baja" style="--s:44;--e:64" aria-pressed="false">Fall 2025 – Winter 2027</button></div>
+        </div>
+        <div class="xrow">
+          <div class="xlab">McGill Aerial Design<small>Aerostructures</small></div>
+          <div class="xtrack"><button type="button" class="xbar team open-r" data-xp="mad" data-to-now style="--s:56;--e:60" aria-pressed="false" aria-label="McGill Aerial Design, aerostructures, Fall 2026 to present"></button><span class="xnote" data-to-now style="--e:60">Fall 2026 – now</span></div>
+        </div>
+        <div class="xrow">
+          <div class="xlab">Research<small>Out-of-autoclave composites</small></div>
+          <div class="xtrack"><button type="button" class="xbar res open-r" data-xp="ooa" data-to-now style="--s:56;--e:60" aria-pressed="false" aria-label="Out-of-autoclave composites research, Fall 2026 to present"></button><span class="xnote" data-to-now style="--e:60">Fall 2026 – now</span></div>
+        </div>
+        <div class="xrow">
+          <div class="xlab">Next<small>Internship</small></div>
+          <div class="xtrack">
+            <button type="button" class="xbar future solid" data-xp="next" style="--s:64;--e:68" aria-pressed="false" aria-label="Internship, May to August 2027">4 mo</button>
+            <button type="button" class="xbar future" data-xp="next" style="--s:68;--e:80" aria-pressed="false" aria-label="Optional extension to August 2028">Extend to 16 mo</button>
+          </div>
+        </div>
+      </div></div>
+      <p class="xp-hint">Scroll sideways to see the whole timeline →</p>
+      <div class="xp-legend" aria-hidden="true">
+        <span><i style="background:#2F4268"></i>Education</span>
+        <span><i style="background:#6F82A6"></i>Work</span>
+        <span><i style="background:var(--accent)"></i>Design team</span>
+        <span><i style="background:#FFB48C"></i>Research</span>
+        <span><i style="border:1.5px dashed var(--accent-soft)"></i>Internship, open</span>
       </div>
     </div>
+
+    <!-- Detail cards (one shown at a time) -->
+    <article class="xcard" id="xp-mad" hidden>
+      <div>
+        <p class="when">Fall 2026 – present</p>
+        <h3>Design Team Member, Aerostructures</h3>
+        <p class="org">McGill Aerial Design</p>
+        <ul>
+          <li>The team builds a new drone every year for competition. I work in the aerostructures subteam.</li>
+          <li>Designed and 3D-printed a servo-driven hinged camera mount and drone structural parts, applying GD&amp;T per ASME Y14.5.</li>
+          <li>Designed a rigid motor mount for a 15 kgf thrust test stand in SolidWorks to minimize vibration and improve thrust-measurement repeatability, using applied solid mechanics calculations. Learning to use FEA to complement the design.</li>
+        </ul>
+        <div class="todo"><b>ADD</b>Your own words: what you are responsible for on the team, and anything the team won or flew.</div>
+      </div>
+      <dl>
+        <div><dt>Where</dt><dd>McGill University, Montréal</dd></div>
+        <div><dt>Tools</dt><dd>SolidWorks, 3D printing, GD&amp;T</dd></div>
+        <div><dt>See the work</dt><dd><a href="project-camera-mount.html">Camera mount →</a><br><a href="project-motor-arm.html">Rigid motor arm →</a></dd></div>
+      </dl>
+    </article>
+
+    <article class="xcard" id="xp-ooa" hidden>
+      <div>
+        <p class="when">Fall 2026 – present</p>
+        <h3>Out-of-autoclave composites research</h3>
+        <p class="org">McGill Aerial Design · co-lead</p>
+        <ul>
+          <li>Researching and testing out-of-autoclave manufacturing methods for aerospace-grade fiberglass prepreg supplied by Bombardier.</li>
+          <li>The goal is to produce structural parts for a competition aircraft.</li>
+        </ul>
+      </div>
+      <dl>
+        <div><dt>Status</dt><dd>Ongoing, testing</dd></div>
+        <div><dt>Read more</dt><dd><a href="research-out-of-autoclave.html">Research page →</a></dd></div>
+      </dl>
+    </article>
+
+    <article class="xcard" id="xp-baja" hidden>
+      <div>
+        <p class="when">Fall 2025 – Winter 2027</p>
+        <h3>Design Team Member, Suspension &amp; Brakes</h3>
+        <p class="org">McGill Baja Racing</p>
+        <ul>
+          <li>Modeled suspension components in NX.</li>
+          <li>Performed angle-grinding, assembly and testing.</li>
+        </ul>
+        <div class="todo"><b>ADD</b>The part or subsystem you worked on, and a result or lesson from testing it.</div>
+      </div>
+      <dl>
+        <div><dt>Where</dt><dd>McGill University, Montréal</dd></div>
+        <div><dt>Tools</dt><dd>NX, angle grinder, assembly</dd></div>
+      </dl>
+    </article>
+
+    <article class="xcard" id="xp-ideo" hidden>
+      <div>
+        <p class="when">Summers 2022, 2024, 2025</p>
+        <h3>Electronics Assembly &amp; Manufacturing Support</h3>
+        <p class="org">IDEO Concept</p>
+        <ul>
+          <li>Hands-on PCB soldering and electronic component assembly across three summers.</li>
+          <li>Tested and quality-checked assembled electronics, and supported packaging and handling of finished circuit boards.</li>
+          <li>Worked in a small team and contributed ideas that helped reduce production time and material waste.</li>
+        </ul>
+      </div>
+      <dl>
+        <div><dt>Skills</dt><dd>Soldering, electronics testing, quality checks</dd></div>
+      </dl>
+    </article>
+
+    <article class="xcard" id="xp-mcgill" hidden>
+      <div>
+        <p class="when">Aug 2025 – Apr 2029</p>
+        <h3>B.Eng. Mechanical Engineering, Aerospace minor</h3>
+        <p class="org">McGill University · GPA 3.94 / 4.0</p>
+        <ul>
+          <li>Coursework includes thermodynamics, conceptual design I and II, principles of manufacturing, materials science, numerical linear algebra, and statistics and data science.</li>
+        </ul>
+      </div>
+      <dl>
+        <div><dt>GPA</dt><dd>3.94 / 4.0</dd></div>
+        <div><dt>Expected</dt><dd>April 2029</dd></div>
+      </dl>
+    </article>
+
+    <article class="xcard" id="xp-next" hidden>
+      <div>
+        <p class="when">May 2027 → August 2027, or to August 2028</p>
+        <h3>The next entry is open</h3>
+        <p class="org">Engineering internship</p>
+        <ul>
+          <li>Available for a 4-month internship starting in May 2027.</li>
+          <li>Willing to extend it to 16 months, until August 2028.</li>
+          <li>Looking for work in mechanical design, aerospace structures or testing, where I can see parts through from design to manufacture.</li>
+        </ul>
+        <p style="margin-top:20px"><a class="btn btn-primary" href="#" data-email>Email me</a></p>
+      </div>
+      <dl>
+        <div><dt>Start</dt><dd>May 2027</dd></div>
+        <div><dt>Length</dt><dd>4 months, or 16</dd></div>
+        <div><dt>Résumé</dt><dd><a href="resume.html">View it →</a></dd></div>
+      </dl>
+    </article>
   </div>
 </section>
 
+<!-- ============ 02 · WHAT I OFFER ============ -->
 <section class="section" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="eyebrow">Where I’m heading</p>
-      <h2 class="title">The next entry on this timeline is open.</h2>
+      <p class="eyebrow"><span class="no">02</span>Fit</p>
+      <h2 class="title">What I can contribute from day one.</h2>
     </div>
-    <ul class="tl reveal">
-      <li><span class="when">Now</span><b>Aerostructures subteam, McGill Aerial Design</b><p>Member of the team’s structures group.</p></li>
-      <li><span class="when">Fall 2026</span><b>MECH 390 drone final project</b><p>SolidWorks model, 21 engineering drawings and a design-for-assembly study.</p></li>
-      <li class="open"><span class="when">Summer 2027</span><b>Engineering internship, open</b><p>I’d like this to be with a team whose problems I can help solve. If that’s yours, write to me.</p></li>
-    </ul>
+    <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
+      <div class="card reveal"><p class="eyebrow">CAD and drawings</p><h3>SolidWorks, NX, OnShape</h3><p>Parts, assemblies and drawings with GD&amp;T per ASME Y14.5, and basic FEA.</p></div>
+      <div class="card reveal"><p class="eyebrow">Making</p><h3>Machining and printing</h3><p>G-code for CNC machining, 3D printing, drilling, angle grinding and tube bending, plus PCB soldering and electronics assembly.</p></div>
+      <div class="card reveal"><p class="eyebrow">Analysis</p><h3>Check, then build</h3><p>Python (NumPy, Pandas, Matplotlib), Excel, XFoil airfoil analysis, and applied solid mechanics.</p></div>
+      <div class="card reveal"><p class="eyebrow">Languages</p><h3>French and English</h3><p>French native, English fluent.</p></div>
+    </div>
   </div>
 </section>
 
 <section class="cta" aria-labelledby="cta-h">
   <div class="wrap">
     <div class="reveal">
-      <h2 id="cta-h">Let’s talk about Summer 2027</h2>
-      <p>Tell me what your team is building. I’ll reply with a short note on where I can help.</p>
+      <h2 id="cta-h">Let’s talk about May 2027</h2>
+      <p>Tell me what your team is building and I’ll reply with a short note on where I can help.</p>
     </div>
     <div class="actions reveal">
       <a class="btn btn-primary" href="#" data-email>Email me</a>
