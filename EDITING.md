@@ -22,6 +22,7 @@ The text you will want to change often lives in the `content` folder, one file p
 | File | Page |
 | --- | --- |
 | `content/about.md` | About me: hobbies, story, portrait caption, "In pictures" |
+| `content/projects.md` | The short pop-up text for each project on the Projects page (card titles and dates are in `projects.html`) |
 | `content/camera-mount.md` | 3D-printed camera mount |
 | `content/motor-arm.md` | Rigid motor arm |
 | `content/drone.md` | Drone with 21 drawings |

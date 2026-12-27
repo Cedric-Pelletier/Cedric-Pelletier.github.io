@@ -17,86 +17,57 @@
 <div id="site-header"></div>
 
 <main id="main">
-<section class="pagehead">
+<section class="pagehead slim">
   <div class="wrap">
-    <p class="crumbs"><a href="index.html">Home</a> / Projects</p>
     <h1>Projects</h1>
-    <p class="sum">Five builds and two research projects. Each page starts with the problem, then shows the calculations and the decisions.</p>
+    <p class="sum">Select a project for the short version, then open the full write-up if you want the calculations.</p>
   </div>
 </section>
 
 <section class="section tight">
   <div class="wrap">
     <p class="pgroup" style="margin-top:0">Builds</p>
-    <ol class="pindex">
-      <li class="prow" data-peek="assets/img/camera-mount-cover.jpg">
-        <a href="project-camera-mount.html">
-          <span class="no">01</span>
-          <h3>3D-printed camera mount</h3>
-          <span class="what">A servo-driven hinged camera plate that prints flat.</span>
-          <span class="when">Mechanism</span>
-          <span class="thumb"><img src="assets/img/camera-mount-cover.jpg" alt="" loading="lazy"></span>
-        </a>
-      </li>
-      <li class="prow" data-peek="assets/img/motor-arm-cover.jpg">
-        <a href="project-motor-arm.html">
-          <span class="no">02</span>
-          <h3>Rigid motor arm</h3>
-          <span class="what">A 15 kgf thrust stand, and why it wiggles.</span>
-          <span class="when">Test rig</span>
-          <span class="thumb"><img src="assets/img/motor-arm-cover.jpg" alt="" loading="lazy"></span>
-        </a>
-      </li>
-      <li class="prow">
-        <a href="project-drone.html">
-          <span class="no">03</span>
-          <h3>Drone with 21 engineering drawings</h3>
-          <span class="what">Post-disaster mapping drone in SolidWorks, with a DFA study.</span>
-          <span class="when">MECH 390 · Fall 2026</span>
-          
-        </a>
-      </li>
-      <li class="prow">
-        <a href="project-jukebox.html">
-          <span class="no">04</span>
-          <h3>NFC disk jukebox</h3>
-          <span class="what">Slide in a printed disk and the NFC reader picks the track.</span>
-          <span class="when">In progress</span>
-          
-        </a>
-      </li>
-      <li class="prow" data-peek="assets/img/mold-exploded.jpg">
-        <a href="project-injection-mold.html">
-          <span class="no">05</span>
-          <h3>CNC injection mold</h3>
-          <span class="what">A Pi case, its mold and the toolpaths to cut it. Team project.</span>
-          <span class="when">MECH 360 · Fall 2026</span>
-          <span class="thumb"><img src="assets/img/mold-exploded.jpg" alt="" loading="lazy"></span>
-        </a>
-      </li>
-    </ol>
+      <ul class="pgrid">
+        <li><button type="button" class="pcard2" data-project="camera-mount" data-page="project-camera-mount.html" data-img="assets/img/camera-mount-cover.jpg" aria-haspopup="dialog">
+          <span class="pc-img"><img data-slot="3D-printed camera mount" src="assets/img/camera-mount-cover.jpg" alt="" loading="lazy"><i class="pc-plus" aria-hidden="true"></i></span>
+          <span class="pc-title">3D-printed camera mount</span>
+          <span class="pc-date">Fall 2026</span>
+        </button></li>
+        <li><button type="button" class="pcard2" data-project="motor-arm" data-page="project-motor-arm.html" data-img="assets/img/motor-arm-cover.jpg" aria-haspopup="dialog">
+          <span class="pc-img"><img data-slot="Rigid motor arm" src="assets/img/motor-arm-cover.jpg" alt="" loading="lazy"><i class="pc-plus" aria-hidden="true"></i></span>
+          <span class="pc-title">Rigid motor arm</span>
+          <span class="pc-date">Fall 2026</span>
+        </button></li>
+        <li><button type="button" class="pcard2" data-project="drone" data-page="project-drone.html" data-img="assets/img/drone-cover.jpg" aria-haspopup="dialog">
+          <span class="pc-img"><img data-slot="Drone with 21 engineering drawings" src="assets/img/drone-cover.jpg" alt="" loading="lazy"><i class="pc-plus" aria-hidden="true"></i></span>
+          <span class="pc-title">Drone with 21 engineering drawings</span>
+          <span class="pc-date">MECH 390 · Fall 2026</span>
+        </button></li>
+        <li><button type="button" class="pcard2" data-project="jukebox" data-page="project-jukebox.html" data-img="assets/img/jukebox-cover.jpg" aria-haspopup="dialog">
+          <span class="pc-img"><img data-slot="NFC disk jukebox" src="assets/img/jukebox-cover.jpg" alt="" loading="lazy"><i class="pc-plus" aria-hidden="true"></i></span>
+          <span class="pc-title">NFC disk jukebox</span>
+          <span class="pc-date">In progress</span>
+        </button></li>
+        <li><button type="button" class="pcard2" data-project="injection-mold" data-page="project-injection-mold.html" data-img="assets/img/mold-exploded.jpg" aria-haspopup="dialog">
+          <span class="pc-img"><img data-slot="CNC injection mold" src="assets/img/mold-exploded.jpg" alt="" loading="lazy"><i class="pc-plus" aria-hidden="true"></i></span>
+          <span class="pc-title">CNC injection mold</span>
+          <span class="pc-date">MECH 360 · Fall 2026</span>
+        </button></li>
+      </ul>
 
     <p class="pgroup">Research</p>
-    <ol class="pindex">
-      <li class="prow" data-peek="assets/img/ooa-cover.jpg">
-        <a href="research-out-of-autoclave.html">
-          <span class="no">A</span>
-          <h3>Out-of-autoclave composites</h3>
-          <span class="what">Curing aerospace-grade prepreg under a vacuum bag, no autoclave.</span>
-          <span class="when">Fall 2026 – now</span>
-          <span class="thumb"><img src="assets/img/ooa-cover.jpg" alt="" loading="lazy"></span>
-        </a>
-      </li>
-      <li class="prow">
-        <a href="research-textile-glucose.html">
-          <span class="no">B</span>
-          <h3>Textile waste into glucose</h3>
-          <span class="what">IB Extended Essay: yield against acid-hydrolysis time.</span>
-          <span class="when">IB Extended Essay</span>
-          
-        </a>
-      </li>
-    </ol>
+      <ul class="pgrid">
+        <li><button type="button" class="pcard2" data-project="ooa" data-page="research-out-of-autoclave.html" data-img="assets/img/ooa-cover.jpg" aria-haspopup="dialog">
+          <span class="pc-img"><img data-slot="Out-of-autoclave composites" src="assets/img/ooa-cover.jpg" alt="" loading="lazy"><i class="pc-plus" aria-hidden="true"></i></span>
+          <span class="pc-title">Out-of-autoclave composites</span>
+          <span class="pc-date">Fall 2026 – now</span>
+        </button></li>
+        <li><button type="button" class="pcard2" data-project="textile-glucose" data-page="research-textile-glucose.html" data-img="assets/img/research-cover.jpg" aria-haspopup="dialog">
+          <span class="pc-img"><img data-slot="Textile waste into glucose" src="assets/img/research-cover.jpg" alt="" loading="lazy"><i class="pc-plus" aria-hidden="true"></i></span>
+          <span class="pc-title">Textile waste into glucose</span>
+          <span class="pc-date">IB Extended Essay</span>
+        </button></li>
+      </ul>
   </div>
 </section>
 </main>

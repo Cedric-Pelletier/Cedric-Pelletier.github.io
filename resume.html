@@ -17,28 +17,21 @@
 <div id="site-header"></div>
 
 <main id="main">
-<section class="pagehead">
+<section class="cv-stage cv-compact" id="resume-stage" aria-label="Résumé">
   <div class="wrap">
-    <p class="crumbs"><a href="index.html">Home</a> / Résumé</p>
-    <h1>Résumé</h1>
-    <p class="sum">B.Eng. Mechanical Engineering with an aerospace minor, McGill University.</p>
-
-    <div class="vitals" role="group" aria-label="Key facts">
-      <div><div class="k">GPA</div><div class="v big">3.94 / 4.0</div></div>
-      <div><div class="k">University</div><div class="v">McGill<small>Class of 2029</small></div></div>
-      <div><div class="k">Design team</div><div class="v">Aerostructures<small>McGill Aerial Design, team member</small></div></div>
-      <div><div class="k">Also</div><div class="v">Baja Racing<small>Suspension &amp; brakes</small></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="cv-stage" id="resume-stage" aria-label="Résumé">
-  <div class="wrap">
-    <div class="cv-actions">
-      <a class="btn btn-primary" href="resume.pdf" download data-needs-resume>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download résumé (PDF)</a>
-      <a class="btn btn-line" href="resume.pdf" target="_blank" rel="noopener" data-needs-resume>Open full size</a>
-      <p class="updated mono" style="font-size:13px;letter-spacing:.06em">Last updated: <b data-resume-updated>December 2026</b></p>
+    <h1 class="sr-only">Résumé</h1>
+    <div class="cv-bar">
+      <ul class="cv-facts" aria-label="Key facts">
+        <li><b>3.94 / 4.0</b><span>GPA</span></li>
+        <li><b>McGill</b><span>Class of 2029</span></li>
+        <li><b>Aerostructures</b><span>McGill Aerial Design</span></li>
+      </ul>
+      <div class="cv-actions">
+        <a class="btn btn-primary" href="resume.pdf" download data-needs-resume>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download PDF</a>
+        <a class="btn btn-line" href="resume.pdf" target="_blank" rel="noopener" data-needs-resume>Open full size</a>
+        <p class="updated" data-needs-resume>Updated <span data-resume-updated>December 2026</span></p>
+      </div>
     </div>
 
     <a class="cv-sheet" href="resume.pdf" target="_blank" rel="noopener" data-needs-resume aria-label="Open the résumé PDF full size">

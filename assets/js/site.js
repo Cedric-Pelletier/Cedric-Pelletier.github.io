@@ -186,7 +186,7 @@
       }
       if (L.every(function (l) { return /^\s*[-*]\s+/.test(l); })) return '<ul>' + L.map(function (l) { return '<li>' + inline(l.replace(/^\s*[-*]\s+/, '')) + '</li>'; }).join('') + '</ul>';
       if (L.every(function (l) { return /^\s*\d+[.)]\s+/.test(l); })) return '<ol>' + L.map(function (l) { return '<li>' + inline(l.replace(/^\s*\d+[.)]\s+/, '')) + '</li>'; }).join('') + '</ol>';
-      if (/^###\s+/.test(b)) { var h = L.shift().replace(/^###\s+/, ''); return '<h3>' + inline(h) + '</h3>' + (L.length ? '<p>' + inline(L.join(' ')) + '</p>' : ''); }
+      if (/^###\s+/.test(b)) { var h = L.shift().replace(/^###\s+/, ''); return '<h3>' + inline(h) + '</h3>' + (L.length ? mdRender(L.join('\n')) : ''); }
       return '<p>' + inline(L.join(' ')) + '</p>';
     }).join('');
   }
@@ -245,28 +245,52 @@
     });
   }
 
-  /* ---------- Projects list: preview follows the pointer ---------- */
-  function initPeek() {
-    var rows = $$('.prow');
-    if (!rows.length) return;
-    $$('.prow .thumb img').forEach(function (im) { im.addEventListener('error', function () { im.parentNode.remove(); }, { once: true }); });
-    if (!window.matchMedia('(hover:hover) and (min-width:861px)').matches) return;
-    var peek = document.createElement('div'); peek.className = 'peek'; peek.setAttribute('aria-hidden', 'true');
-    var pi = document.createElement('img'); peek.appendChild(pi); document.body.appendChild(peek);
-    var x = 0, y = 0, raf = 0, okImg = false;
-    pi.addEventListener('load', function () { okImg = true; });
-    pi.addEventListener('error', function () { okImg = false; peek.classList.remove('on'); });
-    function place() {
-      raf = 0;
-      var w = 340, h = 212;
-      var px = Math.min(x + 28, window.innerWidth - w - 16), py = Math.min(Math.max(y - h / 2, 12), window.innerHeight - h - 12);
-      peek.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0) scale(1)';
+  /* ---------- Projects: click a card for a short pop-up ---------- */
+  function initProjects() {
+    var cards = $$('.pcard2');
+    if (!cards.length) return;
+    var text = null;
+    var load = fetch('content/projects.md', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(mdParts).then(function (m) { text = m; }, function () { text = {}; });
+    var pm = document.createElement('div');
+    pm.className = 'pm'; pm.hidden = true;
+    pm.setAttribute('role', 'dialog'); pm.setAttribute('aria-modal', 'true'); pm.setAttribute('aria-labelledby', 'pm-title');
+    pm.innerHTML = '<div class="pm-panel"><button type="button" class="pm-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<div class="pm-scroll"><div class="pm-media"></div><div class="pm-body"><p class="pm-date"></p><h2 id="pm-title"></h2><div class="pm-text prose md"></div>' +
+      '<p class="pm-more"><a class="btn btn-line" href="#">Full write-up →</a></p></div></div></div>';
+    document.body.appendChild(pm);
+    var panel = $('.pm-panel', pm), media = $('.pm-media', pm), date = $('.pm-date', pm), title = $('#pm-title', pm), body = $('.pm-text', pm), more = $('.pm-more a', pm);
+    var opener = null;
+    function open(card) {
+      opener = card;
+      var slug = card.getAttribute('data-project'), img = card.getAttribute('data-img');
+      title.textContent = $('.pc-title', card).textContent;
+      date.textContent = $('.pc-date', card).textContent;
+      more.href = card.getAttribute('data-page');
+      media.innerHTML = '<img src="' + img + '" alt="">';
+      media.hidden = false;
+      $('img', media).addEventListener('error', function () { media.hidden = true; }, { once: true });
+      body.innerHTML = '';
+      pm.hidden = false; document.body.style.overflow = 'hidden';
+      $('.pm-scroll', pm).scrollTop = 0;
+      $('.pm-x', pm).focus();
+      load.then(function () {
+        var t = (text && text[slug]) || '';
+        body.innerHTML = t ? mdRender(t) : '<p>Short description to come. The full write-up has the details.</p>';
+      });
     }
-    rows.forEach(function (r) {
-      var src = r.getAttribute('data-peek'); if (!src) return;
-      r.addEventListener('mouseenter', function () { okImg = false; pi.src = src; peek.classList.add('on'); });
-      r.addEventListener('mouseleave', function () { peek.classList.remove('on'); });
-      r.addEventListener('mousemove', function (e) { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(place); });
+    function close() { pm.hidden = true; document.body.style.overflow = ''; if (opener) opener.focus(); }
+    cards.forEach(function (c) { c.addEventListener('click', function () { open(c); }); });
+    pm.addEventListener('click', function (e) { if (e.target === pm || e.target.closest('.pm-x')) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (pm.hidden) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key === 'Tab') {
+        var f = $$('a[href],button', panel).filter(function (x) { return !x.hidden && x.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
   }
 
@@ -407,7 +431,7 @@
     initOptionalLinks();
     initResume();
     initLightbox();
-    initPeek();
+    initProjects();
     initTower();
     initReveal();
     initHeroVideo();
