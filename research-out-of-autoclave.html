@@ -40,125 +40,52 @@
         <section class="sec" id="problem">
           <p class="eyebrow"><span class="no">01</span>Problem</p>
           <h2>Strong parts without an autoclave</h2>
-          <div class="prose">
-            <p>McGill Aerial Design builds a new drone every year for competition, and the aerostructures subteam makes its structural parts. Bombardier supplies aerospace-grade fiberglass prepreg. Prepreg is normally cured in an autoclave, which a student team does not have.</p>
-            <p>The research question: which out-of-autoclave manufacturing methods give structural parts that are good enough to fly, and how do we know?</p>
+          <div class="gallery" style="align-items:start">
+            <figure class="slot"><div class="frame" style="--ar:1400/789"><img data-slot="Photo · Workshop oven" src="assets/img/ooa-oven.jpg" alt="The workshop oven that will cure the composite panels" loading="lazy"></div><figcaption>The workshop oven the press will go in</figcaption></figure>
+            <figure class="slot"><div class="frame" style="--ar:990/1280"><img data-slot="Sketch · Spring-loaded press" src="assets/img/ooa-spring-sketch.jpg" alt="Sketch of the spring-loaded prepreg press" loading="lazy"></div><figcaption>Concept: plates, die springs, silicone pad, thermocouple</figcaption></figure>
           </div>
-          <div class="callouts">
-            <div class="callout"><b>Prepreg</b><span>fiberglass, aerospace grade</span></div>
-            <div class="callout"><b>OOA</b><span>no autoclave available</span></div>
-            <div class="callout"><b>Structural</b><span>parts for a competition aircraft</span></div>
+          <div class="prose" style="margin-top:18px">
+            <p>McGill Aerial Design builds a competition drone every year. Bombardier supplies aerospace-grade fiberglass prepreg, which is normally cured in an autoclave that a student team does not have. Our question: which out-of-autoclave methods give structural parts good enough to fly, and how do we know?</p>
+            <p>The catch is pressure. A vacuum bag gives at most one atmosphere, so air and volatiles are easier to leave behind as voids, which lower strength. Process control has to make up for it.</p>
           </div>
-        </section>
-
-        <section class="sec" id="background">
-          <p class="eyebrow"><span class="no">02</span>Background</p>
-          <h2>Why the autoclave matters</h2>
-          <div class="why">
-            <div class="card"><p class="eyebrow">Autoclave</p><h3>Heat plus high pressure</h3><p>A pressure vessel holds the laminate at temperature under several atmospheres, which squeezes out trapped air and volatiles.</p></div>
-            <div class="card"><p class="eyebrow">Out-of-autoclave</p><h3>Vacuum bag, at most 1 atm</h3><p>Curing under a vacuum bag, with an oven or other heat source, can apply at most one atmosphere (about 101 kPa) of compaction.</p></div>
-            <div class="card"><p class="eyebrow">The risk</p><h3>Voids</h3><p>With less pressure, air and volatiles are easier to leave behind as voids, which lower strength. Process control has to make up for it.</p></div>
-          </div>
-          <p class="eq-label">How void content is usually judged</p>
-          <div class="eq">
-            V_void = (ρ_theoretical − ρ_measured) / ρ_theoretical × 100 %<br>
-            <span class="c">// density-based estimate; lower is better</span>
-          </div>
-          <div class="prose"><p>This section is general background, not my results. Specific methods and numbers for this project go below.</p></div>
         </section>
 
         <section class="sec" id="method">
-          <p class="eyebrow"><span class="no">03</span>Method</p>
-          <h2>Methods under test</h2>
-          <div class="prose md" data-md="content/ooa.md" data-part="method"><div class="todo"><b>ADD</b>The out-of-autoclave methods you are comparing (for example the bagging layout, cure cycle and heat source) and why each was chosen.</div></div>
-          <div class="split flip">
-            <figure class="slot"><div class="frame" style="--ar:3/4"><img data-slot="Photo · Vacuum-bagged carbon layup" src="assets/img/ooa-1.jpg" alt="Carbon fiber panel from a vacuum-bagged layup" loading="lazy"></div><figcaption>Example layup: carbon fiber, vacuum bagged</figcaption></figure>
-            <ol class="steps">
-            <li><b>Plan the comparison</b><span>Choose the methods and what stays constant between them: the prepreg, ply layup, cure schedule where applicable.</span></li>
-            <li><b>Make test panels</b><span>Lay up and cure small panels with each method.</span></li>
-            <li><b>Test and measure</b><span>Check panel quality and compare the methods on the same measurements.</span></li>
-            <li><b>Choose the method for flight parts</b><span>Pick the method that meets the structural need with the process the team can repeat.</span></li>
-          </ol>
+          <p class="eyebrow"><span class="no">02</span>Spring-loaded prepreg press</p>
+          <h2>Springs add the pressure the bag cannot</h2>
+          <div class="prose">
+            <p>The prepreg datasheet (CYCOM 7668) calls for about <b>310 kPa</b>; a vacuum bag gives about 95 kPa. The idea: two aluminum plates bolted together with springs, vacuum-bagged and cured in the workshop oven. The laminate thins about 0.2 mm while curing, so rigid bolts would lose clamping force. Springs follow the movement and keep the load nearly constant.</p>
           </div>
-
-          <h3 class="sub" id="press">Spring-loaded prepreg press</h3>
-          <div class="prose" style="margin-top:10px">
-            <p>The prepreg datasheet (CYCOM 7668) calls for about <b>310 kPa</b> on the laminate. A vacuum bag alone gives about 95 kPa, roughly a third of that. Instead of an autoclave, we are testing a press that fits in our workshop oven: two aluminum plates bolted together with springs, with the whole stack vacuum-bagged.</p>
-            <p>The springs are the key. The laminate thins by about 0.2 mm while it cures, so rigid bolts would lose their clamping force as it shrinks. Springs follow that movement and keep the load almost constant.</p>
-          </div>
-          <div class="callouts" style="margin-top:18px">
+          <div class="callouts">
             <div class="callout"><b>95 + 215</b><span>kPa from the bag plus the springs</span></div>
-            <div class="callout"><b>310 kPa</b><span>target pressure on the laminate</span></div>
             <div class="callout"><b>12</b><span>die springs on 12 M8 bolts</span></div>
+            <div class="callout"><b>1.61 kN</b><span>per bolt, safety factor 13</span></div>
           </div>
-          <div class="gallery" style="margin-top:20px;align-items:start">
-            <figure class="slot"><div class="frame" style="--ar:1400/789"><img data-slot="Photo · Workshop oven" src="assets/img/ooa-oven.jpg" alt="The workshop oven that will cure the composite panels, with a laminate on a tray inside" loading="lazy"></div><figcaption>The workshop oven the press will go in</figcaption></figure>
-            <figure class="slot"><div class="frame" style="--ar:990/1280"><img data-slot="Sketch · Spring-loaded press" src="assets/img/ooa-spring-sketch.jpg" alt="Sketch of the spring-loaded prepreg press: two plates, bolts, die springs, silicone pad and thermocouple" loading="lazy"></div><figcaption>Concept sketch: plates, die springs, silicone pad, edge dam and thermocouple</figcaption></figure>
-          </div>
-
-          <h3 class="sub">Sizing the press</h3>
-          <div class="prose" style="margin-top:10px"><p>The test laminate is 300 by 300 mm, 8 plies, about 1 mm cured. The plates are two 6061-T651 aluminum plates, 420 by 420 by 31.75 mm. A 6 mm silicone pad (60 Shore A, rated above 230 °C) spreads the load so any plate bending does not show up in the laminate.</p></div>
-          <p class="eq-label">Force budget</p>
           <div class="eq">
-            F_total = P · A = 310 kPa × 0.09 m² <span class="r">= 27.9 kN</span><br>
-            F_bag&nbsp;&nbsp;&nbsp;= 95 kPa × 0.09 m²&nbsp;&nbsp;<span class="r">= 8.55 kN</span><br>
-            F_spring = F_total − F_bag <span class="r">= 19.35 kN</span>
+            F_total = 310 kPa × 0.09 m² = 27.9 kN &nbsp;<span class="c">// 300 × 300 mm laminate</span><br>
+            F_spring = 27.9 − 8.55 (bag) <span class="r">= 19.35 kN</span><br>
+            N ≥ 19 350 / (120 N/mm × 0.25 × 64 mm) = 10.1 <span class="r">→ 12 springs</span> &nbsp;<span class="c">// compressed at most 25 % for long life</span>
           </div>
-          <p class="eq-label">Spring and bolt count</p>
-          <div class="eq">
-            N ≥ F_spring / (k · 0.25 · L₀) = 19 350 / (120 × 0.25 × 64) = 10.1 <span class="r">→ 12 springs</span><br>
-            <span class="c">// die springs, k = 120 N/mm, free length 64 mm, compressed at most 25 % for long life; 12 for symmetry</span><br>
-            F_bolt = 19 350 / 12 <span class="r">= 1.61 kN</span>&nbsp;&nbsp;<span class="c">// M8 proof load 21.2 kN, so SF = 13</span><br>
-            x = F / k = 1610 / 120 <span class="r">= 13.4 mm</span> <span class="c">(21 % of L₀)</span><br>
-            T = K · F · d = 0.15 × 1610 N × 0.008 m <span class="r">= 1.93 N·m</span>&nbsp;&nbsp;<span class="c">// tightening torque per bolt</span>
+          <div class="prose" style="margin-top:14px">
+            <p>Each spring compresses 13.4 mm and each bolt is tightened to about 1.93 N·m. A 6 mm silicone pad spreads the load so plate bending does not show in the laminate, and I checked how thermal expansion of the plates, pad and laminate changes the spring force.</p>
           </div>
-          <p class="eq-label">Thermal effects on the spring force (ΔF = k · Δx)</p>
-          <div class="eq">
-            Aluminum plates grow more than steel bolts: <span class="r">0.13 mm</span><br>
-            Silicone pad expands: <span class="r">0.28 mm</span><br>
-            Laminate thins 5 to 15 % as air leaves and resin flows: <span class="r">−0.055 to −0.165 mm</span>
+          <div class="gallery" style="margin-top:18px;align-items:start">
+            <figure class="slot"><div class="frame" style="--ar:929/1280"><img data-slot="Calculations · Page 1" src="assets/img/ooa-calc-1.jpg" alt="Hand calculations for the force budget and bolt strength" loading="lazy"></div><figcaption>Hand calculations: force budget and bolts</figcaption></figure>
+            <figure class="slot"><div class="frame" style="--ar:932/1280"><img data-slot="Calculations · Page 2" src="assets/img/ooa-calc-2.jpg" alt="Hand calculations for spring life, torque and thermal effects" loading="lazy"></div><figcaption>Spring life, torque and thermal effects</figcaption></figure>
           </div>
-          <div class="gallery" style="margin-top:20px;align-items:start">
-            <figure class="slot"><div class="frame" style="--ar:929/1280"><img data-slot="Calculations · Page 1" src="assets/img/ooa-calc-1.jpg" alt="Hand calculations for the force budget and bolt strength" loading="lazy"></div><figcaption>Hand calculations: force budget and bolt strength</figcaption></figure>
-            <figure class="slot"><div class="frame" style="--ar:932/1280"><img data-slot="Calculations · Page 2" src="assets/img/ooa-calc-2.jpg" alt="Hand calculations for spring life, torque and thermal effects" loading="lazy"></div><figcaption>Hand calculations: spring life, torque and thermal effects</figcaption></figure>
-          </div>
-        </section>
-
-        <section class="sec" id="data">
-          <p class="eyebrow"><span class="no">04</span>What we measure</p>
-          <h2>How the methods are compared</h2>
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>Measurement</th><th>Why it matters</th><th>Method A</th><th>Method B</th></tr></thead>
-              <tbody>
-                <tr><td>Void content</td><td>Voids lower strength</td><td class="ph-cell">[to add]</td><td class="ph-cell">[to add]</td></tr>
-                <tr><td>Thickness and fiber volume</td><td>Consistency between panels</td><td class="ph-cell">[to add]</td><td class="ph-cell">[to add]</td></tr>
-                <tr><td>Mechanical test</td><td>Is it strong enough to fly?</td><td class="ph-cell">[to add]</td><td class="ph-cell">[to add]</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="prose md" data-md="content/ooa.md" data-part="data"><div class="todo"><b>ADD</b>Edit the rows to match what you actually measure, and add the column for each method.</div></div>
         </section>
 
         <section class="sec" id="results">
-          <p class="eyebrow"><span class="no">05</span>Results</p>
-          <h2>What we found</h2>
-          <div class="prose md" data-md="content/ooa.md" data-part="results"><div class="todo"><b>ADD</b>The result in one sentence first, then a chart or table, then what you will do next. Write what was ongoing and what is finished honestly.</div></div>
-        </section>
-
-        <section class="sec" id="gallery">
-          <p class="eyebrow"><span class="no">06</span>Gallery</p>
-          <h2>In the lab</h2>
-          <div class="gallery">
-            <figure class="slot"><div class="frame"><img data-slot="Photo · Test panel" src="assets/img/ooa-2.jpg" alt="A cured fiberglass test panel" loading="lazy"></div><figcaption>Fig. 2 · Test panel</figcaption></figure>
-            <figure class="slot"><div class="frame"><img data-slot="Photo · Cure setup" src="assets/img/ooa-3.jpg" alt="The curing setup" loading="lazy"></div><figcaption>Fig. 3 · Cure setup</figcaption></figure>
-          </div>
+          <p class="eyebrow"><span class="no">03</span>Status</p>
+          <h2>Next: build the press and test panels</h2>
+          <div class="prose"><p>The press is designed and sized. Next we make test panels, then compare void content and mechanical strength against the vacuum-bag-only baseline.</p></div>
+          <div class="prose md" hidden data-hide-empty data-md="content/ooa.md" data-part="results"></div>
         </section>
 
         <div class="prose md more" hidden data-hide-empty data-md="content/ooa.md" data-part="more"></div>
     <nav class="pn" aria-label="More projects">
           <a href="project-injection-mold.html"><small>Previous · 05</small><b>← CNC injection mold</b></a>
-          <a class="next" href="research-textile-glucose.html"><small>Next · Research</small><b>Textile waste to glucose →</b></a>
+          <a class="next" href="research-textile-glucose.html"><small>Next · Research</small><b>Cotton waste into glucose →</b></a>
         </nav>
       </div>
     </div>

@@ -38,22 +38,15 @@
 
       <div>
         <section class="sec" id="problem">
-          <p class="eyebrow"><span class="no">01</span>Problem &amp; requirements</p>
-          <h2>Thin disks, a small box, and a reader that finds every tag</h2>
-          <div class="prose">
-            <p>This is a personal project to make music for studying accessible mechanically, without having to use my phone or my laptop. It is a Minecraft-style jukebox with printed music disks: you hold a disk, push it in, and the matching track plays. The tracks are long, calm sessions for studying, so the box has to run quietly for hours.</p>
-            <p>The constraints: the disks must be very slim, thin and small, the enclosure is compact, and the reader has to detect a tag through the disk and the enclosure wall every time.</p>
+          <p class="eyebrow"><span class="no">01</span>Concept</p>
+          <h2>Music for studying, without a phone or a laptop</h2>
+          <div class="gallery" style="align-items:start">
+            <figure class="slot"><div class="frame" style="--ar:1170/918"><img data-slot="Photo · Electronics on the bench" src="assets/img/jukebox-wiring.jpg" alt="ESP32, MFRC522 reader, DFPlayer Mini and speaker wired together on a bench mat" loading="lazy"></div><figcaption>The electronics wired on the bench</figcaption></figure>
+            <figure class="slot"><div class="frame" style="--ar:400/487"><img data-slot="Photo · Reading a tag" src="assets/img/jukebox-tag.jpg" alt="An NFC tag held next to the RFID reader wired to the ESP32" loading="lazy"></div><figcaption>First read test: a tag held to the reader</figcaption></figure>
           </div>
-          <div class="callouts">
-            <div class="callout"><b>Ø18 mm</b><span>NTAG213 tag per disk</span></div>
-            <div class="callout"><b>3 W</b><span>4 Ω speaker</span></div>
-            <div class="callout"><b>16 GB</b><span>microSD for tracks</span></div>
+          <div class="prose" style="margin-top:18px">
+            <p>A Minecraft-style jukebox with printed music disks: push a thin disk in and the matching track plays. It is a personal project, so studying music stays accessible mechanically. The disks must be slim and the box compact, so the reader has to find the tag through the disk and the enclosure wall every time.</p>
           </div>
-        </section>
-
-        <section class="sec" id="process">
-          <p class="eyebrow"><span class="no">02</span>Design process</p>
-          <h2>From a tag in a disk to sound out of the speaker</h2>
           <div class="flow" role="img" aria-label="Signal chain: disk with NFC tag, MFRC522 reader, ESP32, DFPlayer Mini, speaker">
             <div class="box">Disk<small>NTAG213 tag</small></div><span class="arrow" aria-hidden="true">→</span>
             <div class="box">MFRC522<small>reads the tag</small></div><span class="arrow" aria-hidden="true">→</span>
@@ -61,75 +54,32 @@
             <div class="box">DFPlayer Mini<small>plays from microSD</small></div><span class="arrow" aria-hidden="true">→</span>
             <div class="box">Speaker<small>3 W, 4 Ω</small></div>
           </div>
-          <ol class="steps">
-            <li><b>Concept</b><span>3D-printed disks, each with an embedded NTAG213 tag. The box reads the tag and plays the matching track.</span></li>
-            <li><b>How it works</b><span>An ESP32 reads the tag through an MFRC522 reader, looks up which track belongs to that tag, and tells a DFPlayer Mini to play it from a 16 GB microSD card through a 3 W speaker.</span></li>
-            <li><b>Power</b><span>A USB wall adapter and cable, to save space inside the small enclosure.</span></li>
-            <li><b>Bench build</b><span>The parts are wired and soldered together on the bench first, using a 90 W adjustable soldering station, so the electronics are proven before the enclosure is designed.</span></li>
-            <li><b>Next: enclosure and push-push latch</b><span>Design the slot so a disk sits at the right distance from the reader, and add the latch described below.</span></li>
-          </ol>
-          <div class="gallery" style="margin-top:22px;align-items:start">
-            <figure class="slot"><div class="frame" style="--ar:1170/918"><img data-slot="Photo · Electronics on the bench" src="assets/img/jukebox-wiring.jpg" alt="ESP32, MFRC522 reader, DFPlayer Mini and speaker wired together on a bench mat" loading="lazy"></div><figcaption>The electronics wired on the bench: ESP32, RFID reader, DFPlayer Mini with its microSD slot, and the speaker</figcaption></figure>
-            <figure class="slot"><div class="frame" style="--ar:400/487"><img data-slot="Photo · Reading a tag" src="assets/img/jukebox-tag.jpg" alt="An NFC tag held next to the RFID reader wired to the ESP32" loading="lazy"></div><figcaption>First read test: an NFC tag held to the reader</figcaption></figure>
-            <figure class="slot"><div class="frame" style="--ar:1100/672"><img data-slot="Photo · Soldering station" src="assets/img/jukebox-solder.jpg" alt="Bakon soldering station with the iron in its stand" loading="lazy"></div><figcaption>The soldering station used for the build</figcaption></figure>
-          </div>
-          <h3 class="sub">The push-push latch</h3>
-          <div class="prose" style="margin-top:10px">
-            <p>I want the disk to behave like the button on a push-push latch. Push the disk in and it travels into the box until it clicks into a notch and locks, playing. Push it in a little further and the latch releases and ejects the disk so it can come out.</p>
-            <p>The hard part is overtravel: the disk has to go far enough to trigger the latch without hitting the electronics, and there is very little room because the wires take space. The slot geometry will be set after the reader distance is measured.</p>
-          </div>
-        </section>
-
-        <section class="sec" id="calcs">
-          <p class="eyebrow"><span class="no">03</span>Calculations</p>
-          <h2>Will the tag be read, and will the supply cope?</h2>
-          <p class="eq-label">Read-range stack-up</p>
-          <div class="eq">
-            d_total = t_disk_wall + t_clearance + t_enclosure_wall<br>
-            <span class="r">require:</span> d_total &lt; d_read,max&nbsp;&nbsp;<span class="c">// NTAG213 Ø18 mm tag on an MFRC522</span>
-          </div>
-          <p class="eq-label">Power budget, worst case at full volume</p>
-          <div class="eq">
-            I_speaker ≈ P / V = 3 W / 5 V <span class="r">= 0.6 A</span>&nbsp;&nbsp;<span class="c">// ignores amplifier efficiency</span><br>
-            I_total = I_ESP32 + I_reader + I_DFPlayer + I_speaker<br>
-            <span class="r">require:</span> I_total ≤ I_supply
-          </div>
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>Quantity</th><th>Symbol</th><th>Value</th><th>Source</th></tr></thead>
-              <tbody>
-                <tr><td>Disk wall above the tag</td><td>t_disk_wall</td><td class="ph-cell">to measure</td><td>CAD</td></tr>
-                <tr><td>Slot clearance</td><td>t_clearance</td><td class="ph-cell">to measure</td><td>CAD</td></tr>
-                <tr><td>Enclosure wall at the reader</td><td>t_enclosure_wall</td><td class="ph-cell">to measure</td><td>CAD</td></tr>
-                <tr><td>Measured maximum read distance</td><td>d_read,max</td><td class="ph-cell">to measure</td><td>Bench test</td></tr>
-                <tr><td>Wall adapter rating</td><td>I_supply</td><td class="ph-cell">to measure</td><td>Adapter label</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="sec" id="decisions">
-          <p class="eyebrow"><span class="no">04</span>Decisions &amp; trade-offs</p>
-          <h2>Keep the box small</h2>
           <div class="tbl-wrap">
             <table class="tbl">
               <thead><tr><th>Decision</th><th>Choice</th><th>Why</th></tr></thead>
               <tbody>
-                <tr><td>Power source</td><td>USB wall adapter and cable</td><td>Saves space inside the small enclosure</td></tr>
                 <tr><td>Track selection</td><td>One NFC tag per disk</td><td>Disks stay thin, with no buttons or screen</td></tr>
-                <tr><td>Audio playback</td><td>DFPlayer Mini from microSD</td><td>Holds hours-long tracks and plays without the ESP32 decoding audio</td></tr>
+                <tr><td>Audio</td><td>DFPlayer Mini from microSD</td><td>Holds hours-long tracks without the ESP32 decoding audio</td></tr>
+                <tr><td>Power</td><td>USB wall adapter</td><td>Saves space in the small enclosure</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="prose md" hidden data-hide-empty data-md="content/jukebox.md" data-part="decisions"></div>
+        </section>
+
+        <section class="sec" id="process">
+          <p class="eyebrow"><span class="no">02</span>Push-push latch</p>
+          <h2>Push to lock, push again to eject</h2>
+          <div class="prose">
+            <p>The disk should behave like a push-push latch: push it in until it clicks into a notch and locks, playing. Push a little further and the latch releases and ejects it.</p>
+            <p>The hard part is overtravel: the disk must go far enough to trigger the latch without hitting the electronics, with very little room for the wires. The slot geometry is set after I measure the reader distance.</p>
+          </div>
         </section>
 
         <section class="sec" id="results">
-          <p class="eyebrow"><span class="no">05</span>Status</p>
-          <h2>Where it stands</h2>
+          <p class="eyebrow"><span class="no">03</span>Status</p>
+          <h2>Electronics on the bench, enclosure next</h2>
           <div class="prose">
-            <p>The electronics are wired on the bench and are being tested with NFC tags. Still to do: print the disks, design the enclosure and slot, build the push-push latch, and measure the read range through the disk and the wall.</p>
-            <p>This is an ongoing build, so the page will grow. Early design sketches and wiring photos will be added later.</p>
+            <p>The parts are wired and being tested with tags. Next: print the disks, design the enclosure and slot, build the latch, and measure the read range through the disk and wall. Early sketches will be added.</p>
           </div>
           <div class="prose md" hidden data-hide-empty data-md="content/jukebox.md" data-part="results"></div>
         </section>

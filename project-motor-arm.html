@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rigid motor arm – Cedric Pelletier</title>
-<meta name="description" content="A thrust test stand for motors and propellers up to 15 kgf: overturning-moment calculation, stiffness check and the move to a rigid concrete-block mount.">
+<title>Rigid motor mount for thrust testing – Cedric Pelletier</title>
+<meta name="description" content="A rigid base for a 15 kgf motor and propeller thrust test stand: why the current stand shakes, and the heavy cast-block base I designed to fix it.">
 <meta name="theme-color" content="#0C1424">
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,10 +20,10 @@
 <section class="pagehead">
   <div class="wrap">
     <p class="crumbs"><a href="index.html">Home</a> / <a href="projects.html">Projects</a> / 02</p>
-    <h1>Rigid motor arm</h1>
-    <p class="sum">A thrust test stand that has to hold a motor and propeller still while it pulls up to 15 kgf. Today it shakes. This page shows why, and the heavier base I designed to fix it.</p>
+    <h1>Rigid motor mount for thrust testing</h1>
+    <p class="sum">A thrust test stand has to hold a motor and propeller still while it pulls up to 15 kgf. Mine shakes, so I am designing a heavy, rigid base for it.</p>
     <dl class="facts">
-      <div><dt>Type</dt><dd>Test rig · structures</dd></div>
+      <div><dt>Type</dt><dd>Test rig · structures (the base)</dd></div>
       <div><dt>Rated thrust</dt><dd>Up to 15 kgf (about 147 N)</dd></div>
       <div><dt>Thrust line</dt><dd>0.8 m above the base</dd></div>
       <div><dt>Status</dt><dd>Base designed, build in progress</dd></div>
@@ -40,11 +40,15 @@
       <div class="split">
         <figure class="slot vid-portrait">
           <div class="frame" style="--ar:9/16"><video controls muted loop playsinline preload="metadata" poster="assets/video/motor-arm-oscillation.jpg" data-slot="Video · Stand oscillating under load"><source src="assets/video/motor-arm-oscillation.mp4" type="video/mp4"></video></div>
-          <figcaption>The current stand, clamped to a table, wiggling while the motor runs</figcaption>
+          <figcaption>The current stand wiggling while the motor runs</figcaption>
         </figure>
         <div class="prose">
-          <p>A thrust stand only gives good data if it stays still. Mine is a hollow aluminum column on a bolted base plate, with the motor and propeller 0.8 m up. When the motor runs, the whole column sways, as the video shows.</p>
-          <p>That ruins the measurement, because the load sensor reads the motion of the column as well as the propeller’s thrust. It is also a safety problem: at 147 N the stand wants to tip.</p>
+          <p>A hollow aluminum column on a bolted plate holds the motor 0.8 m up. When it runs, the whole column sways, and the load sensor reads that motion as well as the thrust.</p>
+          <p>It is also a safety problem: at 147 N the stand wants to tip.</p>
+          <div class="callouts">
+            <div class="callout"><b>147 N</b><span>thrust at 15 kgf</span></div>
+            <div class="callout"><b>0.8 m</b><span>thrust line above the base</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -53,21 +57,10 @@
       <p class="eyebrow"><span class="no">02</span>Why it wiggles</p>
       <h2>A tall spring with a motor on top</h2>
       <div class="prose">
-        <p>Three things combine.</p>
+        <p>The column is a cantilever with a natural frequency f₁. A propeller pushes once per turn (RPM / 60 times a second) and again per blade. When that rate nears f₁, each pulse arrives as the column is already moving the same way, so the motion builds up. That is resonance, and bolted metal has very little damping to stop it.</p>
       </div>
-      <ol class="steps">
-        <li><b>The column is a cantilever.</b><span>It is fixed at the bottom and free at the top, with all the load at the tip. A 0.8 m column pushed sideways at the tip bends like a diving board, and the joint at the base (bolts and a plate, clamped to a table) gives a little as well.</span></li>
-        <li><b>Spring plus mass means a natural frequency.</b><span>Any mass on a spring has a rate at which it likes to swing, f₁ = (1/2π)·√(k/m). A stiffer base raises it, and more mass lowers it. A bolted aluminum structure has very little damping, so once it swings it keeps swinging.</span></li>
-        <li><b>The propeller pushes in a rhythm.</b><span>No propeller is perfectly balanced, and each blade passing through the air gives a small pulse, so the push is not perfectly steady. It repeats once per turn (RPM / 60 times a second) and again for every blade. If that rate comes near f₁, each pulse arrives just as the column is already moving the same way. The motion builds up. That is resonance.</span></li>
-      </ol>
-      <p class="eq-label">The two numbers that decide it</p>
-      <div class="eq">
-        f_push = RPM / 60&nbsp;&nbsp;<span class="c">// once-per-turn push; blade-pass is a multiple of this</span><br>
-        r = f_push / f₁<br>
-        amplification = 1 / √( (1 − r²)² + (2ζr)² )&nbsp;&nbsp;<span class="c">// ζ: damping ratio, small for bolted metal</span><br>
-        <span class="r">worst case at r ≈ 1:</span> amplification ≈ 1 / (2ζ)
-      </div>
-      <p class="demo-lead">Try it. Slow the propeller down, speed it up, and stiffen the base.</p>
+      <div class="eq">r = f_push / f₁ &nbsp;&nbsp;<span class="c">// resonance near r = 1</span><br>amplification ≈ 1 / (2ζ) <span class="c">&nbsp;// ζ: damping ratio, small for bolted metal</span></div>
+      <p class="demo-lead">Try it. Change the propeller speed and stiffen the base.</p>
 
       <div class="tower" id="tower">
         <div class="stage-svg">
@@ -105,7 +98,7 @@
             <text x="12" y="116" fill="#9A978E" font-size="8.5" font-family="Archivo Wide, sans-serif" letter-spacing=".8">PUSH RATE ÷ NATURAL FREQUENCY</text>
           </svg>
           <p class="verdict" id="t-verdict" aria-live="polite"></p>
-          <p class="note">Illustrative model: damping 4% and a 25 Hz natural frequency are assumed, not measured. Real values need a tap test or an accelerometer on the stand.</p>
+          <p class="note">Illustrative model: damping of 4% and a 25 Hz natural frequency are assumed, not measured.</p>
         </div>
       </div>
     </section>
@@ -114,56 +107,32 @@
       <p class="eyebrow"><span class="no">03</span>The fix</p>
       <h2>Bolt the column to a block of concrete</h2>
       <div class="prose">
-        <p>Mass keeps it from tipping, and a stiff, heavy base raises the natural frequency while soaking up vibration. I scored ideas on three things: cost, effectiveness and how much vibration they remove.</p>
+        <p>Mass stops it tipping, and a stiff, heavy base raises the natural frequency and soaks up vibration. I scored ideas on cost, effectiveness and how much vibration they remove, and landed on a cast block with a CNC steel plate and welded M12 rods.</p>
       </div>
       <div class="split flip">
-        <figure class="slot"><div class="frame" style="--ar:1600/1041"><img data-slot="Sketch · Design iteration" src="assets/img/motor-arm-concept-1.jpg" alt="Sketch of the first concrete-base concept" loading="lazy" style="object-fit:contain;background:#fff"></div><figcaption>First idea: about 150 kg of concrete in a plastic container, with M12 rods welded to the base plate</figcaption></figure>
-        <figure class="slot"><div class="frame" style="--ar:1067/1280"><img data-slot="Sketch · Final concept" src="assets/img/motor-arm-concept-2.jpg" alt="Sketch of the final cast-block design" loading="lazy" style="object-fit:contain;background:#fff"></div><figcaption>Final: a 100 kg cast block, 0.73 by 0.25 by 0.232 m, with a CNC steel plate and welded M12 rods</figcaption></figure>
+        <figure class="slot"><div class="frame" style="--ar:1067/1280"><img data-slot="Sketch · Final concept" src="assets/img/motor-arm-concept-2.jpg" alt="Sketch of the final cast-block base" loading="lazy" style="object-fit:contain;background:#fff"></div><figcaption>Final: a 100 kg cast block, 0.73 by 0.25 by 0.232 m, with a CNC steel plate and welded M12 rods</figcaption></figure>
+        <figure class="slot"><div class="frame" style="--ar:1600/1041"><img data-slot="Sketch · First concept" src="assets/img/motor-arm-concept-1.jpg" alt="Sketch of the first concrete-base concept" loading="lazy" style="object-fit:contain;background:#fff"></div><figcaption>First idea: about 150 kg of concrete in a plastic container</figcaption></figure>
       </div>
-      <p class="more">Click any picture to zoom.</p>
     </section>
 
     <section class="sec" id="calcs">
       <p class="eyebrow"><span class="no">04</span>Calculations</p>
-      <h2>How heavy does the base need to be?</h2>
-      <p class="eq-label">Overturning moment at full thrust</p>
+      <h2>Will it tip, and do the bolts hold?</h2>
       <div class="eq">
-        T = 15 kgf ≈ 147 N, thrust line 0.8 m above the base<br>
-        M₀ = 147 · (0.8 + y)&nbsp;&nbsp;<span class="c">// y: block height, since the tipping edge is at the bottom of the block</span>
-      </div>
-      <p class="eq-label">Restoring moment, with a safety factor of 2.5</p>
-      <div class="eq">
-        M_R = (30 N + W) · (L / 2)&nbsp;&nbsp;<span class="c">// 30 N tower, W block weight, L block length</span><br>
-        <span class="r">2.5 · M₀ ≤ M_R</span><br>
-        W = ρ · g · L · w · y&nbsp;&nbsp;<span class="c">// ρ = 2300 kg/m³, w = 4/5 L, y = 0.25 m</span>
+        M₀ = 147 N · (0.8 m + y) &nbsp;&nbsp;<span class="c">// overturning moment about the block's bottom edge</span><br>
+        <span class="r">2.5 · M₀ ≤ M_R = (30 N + W) · L/2</span> &nbsp;&nbsp;<span class="c">// safety factor 2.5</span>
       </div>
       <div class="callouts">
-        <div class="callout"><b>0.55 m</b><span>block length L</span></div>
-        <div class="callout"><b>140 kg</b><span>block mass, W ≈ 1370 N</span></div>
-        <div class="callout"><b>61 L</b><span>concrete volume</span></div>
+        <div class="callout"><b>2.5</b><span>safety factor against tipping</span></div>
         <div class="callout"><b>117.6 N·m</b><span>moment on the bolts</span></div>
+        <div class="callout"><b>989 N</b><span>on the most loaded M5 bolt</span></div>
+        <div class="callout"><b>≈ 8</b><span>bolt safety factor (8.8 grade, about 8 kN)</span></div>
       </div>
-      <figure class="slot wide"><div class="frame" style="--ar:2000/914"><img data-slot="Calculation sheet · Tipping" src="assets/img/motor-arm-calc.jpg" alt="Hand calculation of the block size so the stand does not tip" loading="lazy" style="object-fit:contain;background:#fff"></div><figcaption>Hand calculation: how large the block must be so the stand does not tip</figcaption></figure>
-
-      <h3 class="sub">Do the bolts hold?</h3>
-      <div class="split flip">
-        <div class="prose">
-          <p>The column bolts to the base plate with M5 bolts. The sideways force (147 N) and the tower weight (30 N) are small for M5 bolts. The moment is what matters: 0.8 m × 147 N = 117.6 N·m tries to lift the bolts on one side.</p>
-          <p>Treating the plate as pivoting about its edge, the most loaded bolt (100 mm from the pivot) carries about <b>989 N</b>. An 8.8-grade M5 bolt takes about 8 kN, so the factor of safety is about <b>8</b>.</p>
-          <p class="eq-label">Bolt load</p>
-          <div class="eq">F = M · d / Σ(dᵢ²)&nbsp;&nbsp;<span class="c">// d: bolt distance from the pivot</span><br>&nbsp;&nbsp;= 117.6 · 0.100 / (0.018² + 0.04² + 0.1²) ≈ 986 N<br><span class="r">+ a few N from the tower weight ≈ 989 N</span></div>
-        </div>
-        <figure class="slot"><div class="frame" style="--ar:1063/1233"><img data-slot="Analysis sheet · Loads and bolts" src="assets/img/motor-arm-analysis.jpg" alt="Annotated sheet of loads, bracket drawing and bolt check" loading="lazy" style="object-fit:contain;background:#fff"></div><figcaption>Loads, bracket drawing (6 mm walls) and the bolt check</figcaption></figure>
+      <div class="gallery" style="margin-top:18px;align-items:start">
+        <figure class="slot"><div class="frame" style="--ar:2000/914"><img data-slot="Calculation sheet · Tipping" src="assets/img/motor-arm-calc.jpg" alt="Hand calculation of the block size so the stand does not tip" loading="lazy" style="object-fit:contain;background:#fff"></div><figcaption>How large the block must be so the stand does not tip</figcaption></figure>
+        <figure class="slot"><div class="frame" style="--ar:1063/1233"><img data-slot="Analysis sheet · Loads and bolts" src="assets/img/motor-arm-analysis.jpg" alt="Annotated sheet of loads, bracket drawing and bolt check" loading="lazy" style="object-fit:contain;background:#fff"></div><figcaption>Loads, bracket (6 mm walls) and the bolt check</figcaption></figure>
       </div>
-    </section>
-
-    <section class="sec" id="next">
-      <p class="eyebrow"><span class="no">05</span>Next</p>
-      <h2>Build it, then measure the difference</h2>
-      <div class="prose">
-        <p>Cast the block in a plywood and epoxy mold, machine the steel plate on the CNC, then run the motor up in steps and compare the readings with the old stand.</p>
-      </div>
-      <div class="prose md" data-md="content/motor-arm.md" data-part="next"><div class="todo"><b>ADD</b>Results once tested: thrust repeatability, vibration before and after, and what you would change.</div></div>
+      <div class="prose" style="margin-top:14px"><p><b>Next:</b> cast the block in a plywood and epoxy mold, machine the plate on the CNC, then compare readings with the old stand.</p></div>
     </section>
 
     <div class="prose md more" hidden data-hide-empty data-md="content/motor-arm.md" data-part="more"></div>

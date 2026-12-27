@@ -90,9 +90,17 @@
     });
     $$('video[data-slot]', root).forEach(function (v) {
       var s = v.querySelector('source');
-      var fail = function () { placeholder(v); };
-      if (s) s.addEventListener('error', fail, { once: true });
-      v.addEventListener('error', fail, { once: true });
+      var tries = 0;
+      var fail = function () {
+        // One quiet retry with a fresh URL (a stale cached miss or a slow first load should not leave a placeholder).
+        if (tries++ < 1 && s && s.getAttribute('src')) {
+          var u = s.getAttribute('src').split('?')[0] + '?r=' + Date.now();
+          s.setAttribute('src', u); v.load(); return;
+        }
+        placeholder(v);
+      };
+      if (s) s.addEventListener('error', fail);
+      v.addEventListener('error', fail);
       if (v.networkState === 3) fail();
     });
     if (root) return;
@@ -357,6 +365,37 @@
   }
 
   /* ---------- Home background video ---------- */
+  /* ---------- Title page: scrolling brings the buttons to the middle ---------- */
+  function initStageScroll() {
+    var nav = $('.stage-nav'); var st = $('.stage');
+    if (!nav || !st) return;
+    var on = false, lock = 0, y0 = null;
+    function lift() {
+      var r = nav.getBoundingClientRect(), vh = window.innerHeight;
+      // target: the nav's centre sits at 60% of the screen height
+      var cur = r.top + r.height / 2 - (on ? (parseFloat(st.style.getPropertyValue('--lift')) || 0) : 0);
+      st.style.setProperty('--lift', Math.round(vh * 0.6 - cur) + 'px');
+    }
+    function set(v) {
+      if (v === on || Date.now() < lock) return;
+      lock = Date.now() + 500;
+      if (v) lift();
+      on = v; st.classList.toggle('engaged', v);
+    }
+    window.addEventListener('wheel', function (e) { if (Math.abs(e.deltaY) > 2) set(e.deltaY > 0); }, { passive: true });
+    window.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      if (y0 === null) return;
+      var d = y0 - e.touches[0].clientY;
+      if (Math.abs(d) > 14) { set(d > 0); y0 = e.touches[0].clientY; }
+    }, { passive: true });
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'End') set(true);
+      else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Home') set(false);
+    });
+    window.addEventListener('resize', function () { if (on) { on = false; st.classList.remove('engaged'); } });
+  }
+
   function initHeroVideo() {
     var v = $('.stage-media');
     if (!v) return;
@@ -435,6 +474,7 @@
     initTower();
     initReveal();
     initHeroVideo();
+    initStageScroll();
     initHotspots();
     initTimeline();
   });

@@ -40,20 +40,12 @@
         <section class="sec" id="problem">
           <p class="eyebrow"><span class="no">01</span>Mission &amp; requirements</p>
           <h2>A drone small enough to get inside, smart enough to document it</h2>
-          <div class="prose">
-            <p>After an earthquake or a collapse, the first question is what is inside and who is still there. The mission was post-disaster situational mapping, split across four drones. Drone 3 is the one that goes in close: it flies through gaps and openings, films with a visual and a thermal camera, classifies what it sees on board, and sends images and victim alerts to the operator through the relay drone.</p>
-            <p>Splitting the roles keeps each drone light enough to fit through a 0.5 by 0.5 m opening, which was the main size requirement.</p>
-          </div>
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>Drone</th><th>Role</th><th>What it does</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td>Communication relay</td><td>Links the fleet to the ground station and forwards images and alerts</td></tr>
-                <tr><td>2</td><td>Pathfinder</td><td>Scouts safe routes and openings first</td></tr>
-                <tr><td><b>3</b></td><td><b>Visual (mine)</b></td><td>Enters confined spaces, captures and classifies visuals, finds victims</td></tr>
-                <tr><td>4</td><td>Mapper</td><td>Maps the geometry of the site</td></tr>
-              </tbody>
-            </table>
+          <div class="split">
+            <figure class="slot"><div class="frame" style="--ar:620/456"><video controls loop muted playsinline preload="metadata" poster="assets/video/drone-exploded.jpg" data-slot="Video · Exploded view"><source src="assets/video/drone-exploded.mp4" type="video/mp4"></video></div><figcaption>Exploded view of the full assembly, from the SolidWorks model</figcaption></figure>
+            <div class="prose">
+              <p>Drone 3 of a four-drone fleet that maps a disaster site (relay, pathfinder, <b>visual</b>, mapper). Mine flies into confined spaces, films with visual and thermal cameras, classifies what it sees on board and alerts the operator.</p>
+              <p>Splitting the roles keeps each drone light enough for the main size limit.</p>
+            </div>
           </div>
           <div class="callouts">
             <div class="callout"><b>0.5 × 0.5 m</b><span>openings it must fit through</span></div>
@@ -64,139 +56,102 @@
         </section>
 
         <section class="sec" id="process">
-          <p class="eyebrow"><span class="no">02</span>Design process</p>
-          <h2>Two ideas drive everything: stay small, swap the battery fast</h2>
-          <div class="prose">
-            <p>The drone has to stay small enough for confined spaces while carrying a large battery that can be swapped quickly. Most other choices follow from those two. The table lists the requirement, what I did about it, and why.</p>
-          </div>
+          <p class="eyebrow"><span class="no">02</span>Key design decisions</p>
+          <h2>Stay small, swap the battery fast</h2>
           <div class="tbl-wrap">
             <table class="tbl">
-              <thead><tr><th>Requirement</th><th>Design decision</th><th>Reasoning</th></tr></thead>
+              <thead><tr><th>Requirement</th><th>Decision</th><th>Why</th></tr></thead>
               <tbody>
-                <tr><td>Fit through 0.5 × 0.5 m openings</td><td>Frame of about 356 mm diagonal, with the flight controller and ESC stacked in one tower</td><td>A larger frame could not pass through windows and gaps, which is the drone’s main job</td></tr>
-                <tr><td>Flight time and fast energy swap</td><td>6S 21700 Li-ion pack in a slide-in mount, held by two printed turn-buttons</td><td>The pack is large for the frame, so 30 min was not realistic and the target became 20. In exchange, the swap takes under a minute with no disassembly. Li-ion beat LiPo on energy density</td></tr>
-                <tr><td>Stability and maneuverability</td><td>Battery passes through the frame, close to the center of mass</td><td>The heaviest part near the center reduces the moment of inertia. The backward offset balances the camera mount</td></tr>
-                <tr><td>Weight (relaxed to under 10 kg)</td><td>6061-T6 aluminum frame, PETG brackets and housings, about 1.5 kg total</td><td>Aluminum is light, strong and easy to machine. Carbon fiber was not needed</td></tr>
-                <tr><td>Wind of 40 to 50 km/h</td><td>Four 2806.5 motors with 7 in tri-blade propellers</td><td>The 3:1 margin leaves power for gusts and quick escapes. Three blades are more efficient than four and smoother than two</td></tr>
-                <tr><td>Capture and classify visuals</td><td>Main camera and thermal camera side by side on a fixed PETG mount, with a Raspberry Pi 5 and an AI accelerator</td><td>Parallel cameras let software overlay heat and visual images. The thermal camera sees through smoke</td></tr>
-                <tr><td>Position without GPS indoors</td><td>Downward optical-flow sensor, with GNSS and compass on a separate holder</td><td>Optical flow keeps position where GPS is lost. Moving the compass away reduces magnetic and electrical noise</td></tr>
-                <tr><td>Operating range −20 to +45 °C</td><td>PETG for printed parts, heatsinks on the LED and thermal camera</td><td>PETG stays rigid above 45 °C, unlike PLA, which softens near 60 °C</td></tr>
-                <tr><td>Dust, moisture and vibration</td><td>Snap-fit housings and PETG cushion plates under the electronics</td><td>Covers keep debris off the boards. The plates damp motor vibration before it reaches the IMU and optical-flow readings</td></tr>
+                <tr><td>Fit through 0.5 m openings</td><td>356 mm diagonal frame, electronics stacked in one tower</td><td>A larger frame cannot pass the openings, which is its main job</td></tr>
+                <tr><td>Fast energy swap</td><td>6S 21700 Li-ion pack in a slide-in mount, held by two printed turn-buttons</td><td>Swap in under a minute with no disassembly. The pack is large, so the flight-time target dropped to 20 min</td></tr>
+                <tr><td>Stability</td><td>Battery passes through the frame, close to the center of mass</td><td>Heaviest part near the center lowers the moment of inertia</td></tr>
+                <tr><td>Light and machinable</td><td>6061-T6 aluminum frame, PETG brackets and housings, about 1.5 kg</td><td>Two machined parts, everything else printed; PETG stays rigid above 45 °C where PLA softens</td></tr>
+                <tr><td>Positioning without GPS</td><td>Downward optical-flow sensor; GNSS and compass on a separate holder</td><td>Keeps position indoors and moves the compass away from electrical noise</td></tr>
               </tbody>
             </table>
           </div>
           <h3 class="sub">What I decided against</h3>
           <div class="prose" style="margin-top:10px">
             <ul>
-              <li><b>Propeller guards.</b> About 120 to 150 g (roughly 10 % of the weight), about 25 mm of extra width and more drag, so they work against the drone’s purpose. Screw-in legs and flexible PETG mounts absorb impacts instead.</li>
-              <li><b>A 2-axis gimbal.</b> No motors small enough fit the frame, so the cameras sit on a fixed mount.</li>
-              <li><b>Full IP54 sealing.</b> It would need gaskets and tools to open. A snap-fit housing is faster to service.</li>
+              <li><b>Propeller guards:</b> 120 to 150 g (about 10 % of the weight) and more width and drag. Screw-in legs and flexible mounts absorb impacts instead.</li>
+              <li><b>A 2-axis gimbal:</b> no motors small enough fit the frame, so the cameras sit on a fixed mount.</li>
+              <li><b>Full IP54 sealing:</b> it needs gaskets and tools. Snap-fit housings are faster to service.</li>
             </ul>
           </div>
         </section>
 
         <section class="sec" id="sensors">
-          <p class="eyebrow"><span class="no">03</span>Sensors &amp; payload</p>
+          <p class="eyebrow"><span class="no">03</span>Sensors</p>
           <h2>Eight sensing inputs on one small airframe</h2>
           <div class="callouts">
-            <div class="callout"><b>8</b><span>sensing inputs in total</span></div>
             <div class="callout"><b>2</b><span>cameras: visual and thermal</span></div>
             <div class="callout"><b>3</b><span>LiDAR sensors: front, up, down</span></div>
-            <div class="callout"><b>64 GB</b><span>on-board storage</span></div>
+            <div class="callout"><b>3</b><span>navigation: GNSS, compass, IMU</span></div>
           </div>
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>Sensor</th><th>Used for</th></tr></thead>
-              <tbody>
-                <tr><td>Main camera (Pi Camera 3 Wide)</td><td>High-resolution visuals, classified on board by the Raspberry Pi 5</td></tr>
-                <tr><td>Thermal camera (FLIR Lepton 3.5)</td><td>Heat signatures of victims, works through smoke</td></tr>
-                <tr><td>TF-Luna LiDAR, front</td><td>Obstacle distance up to about 8 m (requirement was 5 m)</td></tr>
-                <tr><td>TF-Luna LiDAR, up</td><td>Ceilings and hanging debris the cameras cannot see</td></tr>
-                <tr><td>Optical-flow and LiDAR sensor, down</td><td>Position hold when there is no GPS</td></tr>
-                <tr><td>GNSS</td><td>Position outdoors, on its own holder away from other electronics</td></tr>
-                <tr><td>Compass</td><td>Heading, in the same module as the GNSS</td></tr>
-                <tr><td>IMU in the flight controller</td><td>Attitude and vibration, which is why the electronics sit on cushion plates</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="prose">
-            <p>The rest of the payload: a 2500 lm LED with a lens and heatsink to light dark interiors, a fleet-link radio with two antennas, and a separate ExpressLRS receiver so an operator can still order a hover or return if the fleet link drops. A dedicated regulator powers the Raspberry Pi, because the flight controller’s regulator cannot supply the 5 V at up to 5 A it needs.</p>
-          </div>
+          <div class="prose"><p>The thermal camera (FLIR Lepton 3.5) finds victims through smoke, the main camera is classified on board by a Raspberry Pi 5, and the IMU sits on cushion plates so motor vibration does not reach it.</p></div>
         </section>
 
         <section class="sec" id="dfma">
-          <p class="eyebrow"><span class="no">04</span>Manufacture &amp; assembly</p>
-          <h2>Built to be machined, printed and swapped quickly</h2>
-          <div class="prose">
-            <ul>
-              <li><b>Standard parts.</b> All fasteners are ISO metric (M2, M2.5, M3) and bought electronics use their standard mounting patterns.</li>
-              <li><b>Two machined parts.</b> The frame and the base plate housing are the only aluminum parts. Each is milled from plate with every feature cut in a single setup. Machining was chosen over bent sheet for thickness control and dimensional accuracy.</li>
-              <li><b>Printed in PETG.</b> Brackets and housings are designed to print without supports where possible, which saves material and avoids ruined surfaces.</li>
-              <li><b>Replaceable legs.</b> The legs screw into the frame instead of being one piece, because a one-piece frame would have a very high buy-to-fly ratio.</li>
-              <li><b>Assembly under 20 min.</b> Electronics are pre-assembled into sub-assemblies, and carved frame edges locate the housing so no alignment is needed.</li>
-            </ul>
+          <p class="eyebrow"><span class="no">04</span>Design for assembly</p>
+          <h2>Lucas method on the battery sub-assembly</h2>
+          <div class="split">
+            <div class="prose">
+              <p>The battery slides in at the back without disassembling anything, and every part goes in along one direction. The sensor drops into a pocket, so it needs no alignment.</p>
+              <p>The fitting ratio is the weak point, driven by the sensor screw. A snap-fit tab would improve it, but snap fits are hard to make in stiff metal, so I kept the screw.</p>
+            </div>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Measure</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td>Design efficiency</td><td>75 %</td></tr>
+                  <tr><td>Handling ratio</td><td>2.10</td></tr>
+                  <tr><td>Fitting ratio (target 2.50)</td><td>2.80</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-          <h3 class="sub">Lucas method on the battery sub-assembly</h3>
-          <div class="prose" style="margin-top:10px">
-            <p>I scored the battery sub-assembly with the Lucas design-for-assembly method. It slides in at the back of the frame without disassembling anything, and every part goes in along one vertical direction. The optical-flow sensor drops into a pocket in the mount while the mount is upside-down, so it needs no alignment.</p>
-          </div>
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>Measure</th><th>Result</th><th>Verdict</th></tr></thead>
-              <tbody>
-                <tr><td>Design efficiency</td><td>75 %</td><td>Within target</td></tr>
-                <tr><td>Handling ratio</td><td>2.10</td><td>Within target</td></tr>
-                <tr><td>Fitting ratio</td><td>2.80</td><td>Slightly above the 2.50 target</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="prose">
-            <p>The fitting ratio is the weak point, driven by the screw that holds the sensor. A snap-fit tab inside the pocket would improve it, but snap fits in stiff metal are hard to manufacture, so I kept the screw as a compromise.</p>
-          </div>
-        </section>
-
-        <section class="sec" id="video">
-          <p class="eyebrow"><span class="no">05</span>Exploded view</p>
-          <h2>How the drone comes apart</h2>
-          <figure class="slot wide"><div class="frame" style="--ar:620/456;max-width:620px"><video controls loop muted playsinline preload="metadata" poster="assets/video/drone-exploded.jpg" data-slot="Video · Exploded view"><source src="assets/video/drone-exploded.mp4" type="video/mp4"></video></div><figcaption>Exploded view of the full drone assembly, from the SolidWorks model</figcaption></figure>
         </section>
 
         <section class="sec" id="drawings">
-          <p class="eyebrow"><span class="no">06</span>Engineering drawings</p>
-          <h2>All 21 sheets from the report annex</h2>
-          <div class="prose"><p>Every sheet from the annex, each with its title block. Select a drawing to zoom in.</p></div>
-          <h3 class="sub">Parts</h3>
+          <p class="eyebrow"><span class="no">05</span>Engineering drawings</p>
+          <h2>Four of the 21 annex sheets</h2>
           <div class="dwgs">
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 01 · Main frame" src="assets/img/drone-dwg-01.jpg" alt="Engineering drawing 1: Main frame" loading="lazy"></div><figcaption><b>01 · Main frame</b><span>Top view, side section and two details of the 6061-T6 aluminum frame, milled from plate. Sixteen Ø3 mm holes are spread across the arms; all fillets R10.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 02 · Battery mount" src="assets/img/drone-dwg-02.jpg" alt="Engineering drawing 2: Battery mount" loading="lazy"></div><figcaption><b>02 · Battery mount</b><span>U-shaped cradle the battery slides into, about 40 mm wide and 165 mm long. A 1 mm pocket locates the optical-flow sensor without any alignment step.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 03 · Base plate housing" src="assets/img/drone-dwg-03.jpg" alt="Engineering drawing 3: Base plate housing" loading="lazy"></div><figcaption><b>03 · Base plate housing</b><span>The only other aluminum part: it houses the battery from the top and stiffens the frame. Every feature is cut from one face in a single setup, with carved edges that locate the part.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 04 · Static camera mount" src="assets/img/drone-dwg-04.jpg" alt="Engineering drawing 4: Static camera mount" loading="lazy"></div><figcaption><b>04 · Static camera mount</b><span>Fixed PETG bracket that carries the main camera, the thermal camera and a LiDAR side by side. A fixed mount replaced a gimbal because no motors small enough fit.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 05 · Second housing" src="assets/img/drone-dwg-05.jpg" alt="Engineering drawing 5: Second housing" loading="lazy"></div><figcaption><b>05 · Second housing</b><span>Snap-fit cover for the electronics, 5 mm walls and R5 fillets. No fasteners, so it comes off quickly for maintenance.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 06 · FC–ESC adaptor" src="assets/img/drone-dwg-06.jpg" alt="Engineering drawing 6: FC–ESC adaptor" loading="lazy"></div><figcaption><b>06 · FC–ESC adaptor</b><span>Printed housing that the 4-in-1 ESC sits in, with a hole pattern matching the stack.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 07 · FC bottom support" src="assets/img/drone-dwg-07.jpg" alt="Engineering drawing 7: FC bottom support" loading="lazy"></div><figcaption><b>07 · FC bottom support</b><span>Printed support under the flight controller. PETG damps motor vibration before it reaches the IMU.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 08 · Landing leg" src="assets/img/drone-dwg-08.jpg" alt="Engineering drawing 8: Landing leg" loading="lazy"></div><figcaption><b>08 · Landing leg</b><span>80 mm leg turned from 5 by 5 mm bar stock and threaded M3, so a damaged leg just unscrews. Four per drone.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 09 · Raspberry Pi 5 holder" src="assets/img/drone-dwg-09.jpg" alt="Engineering drawing 9: Raspberry Pi 5 holder" loading="lazy"></div><figcaption><b>09 · Raspberry Pi 5 holder</b><span>Printed holder for the Raspberry Pi 5 and its AI accelerator, using the board’s own M2.5 mounting pattern.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 10 · Compass and GNSS holder" src="assets/img/drone-dwg-10.jpg" alt="Engineering drawing 10: Compass and GNSS holder" loading="lazy"></div><figcaption><b>10 · Compass and GNSS holder</b><span>Small arch-shaped holder for the GNSS and compass module, kept on its own so it sits away from the magnetic and electrical noise of the other electronics.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 11 · RC failsafe receiver housing, top" src="assets/img/drone-dwg-11.jpg" alt="Engineering drawing 11: RC failsafe receiver housing, top" loading="lazy"></div><figcaption><b>11 · RC failsafe receiver housing, top</b><span>Top half of the housing for the RC failsafe receiver and its compass board. The receiver is the separate link that lets an operator order a hover or return.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 12 · RC failsafe receiver housing, bottom" src="assets/img/drone-dwg-12.jpg" alt="Engineering drawing 12: RC failsafe receiver housing, bottom" loading="lazy"></div><figcaption><b>12 · RC failsafe receiver housing, bottom</b><span>Bottom half of the receiver housing, with the pocket the board sits in and a mounting tab.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 13 · Voltage regulator support" src="assets/img/drone-dwg-13.jpg" alt="Engineering drawing 13: Voltage regulator support" loading="lazy"></div><figcaption><b>13 · Voltage regulator support</b><span>Printed plate that keeps the 5.1 V regulator flat on the frame. The regulator feeds the Raspberry Pi directly from the battery.</span></figcaption></figure>
-          </div>
-          <h3 class="sub">Assemblies and bills of materials</h3>
-          <div class="dwgs">
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 14 · Drone assembly, exploded view" src="assets/img/drone-dwg-14.jpg" alt="Engineering drawing 14: Drone assembly, exploded view" loading="lazy"></div><figcaption><b>14 · Drone assembly, exploded view</b><span>All 30 items of the full drone, numbered to the bill of materials: frame, motors, propellers, battery, camera mount, radio, GNSS, receiver and the electronics stack.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 15 · Drone assembly, bill of materials" src="assets/img/drone-dwg-15.jpg" alt="Engineering drawing 15: Drone assembly, bill of materials" loading="lazy"></div><figcaption><b>15 · Drone assembly, bill of materials</b><span>The 30-line parts list for the complete drone, with part numbers, descriptions and quantities. Fasteners are ISO metric.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 16 · Raspberry Pi 5 assembly" src="assets/img/drone-dwg-16.jpg" alt="Engineering drawing 16: Raspberry Pi 5 assembly" loading="lazy"></div><figcaption><b>16 · Raspberry Pi 5 assembly</b><span>Exploded view and bill of materials: Pi 5, AI accelerator board, 3D-printed holder and fasteners.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 17 · Flight controller and ESC assembly" src="assets/img/drone-dwg-17.jpg" alt="Engineering drawing 17: Flight controller and ESC assembly" loading="lazy"></div><figcaption><b>17 · Flight controller and ESC assembly</b><span>Exploded view and bill of materials: Kakute H743 flight controller and a 55 A 4-in-1 ESC, stacked between two printed supports.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 18 · RC failsafe receiver assembly" src="assets/img/drone-dwg-18.jpg" alt="Engineering drawing 18: RC failsafe receiver assembly" loading="lazy"></div><figcaption><b>18 · RC failsafe receiver assembly</b><span>Exploded view and bill of materials: ExpressLRS 2.4 GHz receiver with compass board, foam tape and the two-part housing.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 19 · Camera mount sub-assembly" src="assets/img/drone-dwg-19.jpg" alt="Engineering drawing 19: Camera mount sub-assembly" loading="lazy"></div><figcaption><b>19 · Camera mount sub-assembly</b><span>Exploded view and bill of materials: Pi Camera 3 Wide, FLIR Lepton 3.5 thermal camera and a TF-Luna LiDAR on the printed mount.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 20 · Battery sub-assembly" src="assets/img/drone-dwg-20.jpg" alt="Engineering drawing 20: Battery sub-assembly" loading="lazy"></div><figcaption><b>20 · Battery sub-assembly</b><span>Exploded view and bill of materials for the part I scored with the Lucas method: 6S1P 21700 pack, slide-in mount, optical-flow sensor and screws.</span></figcaption></figure>
-            <figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 21 · Radio assembly" src="assets/img/drone-dwg-21.jpg" alt="Engineering drawing 21: Radio assembly" loading="lazy"></div><figcaption><b>21 · Radio assembly</b><span>Exploded view and drawing of the fleet-link radio box and its two 2.4 GHz antennas.</span></figcaption></figure>
-          </div>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 01 · Main frame" src="assets/img/drone-dwg-01.jpg" alt="Engineering drawing 1: Main frame" loading="lazy"></div><figcaption><b>01 · Main frame</b></figcaption></figure><figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 14 · Drone assembly, exploded view" src="assets/img/drone-dwg-14.jpg" alt="Engineering drawing 14: Drone assembly, exploded view" loading="lazy"></div><figcaption><b>14 · Drone assembly, exploded view</b></figcaption></figure><figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 19 · Camera mount sub-assembly" src="assets/img/drone-dwg-19.jpg" alt="Engineering drawing 19: Camera mount sub-assembly" loading="lazy"></div><figcaption><b>19 · Camera mount sub-assembly</b></figcaption></figure><figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 20 · Battery sub-assembly" src="assets/img/drone-dwg-20.jpg" alt="Engineering drawing 20: Battery sub-assembly" loading="lazy"></div><figcaption><b>20 · Battery sub-assembly</b></figcaption></figure>          </div>
+          <details class="alldwgs" style="margin-top:20px">
+            <summary>Show all 21 drawings</summary>
+            <h3 class="sub">Parts</h3>
+            <div class="dwgs">
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 01 · Main frame" src="assets/img/drone-dwg-01.jpg" alt="Engineering drawing 1: Main frame" loading="lazy"></div><figcaption><b>01 · Main frame</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 02 · Battery mount" src="assets/img/drone-dwg-02.jpg" alt="Engineering drawing 2: Battery mount" loading="lazy"></div><figcaption><b>02 · Battery mount</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 03 · Base plate housing" src="assets/img/drone-dwg-03.jpg" alt="Engineering drawing 3: Base plate housing" loading="lazy"></div><figcaption><b>03 · Base plate housing</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 04 · Static camera mount" src="assets/img/drone-dwg-04.jpg" alt="Engineering drawing 4: Static camera mount" loading="lazy"></div><figcaption><b>04 · Static camera mount</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 05 · Second housing" src="assets/img/drone-dwg-05.jpg" alt="Engineering drawing 5: Second housing" loading="lazy"></div><figcaption><b>05 · Second housing</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 06 · FC–ESC adaptor" src="assets/img/drone-dwg-06.jpg" alt="Engineering drawing 6: FC–ESC adaptor" loading="lazy"></div><figcaption><b>06 · FC–ESC adaptor</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 07 · FC bottom support" src="assets/img/drone-dwg-07.jpg" alt="Engineering drawing 7: FC bottom support" loading="lazy"></div><figcaption><b>07 · FC bottom support</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 08 · Landing leg" src="assets/img/drone-dwg-08.jpg" alt="Engineering drawing 8: Landing leg" loading="lazy"></div><figcaption><b>08 · Landing leg</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 09 · Raspberry Pi 5 holder" src="assets/img/drone-dwg-09.jpg" alt="Engineering drawing 9: Raspberry Pi 5 holder" loading="lazy"></div><figcaption><b>09 · Raspberry Pi 5 holder</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 10 · Compass and GNSS holder" src="assets/img/drone-dwg-10.jpg" alt="Engineering drawing 10: Compass and GNSS holder" loading="lazy"></div><figcaption><b>10 · Compass and GNSS holder</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 11 · RC failsafe receiver housing, top" src="assets/img/drone-dwg-11.jpg" alt="Engineering drawing 11: RC failsafe receiver housing, top" loading="lazy"></div><figcaption><b>11 · RC failsafe receiver housing, top</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 12 · RC failsafe receiver housing, bottom" src="assets/img/drone-dwg-12.jpg" alt="Engineering drawing 12: RC failsafe receiver housing, bottom" loading="lazy"></div><figcaption><b>12 · RC failsafe receiver housing, bottom</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 13 · Voltage regulator support" src="assets/img/drone-dwg-13.jpg" alt="Engineering drawing 13: Voltage regulator support" loading="lazy"></div><figcaption><b>13 · Voltage regulator support</b></figcaption></figure>
+            </div>
+            <h3 class="sub">Assemblies and bills of materials</h3>
+            <div class="dwgs">
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 14 · Drone assembly, exploded view" src="assets/img/drone-dwg-14.jpg" alt="Engineering drawing 14: Drone assembly, exploded view" loading="lazy"></div><figcaption><b>14 · Drone assembly, exploded view</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 15 · Drone assembly, bill of materials" src="assets/img/drone-dwg-15.jpg" alt="Engineering drawing 15: Drone assembly, bill of materials" loading="lazy"></div><figcaption><b>15 · Drone assembly, bill of materials</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 16 · Raspberry Pi 5 assembly" src="assets/img/drone-dwg-16.jpg" alt="Engineering drawing 16: Raspberry Pi 5 assembly" loading="lazy"></div><figcaption><b>16 · Raspberry Pi 5 assembly</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 17 · Flight controller and ESC assembly" src="assets/img/drone-dwg-17.jpg" alt="Engineering drawing 17: Flight controller and ESC assembly" loading="lazy"></div><figcaption><b>17 · Flight controller and ESC assembly</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 18 · RC failsafe receiver assembly" src="assets/img/drone-dwg-18.jpg" alt="Engineering drawing 18: RC failsafe receiver assembly" loading="lazy"></div><figcaption><b>18 · RC failsafe receiver assembly</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 19 · Camera mount sub-assembly" src="assets/img/drone-dwg-19.jpg" alt="Engineering drawing 19: Camera mount sub-assembly" loading="lazy"></div><figcaption><b>19 · Camera mount sub-assembly</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 20 · Battery sub-assembly" src="assets/img/drone-dwg-20.jpg" alt="Engineering drawing 20: Battery sub-assembly" loading="lazy"></div><figcaption><b>20 · Battery sub-assembly</b></figcaption></figure>
+<figure class="slot dwgcard"><div class="frame"><img data-slot="Drawing 21 · Radio assembly" src="assets/img/drone-dwg-21.jpg" alt="Engineering drawing 21: Radio assembly" loading="lazy"></div><figcaption><b>21 · Radio assembly</b></figcaption></figure>
+            </div>
+          </details>
         </section>
 
         <div class="prose md more" hidden data-hide-empty data-md="content/drone.md" data-part="more"></div>
         <nav class="pn" aria-label="More projects">
-          <a href="project-motor-arm.html"><small>Previous · 02</small><b>← Rigid motor arm</b></a>
+          <a href="project-motor-arm.html"><small>Previous · 02</small><b>← Rigid motor mount for thrust testing</b></a>
           <a class="next" href="project-jukebox.html"><small>Next · 04</small><b>NFC disk jukebox →</b></a>
         </nav>
       </div>

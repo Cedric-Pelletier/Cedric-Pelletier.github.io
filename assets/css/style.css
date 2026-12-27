@@ -576,3 +576,18 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px}
 .stage-nav .n{color:rgba(255,255,255,.6)}
 @media (max-width:640px){.stage-nav a{padding:0 14px;min-height:48px}}
 @media (max-height:520px){.stage-nav a{min-height:42px;padding-top:0}}
+
+/* ---------- Collapsible extras on project pages ---------- */
+details.alldwgs>summary{display:inline-flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:12px 18px;border:1px solid var(--line);border-radius:3px;font:500 12px var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:transparent;transition:border-color .2s,background .2s}
+details.alldwgs>summary::-webkit-details-marker{display:none}
+details.alldwgs>summary::after{content:"+";font-size:16px;line-height:1;color:var(--accent)}
+details.alldwgs[open]>summary::after{content:"–"}
+details.alldwgs>summary:hover{border-color:var(--ink)}
+
+/* ---------- Title page: on scroll, the buttons come to the middle and grow ---------- */
+.stage-nav{transition:transform .9s cubic-bezier(.2,.7,.2,1);transform-origin:50% 50%}
+.stage-center{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.stage.engaged .stage-nav{transform:translateY(var(--lift,-30vh)) scale(1.1)}
+.stage.engaged .stage-center{transform:translateY(-9vh)}
+@media (max-width:640px){.stage.engaged .stage-nav{transform:translateY(var(--lift,-30vh)) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.stage-nav,.stage-center{transition:none}}

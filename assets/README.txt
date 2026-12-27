@@ -9,7 +9,7 @@ Front-page background video (looping, silent, ideally under 8 MB):
   assets/video/landing-loop.mp4
   assets/video/landing-poster.jpg   (optional still shown while it loads)
 
-Motor-arm oscillation video (the first thing on the Rigid motor arm page):
+Motor-arm oscillation video (the first thing on the Rigid motor mount for thrust testing page):
   assets/video/motor-arm-oscillation.mp4
 
 Project covers (shown on the Projects page):

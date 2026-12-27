@@ -40,125 +40,47 @@
         <section class="sec" id="problem">
           <p class="eyebrow"><span class="no">01</span>Problem &amp; requirements</p>
           <h2>A small camera that tilts, on a mount that prints in one go</h2>
+          <div class="split flip">
+            <figure class="slot"><div class="frame" style="--ar:3/4"><img data-slot="Photo · Prototype, level" src="assets/img/camera-mount-1.jpg" alt="Printed camera mount with the camera plate level" loading="lazy"></div><figcaption>Camera plate level: red base and servo, blue hinged plate</figcaption></figure>
+            <figure class="slot"><div class="frame" style="--ar:3/4"><img data-slot="Photo · Prototype, tilted" src="assets/img/camera-mount-2.jpg" alt="Printed camera mount with the camera plate tilted down" loading="lazy"></div><figcaption>Same mount with the plate tilted down</figcaption></figure>
+          </div>
           <div class="prose">
-            <p>The camera is about 30 × 20 × 20 mm and the forces on the mount are small, so geometry and printability drive the design more than strength does. The mount has to:</p>
-            <ul>
-              <li>screw flat onto the frame through its two side flaps,</li>
-              <li>carry a hinged plate that the camera bolts onto,</li>
-              <li>tilt that plate up and down (rotation about y), never sideways, using an SG90-style micro servo,</li>
-              <li>print as one flat part if possible, so the screw holes stay accurate.</li>
-            </ul>
+            <p>Forces are small, so geometry and printability drive the design more than strength. The mount must screw flat onto the frame through two side flaps, tilt a camera plate about one axis with a micro servo, and print as a single flat part so the screw holes stay accurate.</p>
           </div>
           <div class="callouts">
             <div class="callout"><b>30×20×20</b><span>camera size, mm</span></div>
             <div class="callout"><b>1 axis</b><span>tilt about y</span></div>
-            <div class="callout"><b>2 flaps</b><span>screw onto the frame</span></div>
+            <div class="callout"><b>1 print</b><span>flat, no supports on the holes</span></div>
           </div>
-          <div class="prose md" data-md="content/camera-mount.md" data-part="problem"><div class="todo"><b>ADD</b>The measured requirements: tilt range in degrees, total mass, screw size and hole spacing.</div></div>
         </section>
 
         <section class="sec" id="process">
-          <p class="eyebrow"><span class="no">02</span>Design process</p>
-          <h2>From a T-shape to a hinge decision</h2>
-          <ol class="steps">
-            <li><b>T-shaped base with screw holes</b><span>Two side flaps carry the screws. The servo sits at the back and drives a plate that hinges and holds the camera.</span></li>
-            <li><b>The hinge conflict</b><span>A print-in-place hinge through the two side arms would be neat, but it has to be printed standing up. The screw holes need the part lying flat. The two print orientations clash.</span></li>
-            <li><b>Options on the table</b><span>Split the mount into two parts and lock them together after printing, keep one flat print with a plain axle pin through the arms, or redesign the hinge.</span></li>
-            <li><b>Where the hinge goes on the plate</b><span>Middle, bottom or top. Leaning toward the top, because it lets a stiff metal wire replace a cable between the servo and the plate.</span></li>
-            <li><b>Next: prototype and test</b><span>Print the leading option, check the fit, and measure the tilt range.</span></li>
-          </ol>
-          <div class="split flip">
-            <figure class="slot"><div class="frame" style="--ar:3/4"><img data-slot="Photo · Prototype, level" src="assets/img/camera-mount-1.jpg" alt="Printed camera mount with the camera plate level" loading="lazy"></div><figcaption>Prototype with the camera plate level: red base and servo, blue hinged camera plate</figcaption></figure>
-            <figure class="slot"><div class="frame" style="--ar:3/4"><img data-slot="Photo · Prototype, tilted" src="assets/img/camera-mount-2.jpg" alt="Printed camera mount with the camera plate tilted down" loading="lazy"></div><figcaption>Same mount with the plate tilted down</figcaption></figure>
-          </div>
-          <h3 class="sub">Sketches and dimensions</h3>
-          <div class="prose" style="margin-top:10px"><p>Before any CAD, I measured the camera, the radio box and the servo and drew them in a notebook. Those dimensions fix the pocket sizes, the screw spacing and how far the plate has to swing.</p></div>
-          <div class="gallery" style="margin-top:14px;align-items:start">
-            <figure class="slot span2"><div class="frame" style="--ar:805/310"><img data-slot="Sketch · Camera dimensions" src="assets/img/camera-sketch-dims.jpg" alt="Hand-drawn dimensions of the camera and the radio box" loading="lazy"></div><figcaption>Camera (30.6 by 20 mm, M2 by 16 screws) and radio box dimensions</figcaption></figure>
-            <figure class="slot"><div class="frame" style="--ar:590/480"><img data-slot="Sketch · Servo dimensions" src="assets/img/camera-sketch-servo.jpg" alt="Hand-drawn dimensions of the micro servo" loading="lazy"></div><figcaption>Micro servo dimensions, with the 180 to 190 mm cable run</figcaption></figure>
-            <figure class="slot"><div class="frame" style="--ar:590/320"><img data-slot="Sketch · Metal cable concept" src="assets/img/camera-sketch-cable.jpg" alt="Sketch of the servo driving the camera plate through a metal cable, with a rejected layout" loading="lazy"></div><figcaption>Servo pulls a metal cable to tilt the plate about the hinge. The layout crossed out at the top right was rejected</figcaption></figure>
-            <figure class="slot"><div class="frame" style="--ar:280/220"><img data-slot="Sketch · Hinge concept" src="assets/img/camera-sketch-hinge.jpg" alt="Sketch of the hinge between the base and the camera plate" loading="lazy"></div><figcaption>First hinge idea: two leaves with an axle between them</figcaption></figure>
-            <figure class="slot"><div class="frame" style="--ar:1500/780"><img data-slot="CAD · Mount with hinged plate" src="assets/img/camera-mount-cad-hinge.jpg" alt="CAD of the T-shaped mount with the hinged camera plate on two threaded axle pegs" loading="lazy"></div><figcaption>CAD of the T-shaped mount: hole patterns on the flaps, a slot for the servo, and a hinged plate on two threaded axle pegs</figcaption></figure>
-          </div>
-          <h3 class="sub">On the competition drone</h3>
-          <div class="gallery" style="margin-top:14px;align-items:start">
-            <figure class="slot"><div class="frame" style="--ar:930/571"><img data-slot="CAD · Mount on the drone" src="assets/img/camera-mount-cad-1.jpg" alt="CAD view of the camera mount inside the competition drone frame" loading="lazy"></div><figcaption>The mount in the CAD of the main competition drone</figcaption></figure>
-            <figure class="slot"><div class="frame" style="--ar:546/250"><img data-slot="CAD · Second view" src="assets/img/camera-mount-cad-2.jpg" alt="Second CAD view of the camera mount" loading="lazy"></div><figcaption>Second view of the mount in the drone’s CAD</figcaption></figure>
-          </div>
-        </section>
-
-        <section class="sec" id="calcs">
-          <p class="eyebrow"><span class="no">03</span>Calculations</p>
-          <h2>Can the servo move the plate with margin?</h2>
-          <p class="eq-label">Servo torque check</p>
-          <div class="eq">
-            <span class="c">// m: camera + plate mass, r: hinge to centre of mass</span><br>
-            τ_required = m · g · r · cos(θ_max)<br>
-            τ_design&nbsp;&nbsp;&nbsp;= SF · τ_required<br>
-            <span class="r">check:</span> τ_design ≤ τ_stall (servo datasheet)
-          </div>
-          <p class="eq-label">Wire linkage</p>
-          <div class="eq">
-            F_wire = τ_servo / r_horn<br>
-            τ_plate = F_wire · a&nbsp;&nbsp;<span class="c">// a: wire attachment distance from the hinge</span>
-          </div>
+          <p class="eyebrow"><span class="no">02</span>Key decision</p>
+          <h2>Where does the hinge go?</h2>
+          <div class="prose"><p>A print-in-place hinge must be printed standing up, but the screw holes need the part lying flat. The two orientations clash, so I compared three options.</p></div>
           <div class="tbl-wrap">
             <table class="tbl">
-              <thead><tr><th>Quantity</th><th>Symbol</th><th>Value</th><th>Source</th></tr></thead>
+              <thead><tr><th>Option</th><th>Print</th><th>Trade-off</th></tr></thead>
               <tbody>
-                <tr><td>Camera + plate mass</td><td>m</td><td class="ph-cell">[to add]</td><td>Scale</td></tr>
-                <tr><td>Hinge to centre of mass</td><td>r</td><td class="ph-cell">[to add]</td><td>CAD</td></tr>
-                <tr><td>Servo stall torque</td><td>τ_stall</td><td class="ph-cell">[to add]</td><td>Datasheet</td></tr>
-                <tr><td>Safety factor</td><td>SF</td><td class="ph-cell">[to add]</td><td>Chosen</td></tr>
+                <tr><td>Print-in-place hinge</td><td>Standing up</td><td>Fewest parts, but holes lose accuracy</td></tr>
+                <tr><td>Two parts, locked after printing</td><td>Each flat</td><td>Needs a joining step</td></tr>
+                <tr><td>Plain axle pin, one print</td><td>Flat</td><td>Adds a pin, simplest to print</td></tr>
               </tbody>
             </table>
           </div>
-        </section>
-
-        <section class="sec" id="decisions">
-          <p class="eyebrow"><span class="no">04</span>Decisions &amp; trade-offs</p>
-          <h2>Three ways to build the hinge</h2>
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>Option</th><th>Print orientation</th><th>Screw holes</th><th>Trade-off</th></tr></thead>
-              <tbody>
-                <tr><td>Print-in-place hinge</td><td>Standing up</td><td>Conflict with a flat print</td><td>Fewest parts, but the orientations clash</td></tr>
-                <tr><td>Two parts, locked after printing</td><td>Each part flat</td><td>Stay accurate</td><td>Needs a joining step</td></tr>
-                <tr><td>Plain axle pin, one flat print</td><td>Flat</td><td>Stay accurate</td><td>Adds a pin, simplest to print</td></tr>
-              </tbody>
-            </table>
+          <div class="prose" style="margin-top:14px"><p>I am leaning toward a hinge at the top of the plate, because it lets a stiff metal wire replace a cable between the servo and the plate.</p></div>
+          <div class="gallery" style="margin-top:18px;align-items:start">
+            <figure class="slot"><div class="frame" style="--ar:1500/780"><img data-slot="CAD · Mount with hinged plate" src="assets/img/camera-mount-cad-hinge.jpg" alt="CAD of the T-shaped mount with the hinged camera plate" loading="lazy"></div><figcaption>CAD: hole patterns on the flaps, servo slot, hinged plate on two threaded pegs</figcaption></figure>
+            <figure class="slot"><div class="frame" style="--ar:930/571"><img data-slot="CAD · Mount on the drone" src="assets/img/camera-mount-cad-1.jpg" alt="CAD view of the camera mount inside the competition drone frame" loading="lazy"></div><figcaption>The mount in the CAD of the competition drone</figcaption></figure>
+            <figure class="slot"><div class="frame" style="--ar:590/320"><img data-slot="Sketch · Metal cable concept" src="assets/img/camera-sketch-cable.jpg" alt="Sketch of the servo driving the camera plate through a metal cable" loading="lazy"></div><figcaption>Sketch: the servo pulls a wire to tilt the plate</figcaption></figure>
+            <figure class="slot"><div class="frame" style="--ar:805/310"><img data-slot="Sketch · Camera dimensions" src="assets/img/camera-sketch-dims.jpg" alt="Hand-drawn dimensions of the camera and the radio box" loading="lazy"></div><figcaption>Measured dimensions that fix pocket sizes and screw spacing</figcaption></figure>
           </div>
-          <div class="prose md" data-md="content/camera-mount.md" data-part="decisions"><div class="todo"><b>ADD</b>The option you chose and the one-sentence reason, plus why the hinge sits where it does on the plate.</div></div>
-        </section>
-
-        <section class="sec" id="results">
-          <p class="eyebrow"><span class="no">05</span>Build &amp; results</p>
-          <h2>What I printed and what I measured</h2>
-          <div class="prose md" data-md="content/camera-mount.md" data-part="results"><div class="todo"><b>ADD</b>Print settings, fit problems and fixes, measured tilt range, and how the servo performed.</div></div>
-          <figure class="slot"><div class="frame" style="--ar:16/9"><video controls preload="metadata" playsinline data-slot="Video · Tilt test"><source src="assets/video/camera-mount-demo.mp4" type="video/mp4"></video></div><figcaption>Video · tilt test</figcaption></figure>
-        </section>
-
-        <section class="sec" id="gallery">
-          <p class="eyebrow"><span class="no">06</span>Gallery</p>
-          <h2>Photos and renders</h2>
-          <div class="gallery">
-            <figure class="slot"><div class="frame"><img data-slot="Photo · Printed mount" src="assets/img/camera-mount-3.jpg" alt="The printed camera mount" loading="lazy"></div><figcaption>Fig. 3 · Printed mount</figcaption></figure>
-            <figure class="slot"><div class="frame"><img data-slot="Photo · Camera fitted" src="assets/img/camera-mount-4.jpg" alt="Camera fitted on the mount" loading="lazy"></div><figcaption>Fig. 4 · Camera fitted</figcaption></figure>
-            <figure class="slot"><div class="frame"><img data-slot="Render · Exploded view" src="assets/img/camera-mount-5.jpg" alt="Exploded render of the mount" loading="lazy"></div><figcaption>Fig. 5 · Exploded view</figcaption></figure>
-            <figure class="slot"><div class="frame"><img data-slot="Photo · On the frame" src="assets/img/camera-mount-6.jpg" alt="The mount screwed onto the frame" loading="lazy"></div><figcaption>Fig. 6 · On the frame</figcaption></figure>
-          </div>
-        </section>
-
-        <section class="sec" id="lessons">
-          <p class="eyebrow"><span class="no">07</span>Lessons</p>
-          <h2>What I’d change next time</h2>
-          <div class="prose md" data-md="content/camera-mount.md" data-part="lessons"><div class="todo"><b>ADD</b>Two or three honest takeaways: what surprised you, what failed, what you would redesign.</div></div>
         </section>
 
         <div class="prose md more" hidden data-hide-empty data-md="content/camera-mount.md" data-part="more"></div>
     <nav class="pn" aria-label="More projects">
           <a href="projects.html"><small>Back to</small><b>All projects</b></a>
-          <a class="next" href="project-motor-arm.html"><small>Next · 02</small><b>Rigid motor arm →</b></a>
+          <a class="next" href="project-motor-arm.html"><small>Next · 02</small><b>Rigid motor mount for thrust testing →</b></a>
         </nav>
       </div>
     </div>
