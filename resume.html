@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé – Cedric Pelletier</title>
+<meta name="description" content="Résumé of Cedric Pelletier, mechanical engineering at McGill (aerospace minor), 3.9/4.0 GPA, McGill Aerial Design aerostructures subteam. Read it here or download the PDF.">
+<meta name="theme-color" content="#0C1424">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body data-page="resume">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+
+<main id="main">
+<section class="pagehead">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> / Résumé</p>
+    <h1>Résumé</h1>
+    <p class="sum">B.Eng. Mechanical Engineering with an aerospace minor, McGill University.</p>
+
+    <div class="vitals" role="group" aria-label="Key facts">
+      <div><div class="k">GPA</div><div class="v big">3.9 / 4.0</div></div>
+      <div><div class="k">University</div><div class="v">McGill<small>Mechanical engineering · U2</small></div></div>
+      <div><div class="k">Design team role</div><div class="v">Aerostructures<small>McGill Aerial Design, subteam member</small></div></div>
+    </div>
+
+    <div class="rbar">
+      <a class="btn btn-primary" href="resume.pdf" download data-needs-resume>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download résumé (PDF)</a>
+      <a class="btn btn-dark" href="resume.pdf" target="_blank" rel="noopener" data-needs-resume>Open full screen</a>
+      <span class="updated">Last updated: <b data-resume-updated>December 2026</b></span>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="rgrid">
+
+      <!-- Quick-read summary: same content as the PDF, readable without opening it -->
+      <div>
+        <div class="rblock reveal">
+          <h3>Education</h3>
+          <div class="item"><b>McGill University</b><span class="when">B.Eng. Mechanical Engineering · Aerospace minor</span><p>GPA 3.9 / 4.0.</p></div>
+          <div class="item"><b>French CEGEP</b><span class="when">International Baccalaureate curriculum</span><p>Extended Essay in chemistry, graded A.</p></div>
+        </div>
+        <div class="rblock reveal">
+          <h3>Team</h3>
+          <div class="item"><b>McGill Aerial Design</b><span class="when">Aerostructures subteam</span><p>Member of the aerostructures subteam of the university’s aerial design team.</p></div>
+        </div>
+        <div class="rblock reveal">
+          <h3>Projects</h3>
+          <div class="item"><b><a href="project-drone.html">Drone, MECH 390</a></b><p>SolidWorks model, 21 engineering drawings, exploded views, Lucas DFA of the battery sub-assembly.</p></div>
+          <div class="item"><b><a href="project-motor-arm.html">Rigid motor arm</a></b><p>Thrust test stand for up to 15 kgf. Overturning moment and rigid-mount design.</p></div>
+          <div class="item"><b><a href="project-camera-mount.html">3D-printed camera mount</a></b><p>Servo-tilt mechanism and hinge trade-off for printing.</p></div>
+          <div class="item"><b><a href="project-jukebox.html">NFC disk jukebox</a></b><p>ESP32, MFRC522 and DFPlayer Mini build with printed disks.</p></div>
+          <div class="item"><b><a href="research-textile-glucose.html">Textile waste into glucose</a></b><p>IB Extended Essay (chemistry): yield against hydrolysis time.</p></div>
+        </div>
+        <div class="rblock reveal">
+          <h3>Teaching</h3>
+          <div class="item"><b>Physics tutor</b><p>One-on-one CEGEP physics tutoring, class material for younger high-school students, and presentations on how CEGEP works.</p></div>
+        </div>
+        <div class="rblock reveal">
+          <h3>Skills</h3>
+          <div class="item"><p><b style="display:inline">Design:</b> SolidWorks, engineering drawings, design for assembly.<br><b style="display:inline">Making:</b> FDM 3D printing, 3-axis CNC, soldering, ESP32.<br><b style="display:inline">Analysis:</b> statics, vibration, yield analysis.<br><b style="display:inline">Languages:</b> French and English, fully proficient.</p></div>
+        </div>
+      </div>
+
+      <!-- On-screen PDF -->
+      <div>
+        <div class="viewer" id="resume-viewer">
+          <div class="vbar"><span>resume.pdf</span><a href="resume.pdf" target="_blank" rel="noopener" data-needs-resume>Open in a new tab ↗</a></div>
+          <object data="resume.pdf#view=FitH" type="application/pdf" aria-label="Résumé, PDF">
+            <div class="fallback">
+              <p>Your browser can’t show the PDF on this page.</p>
+              <a class="btn btn-primary" href="resume.pdf" download>Download résumé (PDF)</a>
+            </div>
+          </object>
+          <div class="fallback" hidden>
+            <p>The PDF isn’t available just yet. The summary beside this box has the same information. For the full résumé, email me and I’ll send it.</p>
+            <a class="btn btn-primary" href="#" data-email>Email me</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+</body>
+</html>
