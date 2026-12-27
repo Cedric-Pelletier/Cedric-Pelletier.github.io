@@ -162,6 +162,16 @@
     return t;
   }
   function mdMedia(cap, src, one) {
+    // Several pictures in one tile: "a.jpg | b.jpg | c.jpg" cycles through them, "a.jpg + b.jpg" shows two side by side.
+    var multi = /\s\|\s/.test(src) ? 'cycle' : (/\s\+\s/.test(src) ? 'pair' : '');
+    if (multi) {
+      var list = src.split(multi === 'cycle' ? /\s\|\s/ : /\s\+\s/).map(function (x) { return x.trim(); }).filter(Boolean);
+      var lab = esc(cap || 'Image');
+      var imgs = list.map(function (u, i) {
+        return '<img data-slot="' + lab + '" src="' + safeUrl(u) + '" alt="' + esc(cap) + (multi === 'cycle' ? ' ' + (i + 1) : '') + '" loading="' + (i ? 'lazy' : 'eager') + '"' + (multi === 'cycle' && !i ? ' class="on"' : '') + '>';
+      }).join('');
+      return '<figure class="slot ' + multi + (multi === 'pair' ? ' span2' : '') + '"><div class="frame">' + imgs + '</div>' + (cap ? '<figcaption>' + inline(cap) + '</figcaption>' : '') + '</figure>';
+    }
     var vid = /\.(mp4|webm|mov)$/i.test(src), label = esc(cap || (vid ? 'Video' : 'Image'));
     var inner = vid
       ? '<video controls playsinline preload="metadata" data-slot="' + label + '"><source src="' + safeUrl(src) + '" type="video/mp4"></video>'
@@ -211,7 +221,29 @@
         h.innerHTML = h.hasAttribute('data-inline') ? inline(t.replace(/\n+/g, ' ')) : mdRender(t);
         h.hidden = false; h.classList.add('md-on');
         initSlots(h);
+        initCycle(h);
       }).catch(function () { /* file missing or opened from disk: keep the built-in fallback */ });
+    });
+  }
+
+  /* ---------- Picture tiles that cycle through several photos ---------- */
+  function initCycle(root) {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('.slot.cycle', root).forEach(function (fig) {
+      var imgs = $$('img', fig); if (imgs.length < 2 || fig._cycling) return;
+      fig._cycling = true;
+      var i = 0, timer = null, paused = false;
+      function step() {
+        if (paused || reduce) return;
+        imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on');
+      }
+      function start() { if (!timer) timer = setInterval(step, 3800); }
+      function stop() { clearInterval(timer); timer = null; }
+      fig.addEventListener('mouseenter', function () { paused = true; });
+      fig.addEventListener('mouseleave', function () { paused = false; });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); }, { threshold: 0.25 }).observe(fig);
+      } else start();
     });
   }
 
