@@ -6,9 +6,7 @@
 <title>NFC disk jukebox – Cedric Pelletier</title>
 <meta name="description" content="A small jukebox where thin 3D-printed disks with embedded NFC tags select the track: electronics, power budget and read-range stack-up.">
 <meta name="theme-color" content="#0C1424">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/site.js" defer></script>
@@ -50,7 +48,7 @@
 
       <div>
         <section class="sec" id="problem">
-          <p class="eyebrow">01 · Problem &amp; requirements</p>
+          <p class="eyebrow"><span class="no">01</span>Problem &amp; requirements</p>
           <h2>Thin disks, a small box, and a reader that finds every tag</h2>
           <div class="prose">
             <p>The idea is a Minecraft-style jukebox with printed music disks. Every disk has an NFC tag embedded in it, and the box detects which disk is inserted and plays the matching track. The tracks are long, calm sessions for studying, so the box has to run quietly for hours.</p>
@@ -64,7 +62,7 @@
         </section>
 
         <section class="sec" id="process">
-          <p class="eyebrow">02 · Design process</p>
+          <p class="eyebrow"><span class="no">02</span>Design process</p>
           <h2>From a tag in a disk to sound out of the speaker</h2>
           <div class="flow" role="img" aria-label="Signal chain: disk with NFC tag, MFRC522 reader, ESP32, DFPlayer Mini, speaker">
             <div class="box">Disk<small>NTAG213 tag</small></div><span class="arrow" aria-hidden="true">→</span>
@@ -83,7 +81,7 @@
         </section>
 
         <section class="sec" id="calcs">
-          <p class="eyebrow">03 · Calculations</p>
+          <p class="eyebrow"><span class="no">03</span>Calculations</p>
           <h2>Will the tag be read, and will the supply cope?</h2>
           <p class="eq-label">Read-range stack-up</p>
           <div class="eq">
@@ -111,7 +109,7 @@
         </section>
 
         <section class="sec" id="decisions">
-          <p class="eyebrow">04 · Decisions &amp; trade-offs</p>
+          <p class="eyebrow"><span class="no">04</span>Decisions &amp; trade-offs</p>
           <h2>Keep the box small</h2>
           <div class="tbl-wrap">
             <table class="tbl">
@@ -127,14 +125,14 @@
         </section>
 
         <section class="sec" id="results">
-          <p class="eyebrow">05 · Build &amp; results</p>
+          <p class="eyebrow"><span class="no">05</span>Build &amp; results</p>
           <h2>What works so far</h2>
           <div class="todo"><b>ADD</b>Reader tests, the code structure (tag ID to track table), and any problems with read range or audio noise.</div>
           <figure class="slot"><div class="frame" style="--ar:16/9"><video controls preload="metadata" playsinline data-slot="Video · Disk insert demo"><source src="assets/video/jukebox-demo.mp4" type="video/mp4"></video></div><figcaption>Video · inserting a disk</figcaption></figure>
         </section>
 
         <section class="sec" id="gallery">
-          <p class="eyebrow">06 · Gallery</p>
+          <p class="eyebrow"><span class="no">06</span>Gallery</p>
           <h2>Photos and renders</h2>
           <div class="gallery">
             <figure class="slot"><div class="frame"><img data-slot="Photo · Disks" src="assets/img/jukebox-1.jpg" alt="The 3D-printed music disks" loading="lazy"></div><figcaption>Fig. 1 · Printed disks</figcaption></figure>
@@ -147,14 +145,14 @@
         </section>
 
         <section class="sec" id="lessons">
-          <p class="eyebrow">07 · Lessons</p>
+          <p class="eyebrow"><span class="no">07</span>Lessons</p>
           <h2>What I’d change next time</h2>
           <div class="todo"><b>ADD</b>Two or three honest takeaways from the build.</div>
         </section>
 
         <nav class="pn" aria-label="More projects">
           <a href="project-drone.html"><small>Previous · 03</small><b>← Drone with 21 drawings</b></a>
-          <a class="next" href="research-textile-glucose.html"><small>Next · Research</small><b>Textile waste to glucose →</b></a>
+          <a class="next" href="project-injection-mold.html"><small>Next · 05</small><b>CNC injection mold →</b></a>
         </nav>
       </div>
     </div>

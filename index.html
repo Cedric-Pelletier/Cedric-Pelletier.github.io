@@ -1,148 +1,43 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="home">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cedric Pelletier – Mechanical &amp; Aerospace Engineering Portfolio</title>
-<meta name="description" content="Cedric Pelletier, mechanical engineering student at McGill with an aerospace minor. Projects in testing, mechanisms, drone design and embedded hardware.">
-<meta name="theme-color" content="#0C1424">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cedric Pelletier – Mechanical Engineering Portfolio</title>
+<meta name="description" content="Mechanical engineering portfolio of Cedric Pelletier, McGill University, Montréal, QC.">
+<meta name="theme-color" content="#070B14">
+<link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body data-page="home">
-<a class="skip" href="#work">Skip to selected work</a>
-<div id="site-header"></div>
-
-<main>
-<!-- ================= HERO =================
-     Drop your footage at assets/video/landing-loop.mp4 (silent, looping,
-     under ~8 MB). Until then the page shows the blueprint grid. -->
-<section class="hero" aria-label="Introduction">
-  <video class="hero-media" autoplay muted loop playsinline preload="metadata" poster="assets/video/landing-poster.jpg" aria-hidden="true" tabindex="-1">
+<main class="stage">
+  <!-- Background footage: drop a silent, looping clip at assets/video/landing-loop.mp4
+       (and a still frame at assets/video/landing-poster.jpg). Until then the page shows
+       a dark gradient. A dark overlay keeps the text readable over any footage. -->
+  <div class="stage-bg" aria-hidden="true"></div>
+  <video class="stage-media" autoplay muted loop playsinline preload="auto" poster="assets/video/landing-poster.jpg" aria-hidden="true" tabindex="-1">
     <source src="assets/video/landing-loop.mp4" type="video/mp4">
   </video>
-  <span class="mark tl" aria-hidden="true"></span><span class="mark tr" aria-hidden="true"></span>
-  <span class="mark bl" aria-hidden="true"></span><span class="mark br" aria-hidden="true"></span>
 
-  <div class="hero-main">
-    <p class="pill"><span class="dot" aria-hidden="true"></span>Seeking a Summer 2027 engineering internship</p>
-    <h1>Cedric<br>Pelletier</h1>
-    <p class="sub">Mechanical engineering at McGill with an aerospace minor. I design parts, build them, and test whether the numbers were right.</p>
-    <p class="herotag">Mechanical &amp; aerospace engineering portfolio</p>
+  <div class="stage-top"><span class="loc">Montréal, QC</span></div>
+
+  <div class="stage-center">
+    <h1>Cedric Pelletier</h1>
+    <span class="rule" aria-hidden="true"></span>
+    <p class="subtitle">Mechanical engineering portfolio</p>
   </div>
 
-  <nav class="hindex" aria-label="Main">
+  <nav class="stage-nav" aria-label="Main">
     <ol>
-      <li><a href="projects.html"><span class="n">01</span><span class="t">Projects<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="d">Four builds and one research study, with the calculations</span></a></li>
-      <li><a href="internships.html"><span class="n">02</span><span class="t">Internships<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="d">What I’m looking for and what I bring</span></a></li>
-      <li><a href="resume.html"><span class="n">03</span><span class="t">Résumé<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="d">Read it here or download the PDF</span></a></li>
-      <li><a href="about.html"><span class="n">04</span><span class="t">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="d">Background, team work and teaching</span></a></li>
+      <li><a href="projects.html"><span class="n">01</span>Projects</a></li>
+      <li><a href="internships.html"><span class="n">02</span>Internships</a></li>
+      <li><a href="resume.html"><span class="n">03</span>Résumé</a></li>
+      <li><a href="about.html"><span class="n">04</span>About me</a></li>
     </ol>
   </nav>
-</section>
-
-<!-- ================= TITLE BLOCK ================= -->
-<section class="tblock" aria-label="At a glance">
-  <div class="grid">
-    <div class="cell"><div class="k">University</div><div class="v">McGill<small>B.Eng. Mechanical · Aerospace minor</small></div></div>
-    <div class="cell"><div class="k">GPA</div><div class="v">3.9 / 4.0<small>Current cumulative</small></div></div>
-    <div class="cell"><div class="k">Design team</div><div class="v">McGill Aerial Design<small>Aerostructures subteam</small></div></div>
-    <div class="cell"><div class="k">Availability</div><div class="v">Summer 2027<small>Internship, open to conversations now</small></div></div>
-  </div>
-</section>
-
-<!-- ================= SELECTED WORK ================= -->
-<section class="section" id="work">
-  <div class="wrap">
-    <div class="sec-head row reveal">
-      <div>
-        <p class="eyebrow">Selected work</p>
-        <h2 class="title">Each project shows the problem, the math and the decision.</h2>
-      </div>
-      <a class="btn btn-line" href="projects.html">All projects
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-
-    <div class="pgrid">
-      <a class="pcard reveal" href="project-camera-mount.html">
-        <div class="thumb"><img data-slot="Cover · Camera mount" src="assets/img/camera-mount-cover.jpg" alt="3D-printed servo camera mount" loading="lazy"></div>
-        <div class="body">
-          <div class="meta"><span>01 · Mechanisms</span><span class="st">In design</span></div>
-          <h3>3D-printed camera mount</h3>
-          <p>A T-shaped mount that tilts a small camera with a micro servo. The design problem: a hinge that prints well and still mounts flat.</p>
-          <div class="tags"><span class="tag">CAD</span><span class="tag">Design for 3D printing</span><span class="tag">Servo</span></div>
-          <span class="go">Open the project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </div>
-      </a>
-
-      <a class="pcard reveal" href="project-motor-arm.html">
-        <div class="thumb"><img data-slot="Cover · Rigid motor arm" src="assets/img/motor-arm-cover.jpg" alt="Rigid motor arm and thrust test stand" loading="lazy"></div>
-        <div class="body">
-          <div class="meta"><span>02 · Testing &amp; structures</span><span class="st">In progress</span></div>
-          <h3>Rigid motor arm</h3>
-          <p>A thrust test stand for motors and propellers up to 15 kgf. At full thrust it sees 117.6 N·m of overturning moment, so the mount has to be rigid.</p>
-          <div class="tags"><span class="tag">Statics</span><span class="tag">Vibration</span><span class="tag">CNC</span></div>
-          <span class="go">Open the project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </div>
-      </a>
-
-      <a class="pcard reveal" href="project-drone.html">
-        <div class="thumb"><img data-slot="Cover · Drone" src="assets/img/drone-cover.jpg" alt="Drone design rendered in SolidWorks" loading="lazy"></div>
-        <div class="body">
-          <div class="meta"><span>03 · Design &amp; drawings</span><span class="st">MECH 390 · Fall 2026</span></div>
-          <h3>Drone with 21 engineering drawings</h3>
-          <p>A drone designed in SolidWorks: 21 engineering drawings, exploded views and a Lucas design-for-assembly study of the battery sub-assembly.</p>
-          <div class="tags"><span class="tag">SolidWorks</span><span class="tag">GD&amp;T drawings</span><span class="tag">DFA</span></div>
-          <span class="go">Open the project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </div>
-      </a>
-
-      <a class="pcard reveal" href="project-jukebox.html">
-        <div class="thumb"><img data-slot="Cover · Jukebox" src="assets/img/jukebox-cover.jpg" alt="NFC disk jukebox" loading="lazy"></div>
-        <div class="body">
-          <div class="meta"><span>04 · Embedded &amp; enclosure</span><span class="st">Building</span></div>
-          <h3>NFC disk jukebox</h3>
-          <p>Slide in a thin 3D-printed disk and an NFC reader picks the track. Built around an ESP32, an MFRC522 reader and a DFPlayer Mini.</p>
-          <div class="tags"><span class="tag">ESP32</span><span class="tag">Electronics</span><span class="tag">Enclosure design</span></div>
-          <span class="go">Open the project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </div>
-      </a>
-
-      <a class="pcard wide reveal" href="research-textile-glucose.html">
-        <div class="thumb"><img data-slot="Cover · Research" src="assets/img/research-cover.jpg" alt="Laboratory work for the textile-waste research" loading="lazy"></div>
-        <div class="body">
-          <div class="meta"><span>Research · Chemistry</span><span class="st">IB Extended Essay · graded A</span></div>
-          <h3>Transformation of textile waste into an edible product</h3>
-          <p>How does acid-hydrolysis time (1, 2 or 3 hours) change the glucose yield when 100% cotton waste is converted to glucose? A 30–35 page independent study.</p>
-          <div class="tags"><span class="tag">Experiment design</span><span class="tag">Yield analysis</span><span class="tag">Sustainability</span></div>
-          <span class="go">Read the study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CTA ================= -->
-<section class="cta" aria-labelledby="cta-h">
-  <div class="wrap">
-    <div class="reveal">
-      <h2 id="cta-h">Hiring for Summer 2027?</h2>
-      <p>I’d like to hear what your team is building. Email is the fastest way to reach me.</p>
-    </div>
-    <div class="actions reveal">
-      <a class="btn btn-primary" href="#" data-email>Email me
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-dark" href="resume.html">View résumé</a>
-      <a class="btn btn-dark" href="#" data-linkedin target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-</section>
 </main>
-
-<div id="site-footer"></div>
 </body>
 </html>

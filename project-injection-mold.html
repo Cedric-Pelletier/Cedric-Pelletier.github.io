@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNC injection mold for a Raspberry Pi case – Cedric Pelletier</title>
+<meta name="description" content="MECH 360 team project: a weather-resistant Raspberry Pi case and the two-plate injection mold, side-action cam and CNC toolpaths designed to make it.">
+<meta name="theme-color" content="#0C1424">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body data-page="project">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+
+<main id="main">
+<section class="pagehead">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> / <a href="projects.html">Projects</a> / 05</p>
+    <h1>CNC injection mold</h1>
+    <p class="sum">A weather-resistant Raspberry Pi case, and the two-plate mold, side-action cam and CNC toolpaths designed to make it.</p>
+    <p style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px"><span class="chip"><i></i>MECH 360 · Fall 2026</span><span class="team-note">Team project · Group 26</span></p>
+    <dl class="facts">
+      <div><dt>Part</dt><dd>Pi 4 / Pi 5 case</dd></div>
+      <div><dt>Process</dt><dd>Injection molding, single side action</dd></div>
+      <div><dt>Mold made by</dt><dd>3-axis CNC milling, CNC turning</dd></div>
+      <div><dt>Prototype</dt><dd>FDM print, 1 h 20 min</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+
+    <!-- ===== 01 · Interactive mold ===== -->
+    <div class="sec-head reveal" style="margin-bottom:24px">
+      <p class="eyebrow"><span class="no">01</span>The mold</p>
+      <h2 class="title">Select a numbered point to open it.</h2>
+      <p class="lede">The exploded view shows the two mold plates, the part between them and the side-action cam. Each point opens the problem it solves, the innovation and the key numbers.</p>
+    </div>
+
+    <div class="mold reveal">
+      <figure class="mold-fig">
+        <img src="assets/img/mold-exploded.jpg" width="1306" height="1178" alt="Exploded view of the injection mold: upper mold plate, the Raspberry Pi case, the lower plate with its cavity and gate, and the side-action cam">
+        <!-- Positions are % of the picture: left / top -->
+        <button class="hot" type="button" data-feat="case" style="left:53.5%;top:59%" aria-pressed="false" aria-controls="mold-panel"><i>1</i><span class="lbl">The case</span></button>
+        <button class="hot" type="button" data-feat="bosses" style="left:43.3%;top:46%" aria-pressed="false" aria-controls="mold-panel"><i>2</i><span class="lbl">Screw bosses</span></button>
+        <button class="hot l" type="button" data-feat="cam" style="left:7.4%;top:68%" aria-pressed="false" aria-controls="mold-panel"><i>3</i><span class="lbl">Side-action cam</span></button>
+        <button class="hot" type="button" data-feat="gate" style="left:56.4%;top:82.3%" aria-pressed="false" aria-controls="mold-panel"><i>4</i><span class="lbl">Gate</span></button>
+        <button class="hot" type="button" data-feat="pins" style="left:18.2%;top:27.8%" aria-pressed="false" aria-controls="mold-panel"><i>5</i><span class="lbl">Guide pins</span></button>
+        <button class="hot" type="button" data-feat="plates" style="left:80%;top:88.5%" aria-pressed="false" aria-controls="mold-panel"><i>6</i><span class="lbl">Milled plates</span></button>
+      </figure>
+
+      <aside class="mold-panel" id="mold-panel" aria-live="polite" aria-label="Mold feature details">
+        <div class="mold-idle">
+          <p class="eyebrow">Six things to open</p>
+          <h3>What makes this part moldable</h3>
+          <p>A shallow open box that opens in one direction, with one exception: the side port for the power cable.</p>
+          <ul class="mold-list">
+            <li><button type="button" data-feat="case"><span class="n">1</span>The case</button></li>
+            <li><button type="button" data-feat="bosses"><span class="n">2</span>Screw bosses</button></li>
+            <li><button type="button" data-feat="cam"><span class="n">3</span>Side-action cam</button></li>
+            <li><button type="button" data-feat="gate"><span class="n">4</span>Gate</button></li>
+            <li><button type="button" data-feat="pins"><span class="n">5</span>Guide pins</button></li>
+            <li><button type="button" data-feat="plates"><span class="n">6</span>Milled plates</button></li>
+          </ul>
+        </div>
+
+        <article class="feat" id="feat-case" hidden>
+          <div class="top"><p class="eyebrow">1 · The part</p><button class="x" type="button" data-close>Close ✕</button></div>
+          <h3>A Pi case that keeps water out</h3>
+          <div class="shot"><img src="assets/img/mold-part-in-block.jpg" alt="The case sitting in the mold block, with the cam in the side wall" loading="lazy"></div>
+          <dl>
+            <div><dt>Problem</dt><dd>A Raspberry Pi 4 or 5 used outdoors for home automation, robotics or drones needs protection from water, and it also has to stay cool.</dd></div>
+            <div><dt>Innovation</dt><dd>Raised supports hold the board off the floor, so <b>water pools underneath</b> and away from the electronics. Air circulates under and over the board to prevent overheating. The charger port keeps the power cable from being knocked loose.</dd></div>
+            <div><dt>Feature</dt><dd>Open shallow box, <b>5.08 mm walls</b>, 3.5 mm floor, one side port. It prints in about 1 h 20 min on an FDM printer, well under the 4 h limit.</dd></div>
+          </dl>
+        </article>
+
+        <article class="feat" id="feat-bosses" hidden>
+          <div class="top"><p class="eyebrow">2 · Screw bosses</p><button class="x" type="button" data-close>Close ✕</button></div>
+          <h3>Hollow bosses, no sink marks</h3>
+          <div class="shot"><img src="assets/img/mold-dwg-case.jpg" alt="Engineering drawing of the case, showing the four bosses" loading="lazy"></div>
+          <dl>
+            <div><dt>Problem</dt><dd>Thick solid bosses cool slowly and shrink unevenly, which leaves sink marks where they meet the floor.</dd></div>
+            <div><dt>Innovation</dt><dd>The bosses are <b>cored</b>: pins in the mold form the screw holes and remove most of the material that would sink. Two bosses are tied into the side wall for stiffness.</dd></div>
+            <div><dt>Feature</dt><dd>Four Ø12.86 mm bosses with Ø2.7 mm screw holes. Rounded internal corners help the melt flow and reduce stress concentrations.</dd></div>
+          </dl>
+        </article>
+
+        <article class="feat" id="feat-cam" hidden>
+          <div class="top"><p class="eyebrow">3 · Side-action cam</p><button class="x" type="button" data-close>Close ✕</button></div>
+          <h3>A pin that forms the cable port</h3>
+          <div class="shot"><img src="assets/img/mold-cam-toolpath.jpg" alt="Lathe toolpath for the side-action cam" loading="lazy"></div>
+          <dl>
+            <div><dt>Problem</dt><dd>The cable port points sideways, <b>perpendicular to the direction the mold opens</b>. That makes it an undercut that would lock the part in the mold.</dd></div>
+            <div><dt>Innovation</dt><dd>A turned <b>side-action pin</b> forms the port and retracts before the mold opens, so the part releases cleanly.</dd></div>
+            <div><dt>Feature</dt><dd>Aluminum, turned on a CNC lathe from 1″ × 3″ bar. A Ø24.13 mm head seals against both plates and a Ø7.52 mm shaft reaches 28 mm into the part. Overall length 44.45 mm, made with just two tools.</dd></div>
+          </dl>
+        </article>
+
+        <article class="feat" id="feat-gate" hidden>
+          <div class="top"><p class="eyebrow">4 · Gate</p><button class="x" type="button" data-close>Close ✕</button></div>
+          <h3>One gate, centered on the floor</h3>
+          <div class="shot"><img src="assets/img/mold-gate.jpg" alt="Gate at the center of the case floor" loading="lazy"></div>
+          <dl>
+            <div><dt>Problem</dt><dd>Plastic has to reach every wall and boss before it freezes, without wasting material on runners.</dd></div>
+            <div><dt>Innovation</dt><dd>A single gate at the center of the floor, fed through the stationary female half, gives the <b>shortest and most balanced flow</b> through the part.</dd></div>
+            <div><dt>Feature</dt><dd>Single cavity, so no runner is needed. The ejection side keeps the part on the moving half and pushes it out from the inside, so the outer surface stays unmarked.</dd></div>
+          </dl>
+        </article>
+
+        <article class="feat" id="feat-pins" hidden>
+          <div class="top"><p class="eyebrow">5 · Guide pins</p><button class="x" type="button" data-close>Close ✕</button></div>
+          <h3>Two pins keep the halves aligned</h3>
+          <div class="shot"><img src="assets/img/mold-dwg-core.jpg" alt="Engineering drawing of the male mold half, showing the guide pins" loading="lazy"></div>
+          <dl>
+            <div><dt>Problem</dt><dd>The two plates have to close in exactly the same place every cycle.</dd></div>
+            <div><dt>Innovation</dt><dd>Two guide pins at <b>opposite corners</b> register the halves against each other.</dd></div>
+            <div><dt>Feature</dt><dd>Two Ø7.6 mm pins, formed on the male plate by milling its surface down around them, with matching holes milled in the female plate using the small end mill.</dd></div>
+          </dl>
+        </article>
+
+        <article class="feat" id="feat-plates" hidden>
+          <div class="top"><p class="eyebrow">6 · Milled plates</p><button class="x" type="button" data-close>Close ✕</button></div>
+          <h3>Designed around two end mills</h3>
+          <div class="shot"><img src="assets/img/mold-toolpaths.jpg" alt="CAM toolpaths for the two mold plates" loading="lazy"></div>
+          <dl>
+            <div><dt>Problem</dt><dd>The whole mold had to be machinable on a small CNC mill within a fixed machining-time limit.</dd></div>
+            <div><dt>Innovation</dt><dd>Ejector pins, cooling channels and vents were left out of the model, because they add long machining time for little change in geometry. Internal corners are rounded to match the cutter.</dd></div>
+            <div><dt>Feature</dt><dd>An 11-operation milling plan with a <b>3/8″ end mill</b> for roughing and facing and a <b>3/16″ carbide end mill</b> for pockets, guide-pin holes, the cam slot and the gate.</dd></div>
+          </dl>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="no">02</span>Print versus CAD</p>
+      <h2 class="title">What the prototype taught us</h2>
+    </div>
+    <div class="cols">
+      <div class="card reveal"><p class="eyebrow">Matches</p><h3>It does its job</h3><p>The 3D-printed case still fulfills its function. Differences from the CAD are surface texture, not behavior.</p></div>
+      <div class="card reveal"><p class="eyebrow">Differs</p><h3>Print artifacts</h3><p>Extrusion lines, stringing above the cam hole, rough corners, and slight warping from the heated bed. Injection molding would reduce most of these.</p></div>
+      <div class="card reveal"><p class="eyebrow">Production</p><h3>What would change</h3><p>Walls thinned by 2–3 mm to cut cooling time and sink risk, and 1° draft outside and 1–2° inside, which this 2.5D project did not include.</p></div>
+    </div>
+    <div class="gallery" style="margin-top:20px">
+      <figure class="slot reveal"><div class="frame"><img data-slot="Photo · Printed case" src="assets/img/mold-print-1.jpg" alt="The 3D-printed Raspberry Pi case" loading="lazy"></div><figcaption>Fig. 1 · Printed case</figcaption></figure>
+      <figure class="slot reveal"><div class="frame"><img data-slot="Photo · Machined cam or mold" src="assets/img/mold-print-2.jpg" alt="Machined side-action cam or mold plate" loading="lazy"></div><figcaption>Fig. 2 · Machined parts</figcaption></figure>
+    </div>
+    <div class="todo" style="margin-top:20px"><b>ADD</b>Two lines on exactly what you did in the group (for example CAD of the mold, CAM toolpaths or the cam), and your photos of the printed or machined parts.</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="no">03</span>Drawings</p>
+      <h2 class="title">Four part drawings</h2>
+    </div>
+    <div class="gal-3">
+      <figure class="slot reveal"><div class="frame"><img src="assets/img/mold-dwg-case.jpg" alt="Drawing of the Pi case" loading="lazy"></div><figcaption>Pi case</figcaption></figure>
+      <figure class="slot reveal"><div class="frame"><img src="assets/img/mold-dwg-core.jpg" alt="Drawing of the male mold half" loading="lazy"></div><figcaption>Mold male half (core)</figcaption></figure>
+      <figure class="slot reveal"><div class="frame"><img src="assets/img/mold-dwg-cavity.jpg" alt="Drawing of the female mold half" loading="lazy"></div><figcaption>Mold female half (cavity)</figcaption></figure>
+      <figure class="slot reveal"><div class="frame"><img src="assets/img/mold-dwg-cam.jpg" alt="Drawing of the side-action cam" loading="lazy"></div><figcaption>Side-action cam</figcaption></figure>
+    </div>
+    <nav class="pn" aria-label="More projects" style="margin-top:36px">
+      <a href="project-jukebox.html"><small>Previous · 04</small><b>← NFC disk jukebox</b></a>
+      <a class="next" href="research-out-of-autoclave.html"><small>Next · Research</small><b>Out-of-autoclave composites →</b></a>
+    </nav>
+  </div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+</body>
+</html>

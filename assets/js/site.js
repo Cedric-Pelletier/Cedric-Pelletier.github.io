@@ -10,19 +10,20 @@
 
   var CONFIG = {
     name: 'Cedric Pelletier',
-    location: 'Québec, Canada',
+    location: 'Montréal, QC',
     email: 'cedric.pelletier@mail.mcgill.ca',
     linkedin: 'https://www.linkedin.com/in/cedric-pelletier-83400834a/',
     resume: 'resume.pdf',
-    // Shown on the résumé page if the PDF's own date can't be read.
-    resumeUpdatedFallback: 'December 2026'
+    // Shown on the résumé page. Change it whenever you upload a new resume.pdf
+    // (and ask for a fresh preview image: assets/img/resume-preview.jpg).
+    resumeUpdated: 'December 2026'
   };
 
   var NAV = [
     ['01', 'Projects', 'projects.html', 'projects'],
     ['02', 'Internships', 'internships.html', 'internships'],
     ['03', 'Résumé', 'resume.html', 'resume'],
-    ['04', 'About', 'about.html', 'about']
+    ['04', 'About me', 'about.html', 'about']
   ];
 
   var body = document.body;
@@ -124,24 +125,15 @@
   /* ---------- Résumé page ---------- */
   function initResume() {
     var out = $('[data-resume-updated]');
-    var viewer = $('#resume-viewer');
-    if (!out && !viewer) return;
-    if (out) out.textContent = CONFIG.resumeUpdatedFallback;
+    if (out) out.textContent = CONFIG.resumeUpdated;
+    var stage = $('#resume-stage');
+    if (!stage && !$('[data-needs-resume]')) return;
     fetch(CONFIG.resume, { method: 'HEAD' }).then(function (r) {
       if (!r.ok) throw new Error('missing');
-      var lm = r.headers.get('Last-Modified');
-      if (lm && out) {
-        var d = new Date(lm);
-        if (!isNaN(d)) out.textContent = d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
-      }
     }).catch(function () {
-      if (viewer) {
-        var fb = $('.fallback', viewer);
-        var obj = $('object', viewer);
-        if (obj) obj.hidden = true;
-        if (fb) fb.hidden = false;
-      }
       $$('[data-needs-resume]').forEach(function (el) { el.hidden = true; });
+      var fb = $('#resume-missing');
+      if (fb) fb.hidden = false;
     });
   }
 
@@ -199,12 +191,70 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
-  /* ---------- Hero video: respect reduced motion ---------- */
+  /* ---------- Home background video ---------- */
   function initHeroVideo() {
-    var v = $('.hero-media');
+    var v = $('.stage-media');
     if (!v) return;
-    if (reduce) { v.removeAttribute('autoplay'); v.pause && v.pause(); }
+    var show = function () { v.classList.add('ready'); };
+    if (reduce) { v.removeAttribute('autoplay'); try { v.pause(); } catch (e) {} v.setAttribute('preload', 'metadata'); }
+    v.addEventListener('loadeddata', show, { once: true });
     v.addEventListener('error', function () { v.style.display = 'none'; }, true);
+    if (v.readyState >= 2) show();
+  }
+
+  /* ---------- Interactive mold picture ---------- */
+  function initHotspots() {
+    var root = $('.mold');
+    if (!root) return;
+    var spots = $$('.hot', root);
+    var feats = $$('.feat', root);
+    var idle = $('.mold-idle', root);
+    var panel = $('.mold-panel', root);
+    var current = null;
+    function select(id, focusPanel) {
+      current = id;
+      spots.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-feat') === id)); });
+      feats.forEach(function (f) { f.hidden = f.id !== 'feat-' + id; });
+      if (idle) idle.hidden = !!id;
+      panel.classList.toggle('open', !!id);
+      if (id && focusPanel && window.innerWidth < 900) {
+        panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    }
+    $$('[data-feat]', root).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-feat');
+        select(current === id && b.classList.contains('hot') ? null : id, true);
+      });
+    });
+    $$('[data-close]', root).forEach(function (b) { b.addEventListener('click', function () { select(null); }); });
+    root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current) { select(null); } });
+    select(null);
+  }
+
+  /* ---------- Experience timeline ---------- */
+  function initTimeline() {
+    var board = $('.xp');
+    if (!board) return;
+    var START = { y: parseInt(board.getAttribute('data-start-year'), 10) || 2022 };
+    var SPAN = parseInt(board.getAttribute('data-months'), 10) || 84;
+    var now = new Date();
+    var nowM = (now.getFullYear() - START.y) * 12 + now.getMonth() + now.getDate() / 31;
+    // Bars that run "to today" end at the current month; the marker sits on it.
+    $$('[data-to-now]', board).forEach(function (el) { el.style.setProperty('--e', Math.min(SPAN, Math.ceil(nowM)).toString()); });
+    var mark = $('.xp-now', board);
+    if (mark) {
+      if (nowM < 0 || nowM > SPAN) { mark.hidden = true; }
+      else { mark.style.left = 'calc(var(--gutter) + (100% - var(--gutter)) * ' + (nowM / SPAN).toFixed(4) + ')'; }
+    }
+    var bars = $$('.xbar', board);
+    var cards = $$('.xcard');
+    function show(id) {
+      bars.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-xp') === id)); });
+      cards.forEach(function (c) { c.hidden = c.id !== 'xp-' + id; });
+    }
+    bars.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-xp')); }); });
+    show('mad');
   }
 
   function ready(fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
@@ -218,5 +268,7 @@
     initToc();
     initReveal();
     initHeroVideo();
+    initHotspots();
+    initTimeline();
   });
 })();

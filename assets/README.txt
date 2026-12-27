@@ -7,12 +7,16 @@ Front-page background video (looping, silent, ideally under 8 MB):
   assets/video/landing-loop.mp4
   assets/video/landing-poster.jpg   (optional still shown while it loads)
 
-Project covers (shown on the Projects page and the home page):
+Motor-arm oscillation video (the first thing on the Rigid motor arm page):
+  assets/video/motor-arm-oscillation.mp4
+
+Project covers (shown on the Projects page):
   assets/img/camera-mount-cover.jpg
   assets/img/motor-arm-cover.jpg
   assets/img/drone-cover.jpg
   assets/img/jukebox-cover.jpg
   assets/img/research-cover.jpg
+  assets/img/ooa-cover.jpg          (out-of-autoclave research)
 
 Project galleries (numbered; add as many as the page has slots for):
   assets/img/camera-mount-1.jpg ... camera-mount-6.jpg
@@ -20,6 +24,8 @@ Project galleries (numbered; add as many as the page has slots for):
   assets/img/drone-1.jpg ... drone-6.jpg
   assets/img/jukebox-1.jpg ... jukebox-6.jpg
   assets/img/research-1.jpg ... research-4.jpg
+  assets/img/ooa-1.jpg ... ooa-3.jpg       (out-of-autoclave research)
+  assets/img/mold-print-1.jpg, mold-print-2.jpg   (injection mold: printed case, machined parts)
 
 Drone engineering drawings (21 sheets, PNG, numbered with two digits):
   assets/img/drone-dwg-01.png ... drone-dwg-21.png
@@ -29,6 +35,9 @@ About-page portrait:
 
 Résumé (put it in the top folder, next to index.html):
   resume.pdf
+  assets/img/resume-preview.jpg   (the picture of page 1 shown on the Résumé page.
+                                   Ask for a new one whenever you change resume.pdf.)
+  Then change "resumeUpdated" at the top of assets/js/site.js to the new month.
 
 Optional: the full research essay as a PDF:
   assets/docs/extended-essay.pdf
