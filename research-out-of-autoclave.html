@@ -62,8 +62,20 @@
                 <tr><td>Cure cycle</td><td>An 88 °C hold, plus a long vacuum</td><td>Per the datasheet the resin softens around 60 to 88 °C, is most liquid near 115 to 120 °C and gels near 135 °C. Without autoclave pressure, the hold is our main window to wet the glass and let air out</td></tr>
                 <tr><td>Getting the air out</td><td>Several hours under vacuum at room temperature first, debulking every few plies, dry glass string at the edges</td><td>Air escapes while the resin is still solid and the paths are open, and it costs nothing</td></tr>
                 <tr><td>Knowing the real temperature</td><td>Thermocouple on the plate next to the part</td><td>Aluminum plates make the part lag the oven, so we need to see when it reaches the hold and the gel range</td></tr>
-                <tr><td>Structural tubes</td><td>Buy carbon tubes instead of making them</td><td>Home-made tubes pick up surface defects and poor tolerances, glass would be about 2.4 times less stiff, and shrink tape only handles 130 °C. Bought tubes are cheap</td></tr>
+                <tr><td>Structural tubes</td><td>Buy carbon tubes instead of making them</td><td>Home-made tubes pick up surface defects and poor tolerances, glass would be about 2.4 times less stiff, and shrink tape is rated only to about 180 °C, barely above the 177 °C cure. Bought tubes are cheap</td></tr>
                 <tr><td>Prepreg</td><td>Keep CYCOM 7668 as the baseline</td><td>Alternatives (HexPly F161, CYCOM 977-2, Park E-765) were compared against it; none is adopted yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 style="margin:34px 0 12px">What the manufacturer's datasheet sets (CYCOM 7668)</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Item</th><th>Datasheet</th><th>What it means for us</th></tr></thead>
+              <tbody>
+                <tr><td>Recommended cure cycle</td><td>Ramp 1 to 3 °C/min to 88 °C under vacuum and 103 kPa, hold 30 min. Raise to 310 kPa, ramp to 177 °C, hold 90 min. Cool to 60 °C at 3 °C/min max</td><td>The autoclave pressure is what we cannot supply, so the spring press has to stand in for the 310 kPa step</td></tr>
+                <tr><td>Resin content</td><td>36 ± 2 % (style 7781), 42 ± 3 % (style 120). Flow 17 %, volatiles 1.5 % max</td><td>Up to 17 % of the resin can flow out under pressure, so the spring force is sized to the target, not just maximized</td></tr>
+                <tr><td>Strength, style 7781</td><td>Tensile 517 MPa at room temperature, 441 MPa at 177 °C. Compression 572 MPa, 393 MPa at 177 °C</td><td>The baseline our test panels will be compared against, with the loss at temperature in mind</td></tr>
+                <tr><td>Viscosity</td><td>Falls with temperature to a minimum near 115 to 120 °C, then climbs sharply toward gel</td><td>Sets the window for wetting the glass and letting air out, which the 88 °C hold and the thermocouple are there to hit</td></tr>
               </tbody>
             </table>
           </div>
