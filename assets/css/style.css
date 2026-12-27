@@ -609,3 +609,6 @@ details.alldwgs>summary:hover{border-color:var(--ink)}
 .gallery-host .slot.pair .frame{aspect-ratio:1.66/1}
 @media (max-width:520px){.gallery-host .slot.pair{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.slot.cycle .frame img{transition:none}}
+.gallery.prep3{grid-template-columns:repeat(3,1fr)}
+.gallery.prep3 .slot img{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.gallery.prep3{grid-template-columns:1fr}}
