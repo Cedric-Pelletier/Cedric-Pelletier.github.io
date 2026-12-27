@@ -21,8 +21,8 @@
   <div class="wrap">
     <p class="crumbs"><a href="index.html">Home</a> / <a href="projects.html">Projects</a> / 04</p>
     <h1>NFC disk jukebox</h1>
-    <p class="sum">Slide a thin 3D-printed disk into the box and it plays the track that disk belongs to. Each disk carries an NFC tag, so there are no buttons and no screen.</p>
-    <p style="margin-top:22px"><span class="chip"><i></i>Building</span></p>
+    <p class="sum">A personal project: a small jukebox that makes music for studying accessible mechanically, without a phone or a laptop. Push a thin 3D-printed disk in and it plays the track that disk belongs to.</p>
+    <p style="margin-top:22px"><span class="chip"><i></i>In progress · personal project</span></p>
     <dl class="facts">
       <div><dt>Controller</dt><dd>ESP32 (Type-C, CP2102)</dd></div>
       <div><dt>Reader &amp; tags</dt><dd>MFRC522, NTAG213 Ø18 mm</dd></div>
@@ -41,7 +41,7 @@
           <p class="eyebrow"><span class="no">01</span>Problem &amp; requirements</p>
           <h2>Thin disks, a small box, and a reader that finds every tag</h2>
           <div class="prose">
-            <p>The idea is a Minecraft-style jukebox with printed music disks. Every disk has an NFC tag embedded in it, and the box detects which disk is inserted and plays the matching track. The tracks are long, calm sessions for studying, so the box has to run quietly for hours.</p>
+            <p>This is a personal project to make music for studying accessible mechanically, without having to use my phone or my laptop. It is a Minecraft-style jukebox with printed music disks: you hold a disk, push it in, and the matching track plays. The tracks are long, calm sessions for studying, so the box has to run quietly for hours.</p>
             <p>The constraints: the disks must be very slim, thin and small, the enclosure is compact, and the reader has to detect a tag through the disk and the enclosure wall every time.</p>
           </div>
           <div class="callouts">
@@ -63,11 +63,21 @@
           </div>
           <ol class="steps">
             <li><b>Concept</b><span>3D-printed disks, each with an embedded NTAG213 tag. The box reads the tag and plays the matching track.</span></li>
-            <li><b>Electronics</b><span>An ESP32 reads the tag through an MFRC522 reader, looks up which track belongs to that tag, and tells a DFPlayer Mini to play it from the microSD card.</span></li>
-            <li><b>Power</b><span>Start with a USB wall adapter and cable to save space inside the small enclosure.</span></li>
-            <li><b>Assembly</b><span>Parts are soldered together on the bench, then fitted into the enclosure.</span></li>
-            <li><b>Next: enclosure and disk slot</b><span>Design the slot so a disk sits at the right distance from the reader.</span></li>
+            <li><b>How it works</b><span>An ESP32 reads the tag through an MFRC522 reader, looks up which track belongs to that tag, and tells a DFPlayer Mini to play it from a 16 GB microSD card through a 3 W speaker.</span></li>
+            <li><b>Power</b><span>A USB wall adapter and cable, to save space inside the small enclosure.</span></li>
+            <li><b>Bench build</b><span>The parts are wired and soldered together on the bench first, using a 90 W adjustable soldering station, so the electronics are proven before the enclosure is designed.</span></li>
+            <li><b>Next: enclosure and push-push latch</b><span>Design the slot so a disk sits at the right distance from the reader, and add the latch described below.</span></li>
           </ol>
+          <div class="gallery" style="margin-top:22px;align-items:start">
+            <figure class="slot"><div class="frame" style="--ar:1170/918"><img data-slot="Photo · Electronics on the bench" src="assets/img/jukebox-wiring.jpg" alt="ESP32, MFRC522 reader, DFPlayer Mini and speaker wired together on a bench mat" loading="lazy"></div><figcaption>The electronics wired on the bench: ESP32, RFID reader, DFPlayer Mini with its microSD slot, and the speaker</figcaption></figure>
+            <figure class="slot"><div class="frame" style="--ar:400/487"><img data-slot="Photo · Reading a tag" src="assets/img/jukebox-tag.jpg" alt="An NFC tag held next to the RFID reader wired to the ESP32" loading="lazy"></div><figcaption>First read test: an NFC tag held to the reader</figcaption></figure>
+            <figure class="slot"><div class="frame" style="--ar:1100/672"><img data-slot="Photo · Soldering station" src="assets/img/jukebox-solder.jpg" alt="Bakon soldering station with the iron in its stand" loading="lazy"></div><figcaption>The soldering station used for the build</figcaption></figure>
+          </div>
+          <h3 class="sub">The push-push latch</h3>
+          <div class="prose" style="margin-top:10px">
+            <p>I want the disk to behave like the button on a push-push latch. Push the disk in and it travels into the box until it clicks into a notch and locks, playing. Push it in a little further and the latch releases and ejects the disk so it can come out.</p>
+            <p>The hard part is overtravel: the disk has to go far enough to trigger the latch without hitting the electronics, and there is very little room because the wires take space. The slot geometry will be set after the reader distance is measured.</p>
+          </div>
         </section>
 
         <section class="sec" id="calcs">
@@ -88,11 +98,11 @@
             <table class="tbl">
               <thead><tr><th>Quantity</th><th>Symbol</th><th>Value</th><th>Source</th></tr></thead>
               <tbody>
-                <tr><td>Disk wall above the tag</td><td>t_disk_wall</td><td class="ph-cell">[to add]</td><td>CAD</td></tr>
-                <tr><td>Slot clearance</td><td>t_clearance</td><td class="ph-cell">[to add]</td><td>CAD</td></tr>
-                <tr><td>Enclosure wall at the reader</td><td>t_enclosure_wall</td><td class="ph-cell">[to add]</td><td>CAD</td></tr>
-                <tr><td>Measured maximum read distance</td><td>d_read,max</td><td class="ph-cell">[to add]</td><td>Bench test</td></tr>
-                <tr><td>Wall adapter rating</td><td>I_supply</td><td class="ph-cell">[to add]</td><td>Adapter label</td></tr>
+                <tr><td>Disk wall above the tag</td><td>t_disk_wall</td><td class="ph-cell">to measure</td><td>CAD</td></tr>
+                <tr><td>Slot clearance</td><td>t_clearance</td><td class="ph-cell">to measure</td><td>CAD</td></tr>
+                <tr><td>Enclosure wall at the reader</td><td>t_enclosure_wall</td><td class="ph-cell">to measure</td><td>CAD</td></tr>
+                <tr><td>Measured maximum read distance</td><td>d_read,max</td><td class="ph-cell">to measure</td><td>Bench test</td></tr>
+                <tr><td>Wall adapter rating</td><td>I_supply</td><td class="ph-cell">to measure</td><td>Adapter label</td></tr>
               </tbody>
             </table>
           </div>
@@ -111,38 +121,22 @@
               </tbody>
             </table>
           </div>
-          <div class="prose md" data-md="content/jukebox.md" data-part="decisions"><div class="todo"><b>ADD</b>Final disk thickness and diameter, and how you embed the tag (pocket, cover layer or glue).</div></div>
+          <div class="prose md" hidden data-hide-empty data-md="content/jukebox.md" data-part="decisions"></div>
         </section>
 
         <section class="sec" id="results">
-          <p class="eyebrow"><span class="no">05</span>Build &amp; results</p>
-          <h2>What works so far</h2>
-          <div class="prose md" data-md="content/jukebox.md" data-part="results"><div class="todo"><b>ADD</b>Reader tests, the code structure (tag ID to track table), and any problems with read range or audio noise.</div></div>
-          <figure class="slot"><div class="frame" style="--ar:16/9"><video controls preload="metadata" playsinline data-slot="Video · Disk insert demo"><source src="assets/video/jukebox-demo.mp4" type="video/mp4"></video></div><figcaption>Video · inserting a disk</figcaption></figure>
-        </section>
-
-        <section class="sec" id="gallery">
-          <p class="eyebrow"><span class="no">06</span>Gallery</p>
-          <h2>Photos and renders</h2>
-          <div class="gallery">
-            <figure class="slot"><div class="frame"><img data-slot="Photo · Disks" src="assets/img/jukebox-1.jpg" alt="The 3D-printed music disks" loading="lazy"></div><figcaption>Fig. 1 · Printed disks</figcaption></figure>
-            <figure class="slot"><div class="frame"><img data-slot="Photo · Electronics" src="assets/img/jukebox-2.jpg" alt="The electronics on the bench" loading="lazy"></div><figcaption>Fig. 2 · Electronics on the bench</figcaption></figure>
-            <figure class="slot"><div class="frame"><img data-slot="Render · Enclosure" src="assets/img/jukebox-3.jpg" alt="Render of the enclosure" loading="lazy"></div><figcaption>Fig. 3 · Enclosure</figcaption></figure>
-            <figure class="slot"><div class="frame"><img data-slot="Photo · Wiring" src="assets/img/jukebox-4.jpg" alt="Wiring between the boards" loading="lazy"></div><figcaption>Fig. 4 · Wiring</figcaption></figure>
-            <figure class="slot"><div class="frame"><img data-slot="Photo · Finished box" src="assets/img/jukebox-5.jpg" alt="The finished jukebox" loading="lazy"></div><figcaption>Fig. 5 · Finished box</figcaption></figure>
-            <figure class="slot"><div class="frame"><img data-slot="Drawing · Disk dimensions" src="assets/img/jukebox-6.jpg" alt="Dimensioned drawing of a disk" loading="lazy"></div><figcaption>Fig. 6 · Disk drawing</figcaption></figure>
+          <p class="eyebrow"><span class="no">05</span>Status</p>
+          <h2>Where it stands</h2>
+          <div class="prose">
+            <p>The electronics are wired on the bench and are being tested with NFC tags. Still to do: print the disks, design the enclosure and slot, build the push-push latch, and measure the read range through the disk and the wall.</p>
+            <p>This is an ongoing build, so the page will grow. Early design sketches and wiring photos will be added later.</p>
           </div>
-        </section>
-
-        <section class="sec" id="lessons">
-          <p class="eyebrow"><span class="no">07</span>Lessons</p>
-          <h2>What I’d change next time</h2>
-          <div class="prose md" data-md="content/jukebox.md" data-part="lessons"><div class="todo"><b>ADD</b>Two or three honest takeaways from the build.</div></div>
+          <div class="prose md" hidden data-hide-empty data-md="content/jukebox.md" data-part="results"></div>
         </section>
 
         <div class="prose md more" hidden data-hide-empty data-md="content/jukebox.md" data-part="more"></div>
     <nav class="pn" aria-label="More projects">
-          <a href="project-drone.html"><small>Previous · 03</small><b>← Drone with 21 drawings</b></a>
+          <a href="project-drone.html"><small>Previous · 03</small><b>← Post-disaster visual drone</b></a>
           <a class="next" href="project-injection-mold.html"><small>Next · 05</small><b>CNC injection mold →</b></a>
         </nav>
       </div>

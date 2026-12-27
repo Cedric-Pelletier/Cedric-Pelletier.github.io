@@ -25,7 +25,7 @@ The text you will want to change often lives in the `content` folder, one file p
 | `content/projects.md` | The short pop-up text for each project on the Projects page (card titles and dates are in `projects.html`) |
 | `content/camera-mount.md` | 3D-printed camera mount |
 | `content/motor-arm.md` | Rigid motor arm |
-| `content/drone.md` | Drone with 21 drawings |
+| `content/drone.md` | Post-disaster visual drone |
 | `content/jukebox.md` | NFC disk jukebox |
 | `content/injection-mold.md` | CNC injection mold |
 | `content/ooa.md` | Out-of-autoclave composites |

@@ -5,18 +5,13 @@
 // - **bold**, *italic*, [link text](https://example.com), "- " starts a bullet, "### " makes a small heading.
 // - Pictures: ![Caption](assets/img/your-file.jpg). Upload the file to assets/img first. Videos work the same with .mp4.
 // - Two or more picture lines in a row become a gallery.
-// - Equations or code: put them between two lines that contain only three backticks.
-// - If a part is empty, the page keeps showing its ADD reminder.
+// - If a part is empty, nothing is shown.
 
 ## decisions
-// ADD: Final disk thickness and diameter, and how you embed the tag (pocket, cover layer or glue).
+// ADD (shows under the decisions table): final disk thickness and diameter, and how you embed the tag.
 
 ## results
-// ADD: Reader tests, the code structure (tag ID to track table), and any problems with read range or audio noise.
-
-## lessons
-// ADD: Two or three honest takeaways from the build.
+// ADD (shows under "Where it stands"): reader tests, the tag ID to track table, any problems with read range or audio noise.
 
 ## more
-// ADD: Optional: anything extra you want at the bottom of the page (text, pictures, video).
-
+// ADD: Early design pictures, wiring photos, or anything else you want at the bottom of the page.

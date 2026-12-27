@@ -16,21 +16,21 @@ Project covers (shown on the Projects page):
   assets/img/camera-mount-cover.jpg
   assets/img/motor-arm-cover.jpg
   assets/img/drone-cover.jpg
-  assets/img/jukebox-cover.jpg
+  assets/img/jukebox-cover.jpg      (already added from the wiring photo)
   assets/img/research-cover.jpg
   assets/img/ooa-cover.jpg          (out-of-autoclave research)
 
 Project galleries (numbered; add as many as the page has slots for):
   assets/img/camera-mount-1.jpg ... camera-mount-6.jpg
   assets/img/motor-arm-1.jpg ... motor-arm-6.jpg
-  assets/img/drone-1.jpg ... drone-6.jpg
   assets/img/jukebox-1.jpg ... jukebox-6.jpg
   assets/img/research-1.jpg ... research-4.jpg
   assets/img/ooa-1.jpg ... ooa-3.jpg       (out-of-autoclave research)
   assets/img/mold-print-1.jpg, mold-print-2.jpg   (injection mold: printed case, machined parts)
 
-Drone engineering drawings (21 sheets, PNG, numbered with two digits):
-  assets/img/drone-dwg-01.png ... drone-dwg-21.png
+Drone engineering drawings (21 sheets, already added as JPG, numbered with two digits):
+  assets/img/drone-dwg-01.jpg ... drone-dwg-21.jpg
+Drone exploded-view video: assets/video/drone-exploded.mp4 (+ drone-exploded.jpg poster)
 
 About-page portrait (shown as a polaroid) and the "in pictures" frames
 (the list of frames is in content/about.md, so you can add more):

@@ -28,21 +28,23 @@ The bolted aluminum column sways when the motor runs, so the thrust readings are
 - Checked the M5 base bolts: about 989 N on the most loaded bolt, a factor of safety of about 8.
 
 ## drone
-A drone designed in SolidWorks for McGill's MECH 390 final project, documented the way a manufacturer would need it.
+Drone 3 of a four-drone post-disaster mapping fleet, designed in SolidWorks for McGill's MECH 390. It is the visual drone: a compact quadcopter that flies into confined spaces to find victims and assess damage.
 
 ### What I did
-- Modelled the parts and assemblies in SolidWorks.
-- Produced 21 engineering drawings and exploded views.
-- Evaluated how easy the battery sub-assembly is to put together, using the Lucas design-for-assembly method.
+- Designed the airframe to fit through 0.5 by 0.5 m openings: about 356 mm diagonal, about 1.5 kg, with a tool-free battery swap in under a minute.
+- Chose eight sensing inputs: visual and thermal cameras, three LiDAR sensors, GNSS, compass and the flight controller's IMU.
+- Justified each choice in the report, including what I rejected (propeller guards, a 2-axis gimbal).
+- Produced all 21 annex drawings, a 30-item exploded view and bill of materials.
+- Scored the battery sub-assembly with the Lucas method: 75 % design efficiency, handling ratio 2.10, fitting ratio 2.80.
 
 ## jukebox
-A small Minecraft-style jukebox. Slide in a thin 3D-printed disk and it plays that disk's track. Each disk holds an NFC tag, so there are no buttons and no screen.
+A personal project: a Minecraft-style jukebox that makes studying music accessible mechanically, without needing a phone or a laptop. Push a thin 3D-printed disk in and it plays that disk's track. Each disk holds an NFC tag, so there are no buttons and no screen.
 
-### What I'm building
-- An ESP32 controller with an MFRC522 reader and NTAG213 tags (Ø18 mm) in the disks.
-- A DFPlayer Mini and a 3 W speaker playing tracks from a microSD card.
-- Power from a USB wall adapter, to save space in the box.
-- Very thin disks, and a latch that pops the disk back out.
+### How it works
+- An ESP32 reads the disk's NFC tag (NTAG213, Ø18 mm) through an MFRC522 reader.
+- It tells a DFPlayer Mini to play the matching track from a microSD card through a 3 W speaker.
+- A push-push latch is planned: push the disk in until it locks in a notch, push a little further and it ejects and releases.
+- Work in progress: the electronics are wired on the bench, the enclosure and latch are next.
 
 ## injection-mold
 A weather-resistant Raspberry Pi 4/5 case, and the two-plate injection mold, side-action cam and CNC toolpaths to make it. Team project for MECH 360 (Group 26).

@@ -557,3 +557,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px}
 .gallery-host .slot .frame{aspect-ratio:4/5}
 .gallery-host .slot img{height:100%;object-fit:cover}
 .gallery-host .slot .ph{min-height:0;height:100%}
+
+/* ---------- Drawing sheets ---------- */
+.dwgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:24px 20px;margin-top:14px;align-items:start}
+.dwgs .slot .frame{aspect-ratio:3/4;background:#E9E6DD}
+.dwgs .slot img{object-fit:contain;background:#E9E6DD}
+.dwgs .slot figcaption{margin-top:10px}
+.dwgs .slot figcaption b{display:block;font:600 13px/1.35 var(--f-label);letter-spacing:.01em;color:var(--ink)}
+.dwgs .slot figcaption span{display:block;margin-top:4px;font:400 14px/1.45 var(--f-sans);color:var(--ink-2)}

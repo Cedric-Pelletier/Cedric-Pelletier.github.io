@@ -80,6 +80,48 @@
             <li><b>Choose the method for flight parts</b><span>Pick the method that meets the structural need with the process the team can repeat.</span></li>
           </ol>
           </div>
+
+          <h3 class="sub" id="press">Spring-loaded prepreg press</h3>
+          <div class="prose" style="margin-top:10px">
+            <p>The prepreg datasheet (CYCOM 7668) calls for about <b>310 kPa</b> on the laminate. A vacuum bag alone gives about 95 kPa, roughly a third of that. Instead of an autoclave, we are testing a press that fits in our workshop oven: two aluminum plates bolted together with springs, with the whole stack vacuum-bagged.</p>
+            <p>The springs are the key. The laminate thins by about 0.2 mm while it cures, so rigid bolts would lose their clamping force as it shrinks. Springs follow that movement and keep the load almost constant.</p>
+          </div>
+          <div class="callouts" style="margin-top:18px">
+            <div class="callout"><b>95 + 215</b><span>kPa from the bag plus the springs</span></div>
+            <div class="callout"><b>310 kPa</b><span>target pressure on the laminate</span></div>
+            <div class="callout"><b>12</b><span>die springs on 12 M8 bolts</span></div>
+          </div>
+          <div class="gallery" style="margin-top:20px;align-items:start">
+            <figure class="slot"><div class="frame" style="--ar:1400/789"><img data-slot="Photo · Workshop oven" src="assets/img/ooa-oven.jpg" alt="The workshop oven that will cure the composite panels, with a laminate on a tray inside" loading="lazy"></div><figcaption>The workshop oven the press will go in</figcaption></figure>
+            <figure class="slot"><div class="frame" style="--ar:990/1280"><img data-slot="Sketch · Spring-loaded press" src="assets/img/ooa-spring-sketch.jpg" alt="Sketch of the spring-loaded prepreg press: two plates, bolts, die springs, silicone pad and thermocouple" loading="lazy"></div><figcaption>Concept sketch: plates, die springs, silicone pad, edge dam and thermocouple</figcaption></figure>
+          </div>
+
+          <h3 class="sub">Sizing the press</h3>
+          <div class="prose" style="margin-top:10px"><p>The test laminate is 300 by 300 mm, 8 plies, about 1 mm cured. The plates are two 6061-T651 aluminum plates, 420 by 420 by 31.75 mm. A 6 mm silicone pad (60 Shore A, rated above 230 °C) spreads the load so any plate bending does not show up in the laminate.</p></div>
+          <p class="eq-label">Force budget</p>
+          <div class="eq">
+            F_total = P · A = 310 kPa × 0.09 m² <span class="r">= 27.9 kN</span><br>
+            F_bag&nbsp;&nbsp;&nbsp;= 95 kPa × 0.09 m²&nbsp;&nbsp;<span class="r">= 8.55 kN</span><br>
+            F_spring = F_total − F_bag <span class="r">= 19.35 kN</span>
+          </div>
+          <p class="eq-label">Spring and bolt count</p>
+          <div class="eq">
+            N ≥ F_spring / (k · 0.25 · L₀) = 19 350 / (120 × 0.25 × 64) = 10.1 <span class="r">→ 12 springs</span><br>
+            <span class="c">// die springs, k = 120 N/mm, free length 64 mm, compressed at most 25 % for long life; 12 for symmetry</span><br>
+            F_bolt = 19 350 / 12 <span class="r">= 1.61 kN</span>&nbsp;&nbsp;<span class="c">// M8 proof load 21.2 kN, so SF = 13</span><br>
+            x = F / k = 1610 / 120 <span class="r">= 13.4 mm</span> <span class="c">(21 % of L₀)</span><br>
+            T = K · F · d = 0.15 × 1610 N × 0.008 m <span class="r">= 1.93 N·m</span>&nbsp;&nbsp;<span class="c">// tightening torque per bolt</span>
+          </div>
+          <p class="eq-label">Thermal effects on the spring force (ΔF = k · Δx)</p>
+          <div class="eq">
+            Aluminum plates grow more than steel bolts: <span class="r">0.13 mm</span><br>
+            Silicone pad expands: <span class="r">0.28 mm</span><br>
+            Laminate thins 5 to 15 % as air leaves and resin flows: <span class="r">−0.055 to −0.165 mm</span>
+          </div>
+          <div class="gallery" style="margin-top:20px;align-items:start">
+            <figure class="slot"><div class="frame" style="--ar:929/1280"><img data-slot="Calculations · Page 1" src="assets/img/ooa-calc-1.jpg" alt="Hand calculations for the force budget and bolt strength" loading="lazy"></div><figcaption>Hand calculations: force budget and bolt strength</figcaption></figure>
+            <figure class="slot"><div class="frame" style="--ar:932/1280"><img data-slot="Calculations · Page 2" src="assets/img/ooa-calc-2.jpg" alt="Hand calculations for spring life, torque and thermal effects" loading="lazy"></div><figcaption>Hand calculations: spring life, torque and thermal effects</figcaption></figure>
+          </div>
         </section>
 
         <section class="sec" id="data">
