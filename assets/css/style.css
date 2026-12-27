@@ -602,8 +602,8 @@ details.alldwgs>summary:hover{border-color:var(--ink)}
 
 /* ---------- About: a tile that cycles through photos, and a two-photo tile ---------- */
 .slot.cycle .frame{position:relative}
-.slot.cycle .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
-.slot.cycle .frame img.on{opacity:1}
+.slot.cycle .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity 1.1s ease}
+.slot.cycle .frame img.on{opacity:1;pointer-events:auto}
 .slot.pair .frame{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
 .slot.pair .frame img{width:100%;height:100%;object-fit:cover;min-width:0}
 .gallery-host .slot.pair .frame{aspect-ratio:1.66/1}
