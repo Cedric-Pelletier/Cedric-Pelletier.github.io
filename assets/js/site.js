@@ -172,12 +172,12 @@
       }).join('');
       return '<figure class="slot ' + multi + (multi === 'pair' ? ' span2' : '') + '"><div class="frame">' + imgs + '</div>' + (cap ? '<figcaption>' + inline(cap) + '</figcaption>' : '') + '</figure>';
     }
-    // "clip.mp4#loop=2" plays silently on its own and restarts every 2 seconds.
-    var loopAt = (src.match(/#loop=(\d+(?:\.\d+)?)$/) || [])[1];
-    if (loopAt) src = src.replace(/#loop=[\d.]+$/, '');
+    // "clip.mp4#replay=2" plays silently on its own, all the way through, and restarts 2 seconds after it ends.
+    var loopAt = (src.match(/#replay=(\d+(?:\.\d+)?)$/) || [])[1];
+    if (loopAt) src = src.replace(/#replay=[\d.]+$/, '');
     var vid = /\.(mp4|webm|mov)$/i.test(src), label = esc(cap || (vid ? 'Video' : 'Image'));
     var inner = vid && loopAt
-      ? '<video autoplay muted loop playsinline preload="auto" data-loop-at="' + loopAt + '" data-slot="' + label + '"><source src="' + safeUrl(src) + '" type="video/mp4"></video>'
+      ? '<video autoplay muted playsinline preload="auto" data-replay-after="' + loopAt + '" data-slot="' + label + '"><source src="' + safeUrl(src) + '" type="video/mp4"></video>'
       : vid
       ? '<video controls playsinline preload="metadata" data-slot="' + label + '"><source src="' + safeUrl(src) + '" type="video/mp4"></video>'
       : '<img data-slot="' + label + '" src="' + safeUrl(src) + '" alt="' + esc(cap) + '" loading="lazy">';
@@ -233,16 +233,26 @@
   }
 
   /* ---------- Picture tiles that cycle through several photos ---------- */
-  /* Short silent clips that restart after N seconds; they pause while off-screen. */
+  /* Short silent clips: play through, wait N seconds after the end, then play again. They pause while off-screen. */
   function initLoopClips(root) {
-    $$('video[data-loop-at]', root).forEach(function (v) {
+    $$('video[data-replay-after]', root).forEach(function (v) {
       if (v.__loopInit) return; v.__loopInit = true;
-      var at = parseFloat(v.getAttribute('data-loop-at')) || 2;
+      var wait = parseFloat(v.getAttribute('data-replay-after'));
+      if (isNaN(wait)) wait = 2;
+      var timer = null, visible = true;
       v.muted = true;
-      v.addEventListener('timeupdate', function () { if (v.currentTime >= at) { v.currentTime = 0; if (v.paused) v.play().catch(function () {}); } });
+      var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      v.addEventListener('ended', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { v.currentTime = 0; if (visible) play(); }, wait * 1000);
+      });
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) {
-          es.forEach(function (e) { if (e.isIntersecting) v.play().catch(function () {}); else v.pause(); });
+          es.forEach(function (e) {
+            visible = e.isIntersecting;
+            if (visible) { if (!v.ended && !timer) play(); else if (v.ended && !timer) { v.currentTime = 0; play(); } }
+            else v.pause();
+          });
         }, { threshold: 0.25 }).observe(v);
       }
     });

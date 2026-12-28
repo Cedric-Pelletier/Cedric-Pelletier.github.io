@@ -44,7 +44,7 @@ The thrust readings were noisy until I added the concrete base.
 
 - `## results` names the spot on the page. Keep those lines as they are.
 - Blank line = new paragraph. `**bold**`, `*italic*`, `[link text](https://...)`, `- ` for bullets, `### ` for a small heading.
-- A picture line: `![Caption](assets/img/file.jpg)`. Two or more in a row make a gallery. A `.mp4` path works too. On the About page's "photos" part, `![Photography](a.jpg | b.jpg | c.jpg)` makes one tile cycle through the pictures, and `![Cooking](a.jpg + b.jpg)` shows two side by side. Add `#loop=2` after a `.mp4` path (`![Gymnastics](clip.mp4#loop=2)`) to make it play silently on its own and restart every 2 seconds.
+- A picture line: `![Caption](assets/img/file.jpg)`. Two or more in a row make a gallery. A `.mp4` path works too. On the About page's "photos" part, `![Photography](a.jpg | b.jpg | c.jpg)` makes one tile cycle through the pictures, and `![Cooking](a.jpg + b.jpg)` shows two side by side. Add `#replay=2` after a `.mp4` path (`![Gymnastics](clip.mp4#replay=2)`) to make it play silently on its own, all the way through, and start again 2 seconds after it ends.
 - Put equations or code between two lines that contain only three backticks.
 - A part left empty keeps showing its **ADD** reminder on the page. Every project file also has a `## more` part for anything extra at the bottom.
 
