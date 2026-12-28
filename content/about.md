@@ -35,3 +35,4 @@ I also like doing slightly ridiculous things for fun, like running a half marath
 ![Powerlifting](assets/img/about-4.jpg)
 ![Sketching](assets/img/about-5.jpg)
 ![Cooking](assets/img/cooking-1.jpg)
+![Gymnastics](assets/video/about-gymnastics.mp4)
