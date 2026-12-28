@@ -172,8 +172,13 @@
       }).join('');
       return '<figure class="slot ' + multi + (multi === 'pair' ? ' span2' : '') + '"><div class="frame">' + imgs + '</div>' + (cap ? '<figcaption>' + inline(cap) + '</figcaption>' : '') + '</figure>';
     }
+    // "clip.mp4#loop=2" plays silently on its own and restarts every 2 seconds.
+    var loopAt = (src.match(/#loop=(\d+(?:\.\d+)?)$/) || [])[1];
+    if (loopAt) src = src.replace(/#loop=[\d.]+$/, '');
     var vid = /\.(mp4|webm|mov)$/i.test(src), label = esc(cap || (vid ? 'Video' : 'Image'));
-    var inner = vid
+    var inner = vid && loopAt
+      ? '<video autoplay muted loop playsinline preload="auto" data-loop-at="' + loopAt + '" data-slot="' + label + '"><source src="' + safeUrl(src) + '" type="video/mp4"></video>'
+      : vid
       ? '<video controls playsinline preload="metadata" data-slot="' + label + '"><source src="' + safeUrl(src) + '" type="video/mp4"></video>'
       : '<img data-slot="' + label + '" src="' + safeUrl(src) + '" alt="' + esc(cap) + '" loading="lazy">';
     return '<figure class="slot' + (one ? ' one' : '') + '"><div class="frame">' + inner + '</div>' + (cap ? '<figcaption>' + inline(cap) + '</figcaption>' : '') + '</figure>';
@@ -222,11 +227,26 @@
         h.hidden = false; h.classList.add('md-on');
         initSlots(h);
         initCycle(h);
+        initLoopClips(h);
       }).catch(function () { /* file missing or opened from disk: keep the built-in fallback */ });
     });
   }
 
   /* ---------- Picture tiles that cycle through several photos ---------- */
+  /* Short silent clips that restart after N seconds; they pause while off-screen. */
+  function initLoopClips(root) {
+    $$('video[data-loop-at]', root).forEach(function (v) {
+      if (v.__loopInit) return; v.__loopInit = true;
+      var at = parseFloat(v.getAttribute('data-loop-at')) || 2;
+      v.muted = true;
+      v.addEventListener('timeupdate', function () { if (v.currentTime >= at) { v.currentTime = 0; if (v.paused) v.play().catch(function () {}); } });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) v.play().catch(function () {}); else v.pause(); });
+        }, { threshold: 0.25 }).observe(v);
+      }
+    });
+  }
   function initCycle(root) {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     $$('.slot.cycle', root).forEach(function (fig) {
