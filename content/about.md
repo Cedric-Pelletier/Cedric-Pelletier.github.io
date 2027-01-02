@@ -18,9 +18,9 @@
 - Reading
 
 ## story
-Hey! I'm Cedric, and I'm a 2nd-year mechanical engineering student with a minor in aerospace at McGill University. I was born and raised here in Québec, and I have 2 siblings, including my twin brother, Karl. When I was younger, I used to look up to creators like Michael Reeves or Mark Rober (before he got involved in controversies), who used to create whatever cool things they could conjure in their minds and make videos about it on YouTube. I've always wanted to imagine, conceptualise, and create whatever I wanted, especially relating to aerospace (drones, planes, rockets...), and engineering was the gateway to achieving that dream.
+Hey! I'm Cedric, and I'm a 3rd-year (U2) mechanical engineering student with a minor in aerospace at McGill University. I was born and raised in Québec, and I have 2 siblings, including my twin brother, Karl. When I was younger, I looked up to creators like Michael Reeves and Mark Rober, who made whatever cool things they could conjure up and turned them into videos on YouTube. I've always wanted to conceptualize and create anything I could imagine, especially relating to aerospace (drones, planes, rockets...), and engineering was the gateway to achieving that dream. 
 
-I have an unrelenting passion for learning new things, creating and conceptualizing, and recently a passion for manufacturing as well. I love pushing myself to my absolute limits, whether it is physical (powerlifting, climbing) or mental (with the workload of my program and all the extracurriculars that come with it). I love a challenge, and I treat engineering the same way: set higher expectations than reasonable, research, work, test, and iterate until satisfied with the results.
+I have an unrelenting drive for learning new things, creating, and recently I have developed a passion for manufacturing as well. I love pushing myself to my absolute limits, whether it is physical (powerlifting, climbing) or mental (with the workload of my program and all the extracurriculars that come with it). I love a challenge, and I treat engineering the same way: set higher expectations than reasonable, research, work, test, and iterate until I'm happy with the results.
 
 ## portrait-caption
 // Optional one-line caption under your portrait (the portrait itself is assets/img/portrait.jpg). Leave empty for none.
