@@ -28,7 +28,7 @@ I have an unrelenting passion for learning new things, creating and conceptualiz
 ## photos
 // "In pictures" section. One picture per line: ![Caption](assets/img/file-name.jpg)
 // Add as many as you like. Put " | " between files to make one tile cycle through them, or " + " to show two side by side. Until a file exists, a grey placeholder with the caption is shown.
-![Picture from my first successful V6 climb](assets/img/about-1.jpg)
+![Picture from my first successful V6 climb](assets/img/about-climb-v6.jpg)
 ![Photography](assets/img/about-photo-01.jpg | assets/img/about-photo-02.jpg | assets/img/about-photo-03.jpg | assets/img/about-photo-04.jpg | assets/img/about-photo-05.jpg | assets/img/about-photo-06.jpg | assets/img/about-photo-07.jpg | assets/img/about-photo-08.jpg | assets/img/about-photo-09.jpg | assets/img/about-photo-10.jpg | assets/img/about-photo-11.jpg | assets/img/about-photo-12.jpg)
 ![Light set with 385lb (175kg)](assets/video/about-powerlifting.mp4#replay=2)
 ![Sketching](assets/img/about-5.jpg)
